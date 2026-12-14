@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Messeze · Redtrans</title>
+<meta name="robots" content="noindex,nofollow">
+<script src="view.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm internal back-office tool, clinical and exact like a document office.
+   IDEA: a certification ledger — every brand is a file, every post a stamped entry.
+   PICTURE: the working board itself — week ledger, channel bars, status stamps.
+   COLOUR and TYPE: Messeze navy sidebar, cool white work area, Messeze blue #2b5cff as the one accent (red only for warnings); Be Vietnam Pro + Noto Sans KR.
+   LAYOUT: fixed ink sidebar (top bar on phones), content up to 1240px, cards share one grid. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f5f9,#0e1120);--paper:light-dark(#ffffff,#171b2b);--ink:light-dark(#141a2e,#e9ecf5);--mute:light-dark(#5f6677,#9aa2b6);
+--line:light-dark(#e2e6ef,#283049);--side:#0f1a36;--sideink:#dbe2f3;--sidebox:#18264a;--sideline:#26386a;--sideon:#1d3270;--sidemute:#8c98b8;
+--acc:light-dark(#2b5cff,#7b97ff);--accsoft:light-dark(#e8eeff,#1c2650);--accdeep:#1e3a8a;
+--red:#e03020;--redsoft:light-dark(#fbe7e4,#3a1d19);
+--ok:light-dark(#1f7a4d,#5fcf95);--oksoft:light-dark(#e3f3ea,#183026);--warn:light-dark(#9a6400,#f0b54a);--warnsoft:light-dark(#fbf0d9,#33280f);
+--blue:light-dark(#2456c7,#7aa2ff);--bluesoft:light-dark(#e6edfb,#1a2440);--gray:light-dark(#eaeef5,#252b40)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 "Be Vietnam Pro","Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--acc)}button,input,select,textarea{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.side{background:var(--side);color:var(--sideink);padding:22px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:18px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--sideline) transparent}
+.side>*{flex:none}
+.logo{font-weight:700;font-size:21px;letter-spacing:-.01em;color:#fff;padding:0 8px}.logo small{display:block;font-size:12px;font-weight:400;color:var(--sidemute);letter-spacing:0}
+.brandsel{background:var(--sidebox);border:1px solid var(--sideline);border-radius:10px;padding:10px 12px}
+.brandsel label{font-size:12px;color:var(--sidemute)}.brandsel select{width:100%;background:transparent;border:0;color:#fff;font-weight:600;font-size:16px;padding:4px 0;min-height:36px}
+.brandsel option{color:#111}
+.lang{display:flex;gap:4px;background:var(--sidebox);border:1px solid var(--sideline);border-radius:10px;padding:4px}.lang button{flex:1;border:0;background:transparent;color:var(--sidemute);border-radius:7px;min-height:36px;cursor:pointer;font-weight:600;font-size:14px}.lang button.on{background:var(--sideon);color:#fff;box-shadow:inset 0 -2px 0 var(--acc)}
+nav.menu{display:flex;flex-direction:column;gap:2px}
+nav.menu a{display:flex;flex-direction:column;padding:9px 12px;border-radius:8px;color:var(--sideink);text-decoration:none;min-height:44px;justify-content:center}
+nav.menu a small{font-size:12px;color:var(--sidemute)}
+nav.menu .grp{margin:14px 12px 4px;font-size:12px;font-weight:600;letter-spacing:.02em;color:#8fa8ff;text-transform:uppercase}
+nav.menu a:hover{background:var(--sidebox)}nav.menu a.on{background:var(--sideon);color:#fff;box-shadow:inset 3px 0 0 #5b82ff}
+.who{margin-top:auto;font-size:13px;color:var(--sidemute);padding:0 8px}
+main{padding:clamp(18px,3vw,36px) clamp(16px,2vw,32px);width:100%;min-width:0}
+h1{font-size:clamp(26px,3.4vw,38px);line-height:1.1;margin:0 0 6px;text-wrap:balance}
+h2{font-size:19px;margin:0 0 12px}.sub{color:var(--mute);margin:0 0 22px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px}
+.c3{grid-column:span 3}.c4{grid-column:span 4}.c5{grid-column:span 5}.c6{grid-column:span 6}.c7{grid-column:span 7}.c8{grid-column:span 8}.c12{grid-column:span 12}
+.kpi b{display:block;font-size:clamp(30px,3.6vw,42px);line-height:1;font-variant-numeric:tabular-nums}.kpi span{color:var(--mute);font-size:14px}
+.kpi{--k:var(--acc);position:relative;overflow:hidden;border-color:color-mix(in srgb,var(--k) 28%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--k) 11%,var(--paper)),var(--paper) 72%)}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--k)}
+.kpi b{color:var(--k)}
+.grid>.kpi:nth-child(4n+2){--k:light-dark(#12a150,#4fd18b)}.grid>.kpi:nth-child(4n+3){--k:light-dark(#7c4dff,#a98bff)}.grid>.kpi:nth-child(4n+4){--k:light-dark(#e8730c,#ffa94d)}
+.kpi.alert{--k:var(--red)}
+.dl{font-weight:700}.dl.up{color:light-dark(#12a150,#4fd18b)}.dl.dn{color:var(--red)}
+.bar{display:grid;grid-template-columns:118px minmax(0,1fr) 34px;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--acc)}.bar .tr{background:var(--gray);border-radius:6px}.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.chip{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap;background:var(--gray)}
+.s-run,.s-pub{background:var(--oksoft);color:var(--ok)}.s-stop,.s-review{background:var(--warnsoft);color:var(--warn)}.s-block,.s-late{background:var(--redsoft);color:var(--red)}
+.s-sched,.s-write{background:var(--bluesoft);color:var(--blue)}.autofill{background:var(--accsoft)!important;border-color:var(--acc)!important}#purlmsg.ok{color:var(--acc)}#purlmsg.bad{color:var(--red)}#purlmsg:empty{display:none}
+.sgr{line-height:1.35;margin-bottom:6px}.sgr b{font-size:16px}.sgq{display:block;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chrow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto auto;gap:6px;margin-bottom:6px}.chnew{display:flex;align-items:center;justify-content:center;min-height:90px;border-style:dashed}
+.s-done{background:var(--accsoft);color:var(--acc)}.s-done::before{content:"✓ "}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.sp{flex:1}
+.btn{border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:9px 14px;min-height:44px;cursor:pointer;font-weight:600}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}.btn:disabled{opacity:.5;cursor:default}
+.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input,select,textarea{background:var(--paper);border:1px solid var(--line);border-radius:9px;padding:9px 11px;min-height:44px;font-size:16px;width:100%}
+textarea{min-height:120px;resize:vertical;line-height:1.5}
+.f{display:flex;flex-direction:column;gap:4px;font-size:13.5px;color:var(--mute)}
+.list{display:flex;flex-direction:column}.item{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line);cursor:pointer}
+.item:first-child{border-top:0}.item .d{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}.item .t{font-weight:600}.item .m{font-size:13px;color:var(--mute)}
+.day{font-weight:700;margin:18px 0 4px;font-size:14px;color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mute);font-weight:600}
+.md{font-family:"Noto Sans KR","Be Vietnam Pro",sans-serif;line-height:1.75;max-width:880px}
+.md h1{font-size:28px}.md h2{font-size:21px;margin-top:34px;padding-bottom:6px;border-bottom:2px solid var(--acc)}.md h3{font-size:17px;margin-top:24px}
+.md table{display:block;overflow-x:auto;font-size:14px}.md blockquote{margin:12px 0;padding:10px 14px;background:var(--gray);border-radius:8px}.md code,.md pre{background:var(--gray);border-radius:6px}.md pre{padding:12px;overflow-x:auto}
+.mdwrap{display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px}.toc{position:sticky;top:20px;align-self:start;font-size:13.5px;display:flex;flex-direction:column;gap:4px}
+.toc a{color:var(--mute);text-decoration:none;padding:3px 0}.toc a:hover{color:var(--acc)}
+.out{white-space:pre-wrap;font-family:"Noto Sans KR","Be Vietnam Pro",sans-serif;background:var(--gray);border-radius:10px;padding:16px;min-height:140px}
+.note{font-size:13px;color:var(--mute)}.empty{padding:28px;text-align:center;color:var(--mute)}
+.presets{display:flex;flex-wrap:wrap;gap:8px}.presets .btn{font-weight:500;font-size:14px}
+dialog{border:0;border-radius:14px;padding:0;max-width:640px;width:calc(100% - 24px);background:var(--paper);color:var(--ink)}dialog::backdrop{background:#0008}
+dialog form{padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}dialog .full{grid-column:1/-1}
+.banner{background:var(--warnsoft);color:var(--warn);border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:14px}
+.scroll{overflow-x:auto}.r{text-align:right;font-variant-numeric:tabular-nums}
+.cols{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;align-items:end;height:190px}
+.col{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:12px;color:var(--mute)}
+.col i{display:block;width:100%;max-width:38px;background:var(--acc);border-radius:4px 4px 0 0;min-height:2px}.col em{font-style:normal;font-variant-numeric:tabular-nums;margin-bottom:3px}.col span{margin-top:5px;white-space:nowrap}
+@media(max-width:600px){.col span{font-size:10px}.col em{font-size:10px}}
+@media(max-width:1000px){.c3{grid-column:span 6}.c4,.c5,.c7,.c8,.c6{grid-column:span 12}.mdwrap{grid-template-columns:1fr}.toc{position:static;flex-direction:row;flex-wrap:wrap;gap:6px 14px}}
+@media(max-width:760px){.app{grid-template-columns:1fr}.side{position:static;height:auto;padding:14px 16px;gap:10px}
+nav.menu{flex-direction:row;overflow-x:auto;gap:4px}nav.menu a{flex:none}nav.menu a small{display:none}nav.menu .grp{display:none}.who{display:none}dialog form{grid-template-columns:1fr}}
+@media(max-width:600px){.c3{grid-column:span 12}.bar{grid-template-columns:92px minmax(0,1fr) 28px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.card{transition:border-color .2s}.card:hover{border-color:light-dark(#cfccc5,#3a3d44)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+ <div class="logo"><svg width="30" height="20" viewBox="0 0 30 20" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M2 18 9 2M10 18 17 2" stroke="#5b82ff" stroke-width="4.2" stroke-linecap="round" fill="none"/><circle cx="24" cy="16" r="2.8" fill="#5b82ff"/></svg>messeze<small>Hệ thống quản lý brand · 메세지</small></div>
+ <div class="brandsel"><label for="brand">Brand đang xem</label>
+  <select id="brand"></select></div>
+ <div class="lang" id="lang" role="group" aria-label="Ngôn ngữ · 언어" data-nt><button type="button" data-l="vi">Tiếng Việt</button><button type="button" data-l="ko">한국어</button></div>
+ <nav class="menu" id="menu"></nav>
+ <div class="who" id="who">Đang kết nối…</div>
+</aside>
+<main><div id="main"><p class="note">Đang tải hệ thống…</p></div><div id="wframes" hidden style="margin-top:12px"></div></main>
+</div>
+
+<dialog id="dlg"><form id="pf" method="dialog"></form></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
+<script>
+{
+const BRANDS=[["redtrans","Redtrans (레드트랜스)",1],["winchina","WinChina (윈차이나)",1],["haocom","Hao Communication",0],["haostudio","Hao Studio",0],["haofactory","Hao Factory",0],["firstmkt","First Marketing Company",0],["firstdesign","First Design",0]];
+// menu chia nhóm lớn: [mã, tiếng Việt, 한국어, nhóm]; mục chỉ có ở bản máy văn phòng đánh dấu local
+const GROUPS=[["main","",""],["sga","SGA marketing","SGA마케팅"],["viral","Viral marketing","바이럴마케팅"],["ops","Brand & vận hành","브랜드·운영"]];
+const VIEWS=[["dashboard","Tổng quan","대시보드","main"],["inquiries","Khách hỏi","문의","main"],
+ ["questions","Bộ câu hỏi","질문 세트","sga",1],["sga","AI hiển thị (SGA)","AI 노출(SGA)","sga",1],["sga_schedule","Lịch đăng bài","게시 일정","sga"],["sga_published","Bài đã đăng","게시 완료 콘텐츠","sga"],["write","Viết bài tự động","자동 글쓰기","sga",1],
+ ["schedule","Lịch đăng bài","게시 일정","viral"],["published","Bài đã đăng","게시 완료 콘텐츠","viral"],["keywords","Từ khóa","키워드","viral"],["viral_write","Viết bài tự động","자동 글쓰기","viral",1],
+ ["work","Hạng mục Messeze","업무 현황","ops"],["brand","Brand MD","브랜드 MD","ops"],["ai","Hỏi AI theo Brand MD","AI 작업","ops"],["channels","Kênh & tài khoản","채널","ops"]]
+ .filter(v=>(!v[4]||(window.claude&&window.claude.local))&&!(window.claude&&window.claude.view&&(v[0]==="write"||v[0]==="viral_write")));
+const CH=[["naver","Naver blog"],["cafe","Naver cafe"],["column","Column homepage"],["tistory","Tistory"],["blogspot","Blogspot"],["reels","Instagram Reels"],["cardnews","Card news"],["threads","Threads"],["shorts","YouTube Shorts"],["newsletter","Newsletter"]];
+// SGA = Tistory · Blogspot · Homepage (column); Viral = mọi kênh còn lại. Cùng một trang, lọc theo nhóm của mục menu đang mở.
+const SGA_CH=["tistory","blogspot","column"],VBASE={sga_schedule:"schedule",sga_published:"published",viral_write:"write"};
+const scope=()=>{const v=S.view;return v.startsWith("sga_")||v==="write"?"sga":(v==="schedule"||v==="published"||v==="viral_write")?"viral":""};
+const inSc=ch=>{const s=scope();return !s||(s==="sga")===SGA_CH.includes(ch)};
+const scCH=()=>CH.filter(c=>inSc(c[0]));
+const scName=()=>scope()==="sga"?"SGA":scope()==="viral"?"Viral":"";
+const ST=[["idea","Ý tưởng","s-idea"],["write","Đang viết","s-write"],["review","Chờ duyệt","s-review"],["sched","Đã lên lịch","s-sched"],["pub","Đã đăng","s-pub"]];
+const PILLAR=[["mistake","Lỗi khiến hồ sơ bị trả về"],["policy","Luật mới · thay đổi chế độ"],["case","Case thật của khách"],["other","Khác"]];
+const AREAS=[["web-build","Làm website","홈페이지 제작"],["web-edit","Sửa website","홈페이지 수정"],["web-opt","Tối ưu website","홈페이지 최적화"],["sga","SGA (SEO·AEO·GEO)","SGA"],["column","Column","칼럼"],["naver","Naver blog","네이버 블로그 배포"],["cafe","Cafe cộng đồng","카페 커뮤니티"],["blogspot","Google Blogspot","구글 블로그스팟"],["tistory","Tistory","티스토리"]];
+const WST=[["run","Đang chạy","s-run"],["stop","Tạm dừng","s-stop"],["block","Bị vướng","s-block"],["todo","Chưa bắt đầu",""],["check","Cần kiểm tra","s-review"],["done","Đã xong","s-done"]];
+const CHANNELS=[
+ ["Website",[["cert.redtrans.co.kr (cổng chứng nhận · báo giá)","https://cert.redtrans.co.kr"],["redtrans.co.kr (web cũ)","https://redtrans.co.kr"],["KakaoTalk channel","https://pf.kakao.com/_xdYHxcxd"]]],
+ ["SNS",[["Instagram @redtrans.official","https://www.instagram.com/redtrans.official/"],["Threads @redtrans.official","https://www.threads.com/@redtrans.official"],["Newsletter 글로벌민원24","https://maily.so/bechangyeon"]]],
+ ["Naver",[["Blog redtrans01 (해외민원서류)","https://blog.naver.com/redtrans01"],["Blog onflemin3661","https://blog.naver.com/onflemin3661"]]],
+ ["Tistory ↔ Blogspot (theo chủ đề)",[["Công chứng dịch · Apostille: mystory52344 ↔ redtrans02","https://mystory52344.tistory.com/"],["Giấy tờ doanh nghiệp: onflemin-3661 ↔ redtrans04","https://onflemin-3661.tistory.com/"],["Du học · việc làm · di trú: derunh680-6 ↔ redtrans05","https://derunh680-6.tistory.com/"],["Pháp nhân VN · visa: redtransvn-01 ↔ redtrans03","https://redtransvn-01.tistory.com/"],["Xuất khẩu VN · công bố: zidan-1901 ↔ redtrans06","https://zidan-1901.tistory.com/"]]]];
+const lab=(arr,k)=>(arr.find(x=>x[0]===k)||[k,k])[1];
+const cls=(arr,k)=>(arr.find(x=>x[0]===k)||[])[2]||"";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const parse=s=>{const [y,m,d]=String(s||"").split("-").map(Number);return y?new Date(y,m-1,d):null};
+const today=()=>ymd(new Date());
+const monday=d=>{const x=new Date(d);const w=(x.getDay()+6)%7;x.setDate(x.getDate()-w);x.setHours(0,0,0,0);return x};
+const addD=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+let LANG="vi";try{if(localStorage.getItem("mz_lang")==="ko")LANG="ko"}catch(e){}
+const T=(vi,ko)=>LANG==="ko"?ko:vi;
+const LOC=()=>LANG==="ko"?"ko-KR":"vi-VN";
+const DOW=["CN","T2","T3","T4","T5","T6","T7"],DOWK="일월화수목금토";
+const fmtD=s=>{const d=parse(s);return d?(LANG==="ko"?(d.getMonth()+1)+"/"+d.getDate()+"("+DOWK[d.getDay()]+")":DOW[d.getDay()]+" "+pad(d.getDate())+"/"+pad(d.getMonth()+1)):"—"};
+
+const S={brand:"redtrans",view:"dashboard",db:null,user:null,sample:null,me:null,canWrite:null,posts:[],works:{},md:null,mdVer:0,mdAt:"",names:{},people:[],loaded:{posts:false,md:false,works:false},stale:false,range:"week",fch:"",fst:"",editMd:false,aiOut:"",aiBusy:false,ctl:null,arch:null,archErr:"",pq:"",pch:"",pacc:"",pmon:"",ppage:0,kw:null,kwErr:"",kq:"",kt:"",kr:"",ks:"vol",kpage:0,kwStat:null,inq:{},inqErr:"",inqDone:false,ist:"",imon:"",kwDocs:[],inqDocs:[],inqHist:{},kwLog:{},meta:{},live:{meta:false,kw:false,inq:false,hist:false,log:false},inqDenied:false,kedit:false,importing:"",impMsg:"",iqc:{},myName:"",pend:false,jobs:[],wk:"naver",wf:{keyword:"",sub:"",q:"",title:""},desk:null,deskInstall:"",isStation:false,hb:0,tmp:""};
+const hsh=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36)};
+const ACTIVE=["redtrans","winchina"];
+const IQTYPES={redtrans:["공증/ 번역공증","번역","아포스티유","해외 아포스티유","베트남영사","대사관인증","법인설립","위생허가","기타"],winchina:["비자","번역-공증","아포스티유","해외현지아포","법인설립","기타"]};
+const isImp=b=>!!(S.meta[b]&&S.meta[b].importedAt);
+const canEdit=()=>!!S.db&&S.canWrite!==false;
+async function loadArch(){const b=S.brand;S.arch=null;S.archErr="";try{const r=await fetch("data/"+b+"_published.json");if(!r.ok)throw new Error(r.status);const j=await r.json();if(S.brand===b)S.arch=j}catch(e){if(S.brand===b)S.archErr="Chưa tải được danh sách bài đã đăng ("+(e.message||e)+")."}rerender()}
+async function loadKw(){const b=S.brand;S.kw=null;S.kwErr="";try{const r=await fetch("data/"+b+"_keywords.json");if(!r.ok)throw new Error(r.status);const j=await r.json();j.brand=b;if(S.brand===b)S.kw=j}catch(e){if(S.brand===b)S.kwErr="Chưa tải được bộ từ khóa ("+(e.message||e)+")."}rerender()}
+const nz=s=>String(s||"").replace(/\s+/g,"").toLowerCase();
+const rnums=s=>(String(s||"").match(/\d+(?=\s*위)/g)||[]).map(Number);
+function kwList(b=S.brand){if(S.db&&!S.live.meta)return null;if(isImp(b))return S.live.kw?S.kwDocs.filter(k=>k.brand===b):null;if(S.kw&&S.kw.brand===b)return [...S.kw.main.map(k=>({...k,lv:"main"})),...S.kw.sub.map(k=>({...k,lv:"sub"}))];return null}
+function kwLogAll(b=S.brand){const hist=isImp(b)?(S.kwLog[b]||[]):((S.kw&&S.kw.brand===b&&S.kw.log)||[]);
+ const live=(b===S.brand?schedAll().filter(p=>!p._arch):S.posts.filter(p=>p.brand===b)).filter(p=>p.keyword&&p.status!=="idea"&&(p.channel==="naver"||p.channel==="cafe")).map(p=>({d:p.date||"",media:p.channel==="cafe"?"카페":"블로그",acc:p.acc||"",main:p.keyword,sub:p.sub||"",title:p.title||"",url:p.url||"",who:p.writer||(p.owner?nm(p.owner):""),pm:!!p.pm,status:p.status==="pub"?"발행 완료":p.status==="sched"?"발행 대기 중":"세이브원고",exp:p.exp||"",memo:"",pid:p.id}));
+ const seen=new Set();[...hist,...live].forEach(l=>{const k=ukey(l.url);if(k)seen.add(k)});
+ return hist.concat(live,autoLog(b).filter(l=>!seen.has(ukey(l.url)))).sort((x,y)=>(y.d||"").localeCompare(x.d||""))}
+const ukey=u=>{u=String(u||"");if(!u)return "";const m=u.match(/(\d{6,})(?!.*\d{6,})/);return m?m[1]:u.toLowerCase().replace(/\/+$/,"")};
+function autoLog(b=S.brand){if(!S.arch||(S.arch.brand&&S.arch.brand!==b))return [];const KL=kwList(b)||[],hist=isImp(b)?(S.kwLog[b]||[]):((S.kw&&S.kw.brand===b&&S.kw.log)||[]);
+ const key=b+"|"+S.arch.updatedAt+"|"+KL.length+"|"+hist.length;if(S.alc&&S.alc.key===key)return S.alc.val;
+ const kl=KL.map(k=>({k:k.k,z:nz(k.k),lv:k.lv})).filter(k=>k.z),byLen=(x,y)=>y.z.length-x.z.length;
+ const wc={};hist.forEach(l=>{if(l.acc&&l.who){const o=wc[l.acc]=wc[l.acc]||{};o[l.who]=(o[l.who]||0)+1}});
+ const who=a=>{const o=wc[a];return o?Object.entries(o).sort((x,y)=>y[1]-x[1])[0][0]:""};
+ const val=(S.arch.posts||[]).filter(a=>a.ch==="naver"||a.ch==="cafe").map(a=>{const tz=nz(a.t),head=String(a.t||"").split(/[,，:|]/)[0].trim(),hz=nz(head);
+  const hit=kl.filter(k=>tz.includes(k.z)).sort(byLen);const m=hit.find(k=>k.z===hz)||hit.find(k=>k.lv==="main")||hit[0];
+  const main=m?m.k:(head.length<=20?head:"");const sub=hit.filter(k=>k!==m&&!(m&&m.z.includes(k.z))).slice(0,3).map(k=>k.k).join(", ");
+  return {d:a.d||"",media:a.ch==="cafe"?"카페":"자사블로그",acc:a.acc||"",main,sub,title:a.t||"",url:a.u||"",who:who(a.acc),pm:null,status:"발행 완료",exp:"",memo:"",auto:true}});
+ S.alc={key,val};return val}
+function kwStats(){if(S.kwStat)return S.kwStat;const L=kwList();if(!L)return null;const titles=S.arch?pubAll().map(p=>nz(p.title)):null;const last={};
+ kwLogAll().forEach(l=>{if(l.status!=="발행 완료"&&l.status!=="발행 대기 중")return;[l.main,...String(l.sub||"").split(",")].map(nz).filter(Boolean).forEach(k=>{if(!last[k]||l.d>last[k])last[k]=l.d})});
+ const all=L.map(k=>{const z=nz(k.k),r=[...rnums(k.blog),...rnums(k.cafe),...rnums(k.home)];return {...k,z,best:r.length?Math.min(...r):null,posts:titles?titles.filter(t=>t.includes(z)).length:null,last:last[z]||""}});
+ S.kwStat={all,arch:!!titles};return S.kwStat}
+function kwChecked(){let d="",by="";(kwList()||[]).forEach(k=>{if((k.checkedAt||"")>d){d=k.checkedAt;by=k.checkedBy||""}});if(!d&&S.kw&&S.kw.brand===S.brand){d=String(S.kw.checkedAt||"").replace(/\s+/g,"");by=S.kw.owner||""}return {d,by}}
+const normRank=v=>{v=String(v||"").trim();if(!v)return "";if(/^(x|-|—|없음|không|ko|0)$/i.test(v))return "없음";const n=v.match(/\d+/g);return n?n.map(x=>Number(x)+"위").join(", "):v};
+async function importBrand(b){if(!S.db||S.importing)return;S.importing=b;const say=t=>{S.impMsg=t;const el=$("impmsg");if(el)el.textContent=t};say(T("Đang đọc dữ liệu sheet…","시트 데이터 읽는 중…"));render();
+ try{const g=async f=>{const r=await fetch("data/"+b+"_"+f+".json");if(!r.ok)throw new Error(f+" ("+r.status+")");return r.json()};
+  const kw=await g("keywords"),iq=await g("inquiries"),now=new Date().toISOString(),ck=String(kw.checkedAt||"").replace(/\s+/g,""),jobs=[];
+  const seen=new Set();[...kw.main.map(k=>({...k,lv:"main"})),...kw.sub.map(k=>({...k,lv:"sub"}))].forEach(k=>{const id=b+"__"+hsh(k.lv+"|"+k.k);if(seen.has(id))return;seen.add(id);jobs.push(["keywords/"+id,{brand:b,lv:k.lv,k:k.k,vol:k.vol??null,url:k.url||"",type:k.type||"",blog:k.blog||"",cafe:k.cafe||"",home:k.home||"",note:k.note||"",checkedAt:ck,checkedBy:kw.owner||"",hist:[],updatedAt:now,updatedBy:S.me||null}])});
+  const grp=arr=>{const o={};arr.forEach(x=>{const m=(x.d||"").slice(0,7);if(m)(o[m]=o[m]||[]).push(x)});return o};
+  const dm=grp(iq.days||[]);for(const m in dm)jobs.push(["inqhist/"+b+"__"+m,{brand:b,m,days:dm[m]}]);
+  const lm=grp(kw.log||[]);for(const m in lm)jobs.push(["kwlog/"+b+"__"+m,{brand:b,m,log:lm[m]}]);
+  const total=jobs.length;let done=0;
+  const put=async([p,d])=>{for(let t=0;;t++){try{await S.db.doc(p).set(d);return}catch(e){if(t>=4)throw e;await new Promise(r=>setTimeout(r,1000*(t+1)))}}};
+  const worker=async()=>{while(jobs.length){await put(jobs.shift());done++;say(T(`Đang chuyển ${done}/${total}…`,`이전 중 ${done}/${total}…`))}};
+  await Promise.all([worker(),worker(),worker()]);
+  await S.db.doc("meta/"+b).set({brand:b,importedAt:now,importedBy:S.me||null,importedName:S.myName||"",counts:{kw:kw.main.length+kw.sub.length,days:(iq.days||[]).length,log:(kw.log||[]).length}});
+  S.importing="";S.impMsg="";render()}
+ catch(e){S.importing="";say(T("Chuyển chưa xong: ","이전 실패: ")+(e.message||e.code||e)+T(". Bấm lại để chạy tiếp, dữ liệu không bị trùng.",". 다시 누르면 이어서 진행합니다(중복 없음)."));render()}}
+function impBox(){if(!S.db||!S.live.meta||isImp(S.brand)||!ACTIVE.includes(S.brand))return "";
+ return `<div class="card" style="margin-bottom:16px;border-color:var(--acc)"><div class="row"><div style="flex:1 1 320px"><h2 style="margin:0 0 4px">${esc(T("Chuyển dữ liệu từ Google Sheet vào hệ thống","구글 시트 데이터를 시스템으로 이전"))}</h2>
+ <p class="note" style="margin:0">${esc(T(`${BNAME[S.brand]} vẫn đang đọc số liệu từ sheet. Bấm một lần để chép bộ từ khóa, 문의 và nhật ký đăng bài vào hệ thống. Sau đó mọi người nhập trực tiếp ở đây, không dùng sheet nữa.`,`${BNAME[S.brand]}는 아직 시트에서 데이터를 읽고 있습니다. 한 번 누르면 키워드·문의·게시 기록이 시스템으로 복사되고, 이후에는 시트 없이 여기서 직접 입력합니다.`))}</p>
+ <p class="note" id="impmsg" style="margin:6px 0 0">${esc(S.impMsg||"")}</p></div>
+ ${canEdit()?`<button class="btn pri" id="impgo" ${S.importing?"disabled":""}>${esc(T("Chuyển dữ liệu vào hệ thống","시스템으로 이전"))}</button>`:`<span class="note">${esc(T("Cần quyền Contributor để chuyển.","이전하려면 Contributor 권한이 필요합니다."))}</span>`}</div></div>`}
+const rk=k=>k.best==null?"none":k.best<=3?"t3":k.best<=5?"t5":k.best<=10?"t10":"far";
+const RK=[["t3","Top 1–3","s-pub"],["t5","Top 4–5","s-pub"],["t10","Hạng 6–10","s-review"],["far","Hạng 11+","s-review"],["none","Chưa có hạng","s-late"]];
+const IQST=[["진행확정","Đã chốt","s-pub"],["비교중","Đang so sánh","s-review"],["상담완료","Đã tư vấn","s-write"],["진행불가","Không nhận được","s-late"],["이탈디비","Khách bỏ đi","s-late"]];
+const IQCH=[["채널톡","Channel Talk"],["전화","Điện thoại"],["메일 및 홈페이지 신청","Email · form web"],["기고객","Khách cũ"]];
+const IQTY={"공증/ 번역공증":"Công chứng · dịch CC","번역":"Dịch thuật","아포스티유":"Apostille","해외 아포스티유":"Apostille nước ngoài","베트남영사":"Lãnh sự VN","대사관인증":"Chứng nhận ĐSQ","법인설립":"Lập pháp nhân","위생허가":"Giấy phép vệ sinh","기타":"Khác","비자":"Visa","번역-공증":"Dịch · công chứng","해외현지아포":"Apostille tại nước ngoài"};
+const gl=(ko,vi)=>LANG==="ko"?ko:(vi||ko);
+const iqT=k=>gl(k,IQTY[k]),iqS=k=>gl(k,lab(IQST,k)),iqC=k=>gl(k,lab(IQCH,k));
+async function loadInq(){const er=[];await Promise.all(ACTIVE.map(async b=>{try{const r=await fetch("data/"+b+"_inquiries.json");if(!r.ok)throw new Error(r.status);S.inq[b]=await r.json()}catch(e){er.push(b)}}));
+ if(er.length)S.inqErr=T("Chưa tải được số liệu khách hỏi: ","문의 데이터를 불러오지 못했습니다: ")+er.join(", ");S.inqDone=true;rerender()}
+function iqD(b=S.brand){if(S.iqc[b])return S.iqc[b];const map=new Map();
+ (isImp(b)?(S.inqHist[b]||[]):(((S.inq[b]||{}).days)||[])).forEach(d=>map.set(d.d,d));
+ const by={};S.inqDocs.forEach(i=>{if(i.brand===b&&i.d)(by[i.d]=by[i.d]||[]).push(i)});
+ for(const d in by){const h=map.get(d),o=h?{...h,t:{...(h.t||{})},st:{...(h.st||{})},ch:{...(h.ch||{})},it:[...(h.it||[])],live:true}:{d,n:0,t:{},st:{},ch:{},it:[],live:true},inc=(g,k)=>{if(k)o[g][k]=(o[g][k]||0)+1};
+  by[d].sort((x,y)=>(x.time||"").localeCompare(y.time||"")).forEach(i=>{o.n++;inc("t",i.type);inc("st",i.st);inc("ch",i.ch);o.it.push({st:i.st||"",cat:i.type||"",q:i.q||"",id:i.id})});map.set(d,o)}
+ return S.iqc[b]=[...map.values()].sort((x,y)=>x.d.localeCompare(y.d))}
+const iqLoading=()=>(S.db&&!S.live.meta)||(isImp(S.brand)?(!(S.live.hist&&S.live.inq)&&!S.inqDenied):!S.inqDone);
+function iqSum(ds){const o={n:0,t:{},st:{},ch:{},nd:ds.length};ds.forEach(d=>{o.n+=d.n||0;["t","st","ch"].forEach(g=>{for(const k in d[g]||{})o[g][k]=(o[g][k]||0)+d[g][k]})});return o}
+const iqIn=(a,b,br)=>iqD(br).filter(d=>d.d>=a&&d.d<=b);
+const ent=(o,order)=>(order?order.map(k=>[k,o[k]||0]):Object.entries(o)).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
+function iqPer(br){const ds=iqD(br);if(!ds.length)return null;const last=ds[ds.length-1].d,L=parse(last),y=L.getFullYear(),m=L.getMonth();
+ const pmLen=new Date(y,m,0).getDate(),pmEnd=ymd(new Date(y,m-1,Math.min(L.getDate(),pmLen)));
+ return {last,L,ld:ds[ds.length-1],wk:iqSum(iqIn(ymd(monday(L)),last,br)),pwk:iqSum(iqIn(ymd(addD(monday(L),-7)),ymd(addD(L,-7)),br)),
+  mo:iqSum(iqIn(last.slice(0,8)+"01",last,br)),pmo:iqSum(iqIn(ymd(new Date(y,m-1,1)),pmEnd,br)),pmAll:iqSum(iqIn(ymd(new Date(y,m-1,1)),ymd(new Date(y,m,0)),br))}}
+const mLab=mm=>T("T"+Number(mm.slice(5))+"/"+mm.slice(2,4),mm.slice(2,4)+"."+mm.slice(5));
+const barsH=(arr,f,emp)=>{const mx=Math.max(1,...arr.map(x=>x[1]));return arr.length?arr.map(x=>`<div class="bar"><span title="${esc(x[0])}">${esc(f?f(x[0]):x[0])}</span><span class="tr"><i style="width:${x[1]/mx*100}%"></i></span><em>${x[1]}</em></div>`).join(""):`<p class="note">${esc(emp)}</p>`};
+const cmpH=(a,b,vi,ko)=>b?`<br><span class="dl ${a>=b?"up":"dn"}">${a>=b?"▲":"▼"} ${Math.abs(a-b)}</span> · ${esc(T(vi+" "+b,ko+" "+b+"건"))}`:"";
+const iqItem=(d,i)=>`<div class="item" ${i.id&&canEdit()?`data-iq="${esc(i.id)}" tabindex="0" style="grid-template-columns:64px minmax(0,1fr) auto"`:`style="grid-template-columns:64px minmax(0,1fr) auto;cursor:default"`}><span class="d">${fmtD(d)}</span><span>${i.cat?`<b>${esc(i.cat)}</b> · `:""}${esc(i.q)}</span>${i.st?`<span class="chip ${cls(IQST,i.st)}">${esc(iqS(i.st))}</span>`:""}</div>`;
+const BNAME={redtrans:"Redtrans",winchina:"WinChina"};
+function pubAll(){const A=(S.arch&&S.arch.posts)||[];const mine=posts().filter(p=>p.status==="pub");const byU=new Map(mine.filter(p=>p.url).map(p=>[p.url,p]));
+ const out=A.map(a=>{const o=byU.get(a.u);if(o){byU.delete(a.u);return o}return {id:"a_"+hsh(a.u),_arch:true,brand:S.brand,channel:a.ch,acc:a.acc,title:a.t,url:a.u,date:a.d,views:a.v??null,cm:a.cm,cat:a.cat,status:"pub"}});
+ const extra=mine.filter(p=>!p.url||byU.has(p.url));return out.concat(extra).sort((x,y)=>(y.date||"").localeCompare(x.date||""))}
+const safeUrl=u=>/^https:\/\//.test(u||"")?u:"";
+
+const $=id=>document.getElementById(id);
+const main=$("main");
+$("brand").innerHTML=BRANDS.map(b=>`<option value="${b[0]}" ${b[2]?"":"disabled"}>${esc(b[1])}${b[2]?"":" — chưa mở"}</option>`).join("");
+$("brand").onchange=e=>setBrand(e.target.value);
+
+function nav(){const pv=S.view;S.view=VIEWS.some(v=>v[0]===location.hash.slice(1))?location.hash.slice(1):"dashboard";if(pv!==S.view&&(VBASE[pv]||pv)===(VBASE[S.view]||S.view)){S.fch="";S.pch="";S.pacc="";S.ppage=0}
+ $("menu").innerHTML=GROUPS.map(g=>{const it=VIEWS.filter(v=>v[3]===g[0]);return it.length?(g[1]?`<div class="grp" role="presentation">${esc(T(g[1],g[2]))}</div>`:"")+it.map(v=>`<a href="#${v[0]}" class="${v[0]===S.view?"on":""}">${esc(T(v[1],v[2]))}<small data-nt>${esc(T(v[2],v[1]))}</small></a>`).join(""):""}).join("");render()}
+addEventListener("hashchange",nav);
+
+const posts=()=>S.posts.filter(p=>p.brand===S.brand);
+const matchP=(p,a)=>{if(a.channel!==p.channel)return false;const d=parse(p.date);if(!d||a.date<ymd(addD(d,-2))||a.date>ymd(addD(d,7)))return false;const tz=nz(a.title);return (!!p.title&&tz===nz(p.title))||(!!p.keyword&&tz.includes(nz(p.keyword)))};
+function schedAll(){const mine=posts();if(!S.arch)return mine;const pa=pubAll(),used=new Set(),out=[];
+ mine.forEach(p=>{if(p.status==="pub")return;const m=p.date&&p.status!=="idea"?pa.find(a=>a._arch&&!used.has(a.id)&&matchP(p,a)):null;
+  if(m){used.add(m.id);out.push({...p,status:"pub",url:p.url||m.url,acc:p.acc||m.acc,date:m.date,_auto:true})}else out.push(p)});
+ return out.concat(pa.filter(a=>!used.has(a.id)))}
+const inRange=(p,a,b)=>p.date&&p.date>=a&&p.date<=b;
+const isLate=p=>p.date&&p.date<today()&&p.status!=="pub";
+function chipP(p){if(isLate(p))return `<span class="chip s-late">Trễ · ${esc(lab(ST,p.status))}</span>`;return `<span class="chip ${cls(ST,p.status)}">${esc(lab(ST,p.status))}</span>`}
+const nm=id=>id?(S.names[id]||"…"):"Chưa giao";
+
+function banner(){if(!S.db)return `<div class="banner">Chưa kết nối được dữ liệu chung. Hãy mở trang này trên claude.ai khi đã đăng nhập.</div>`;
+ if(S.stale)return `<div class="banner">Chưa tải được dữ liệu mới nhất, số liệu có thể chưa cập nhật.</div>`;
+ if(isView())return `<div class="banner" style="background:var(--accsoft);color:var(--acc)">${esc(T(`Bản xem chỉ đọc · dữ liệu chụp lúc ${(window.claude.builtAt||"").replace("T"," ").slice(0,16)} (giờ máy văn phòng), tự cập nhật nhiều lần mỗi ngày. Muốn sửa, dùng Messeze trên máy văn phòng.`,`읽기 전용 화면 · 데이터 기준 ${(window.claude.builtAt||"").replace("T"," ").slice(0,16)}, 하루 여러 번 자동 갱신. 수정은 사무실 Messeze에서 하세요.`))}</div>`;
+ if(S.canWrite===false)return `<div class="banner">Bạn đang ở quyền chỉ xem. Cần quyền Contributor trở lên để sửa.</div>`;return ""}
+
+function render(){const v=VBASE[S.view]||S.view;S.kwStat=null;S.iqc={};main.innerHTML=banner()+(["dashboard","keywords","inquiries"].includes(v)?impBox():"")+({dashboard:vDash,schedule:vSched,published:vPub,keywords:vKw,inquiries:vInq,work:vWork,brand:vBrand,ai:vAI,channels:vCh,write:vWrite,sga:vSga,questions:vQs}[v])();after[v]&&after[v]();bindCommon();resolveNames();showFrames()}
+const after={};
+
+// ── Đánh giá từng mảng: độ hiển thị trên Naver theo hạng từ khóa (blog · cafe · homepage) + bài tháng này + trạng thái hạng mục ──
+function evalAreas(pMo){const L=kwList()||[],tv=L.reduce((a,k)=>a+(Number(k.vol)||0),0);
+ const ex=f=>{const hit=L.filter(k=>(f?[f]:["blog","cafe","home"]).some(x=>rnums(k[x]).length));const v=hit.reduce((a,k)=>a+(Number(k.vol)||0),0);
+  const t5=L.filter(k=>{const r=(f?[f]:["blog","cafe","home"]).flatMap(x=>rnums(k[x]));return r.length&&Math.min(...r)<=5}).length;
+  return {n:hit.length,pct:L.length?Math.round(hit.length/L.length*100):0,vp:tv?Math.round(v/tv*100):0,t5}};
+ const pc=chs=>pMo?pMo.filter(p=>chs.includes(p.channel)).length:null;
+ const w=a=>(S.works[S.brand+"__"+a]||{}).status;
+ return [
+  {name:T("Viral marketing · Naver blog","바이럴 · 네이버 블로그"),e:ex("blog"),posts:pc(["naver"]),work:w("naver")},
+  {name:T("Viral marketing · Cafe","바이럴 · 카페"),e:ex("cafe"),posts:pc(["cafe"]),work:w("cafe")},
+  {name:T("Homepage (hiện trên Naver)","홈페이지 (네이버 노출)"),e:ex("home"),posts:pc(["column"]),work:w("column")},
+  {name:T("Google · Blogspot + Tistory","구글 · 블로그스팟+티스토리"),e:null,posts:pc(["blogspot","tistory"]),work:w("tistory")||w("blogspot"),why:T("Chưa đo hạng trên Google","구글 순위 미측정")},
+  ...sgaRows(w("sga")),
+  {name:T("Tổng hiển thị Naver (ít nhất 1 kênh)","네이버 전체 노출 (1개 채널 이상)"),e:ex(null),posts:null,work:null,total:true}]}
+// SGA: hệ thống tự tìm từng câu hỏi trên Naver mỗi ngày (server/sga.js), ở đây chỉ tổng hợp kết quả lần đo gần nhất của mỗi câu
+function sgaList(b=S.brand){return (S.sga||[]).filter(x=>x.brand===b)}
+function sgaRows(work){const L=sgaList(),n=L.length,tot=S.sgaInfo&&S.sgaInfo[S.brand]?S.sgaInfo[S.brand].total:0,
+  e=f=>n?{n:L.filter(f).length,pct:Math.round(L.filter(f).length/n*100),vp:null,t5:null,of:n,unit:T("câu","질문"),link:"#sga",few:n<20}:null,
+  why=!isLocal()?T("Chỉ có ở Messeze trên máy văn phòng","사무실 PC의 Messeze에서만 측정"):T("Chưa đo lượt nào. Hệ thống tự đo mỗi ngày sau 10:00","아직 측정 전. 매일 10시 이후 자동 측정");
+ return [{name:T("SGA · Naver AI 브리핑 lấy bài brand làm nguồn","SGA · 네이버 AI 브리핑 출처에 브랜드"),e:e(x=>x.aibBrand),posts:null,work,why,sga:tot},
+  {name:T("SGA · Brand hiện trong kết quả tìm Naver","SGA · 네이버 검색 결과에 브랜드"),e:e(x=>x.aibBrand||x.web),posts:null,work:null,why,sga:tot},
+  {name:T("SGA · ChatGPT · Gemini · Google AI","SGA · ChatGPT·Gemini·구글 AI"),e:null,posts:null,work:null,why:T("Chưa đo tự động được: Google chặn máy đo, ChatGPT/Gemini cần API key","자동 측정 불가: 구글 차단, ChatGPT·Gemini는 API 키 필요")}]}
+const grade=p=>p==null?["",T("Chưa đo","미측정")]:p>=50?["s-pub",T("Tốt","좋음")]:p>=25?["s-review",T("Trung bình","보통")]:["s-late",T("Yếu","약함")];
+function evalCard(pMo){const L=kwList();if(!L)return `<div class="card c12"><h2>${esc(T("Đánh giá từng mảng","영역별 평가"))}</h2><p class="note">${esc(T("Đang tải bộ từ khóa…","키워드 불러오는 중…"))}</p></div>`;
+ const R=evalAreas(pMo),ck=kwChecked();
+ return `<div class="card c12"><div class="row"><h2>${esc(T("Đánh giá từng mảng","영역별 평가"))}</h2><span class="sp"></span><a href="#keywords">${esc(T("Xem từ khóa","키워드 보기"))}</a></div>
+ <p class="note" style="margin-top:0">${esc(T(`Hiển thị = % trong ${L.length} từ khóa của brand đang có hạng trên Naver ở kênh đó, và các từ khóa đó chiếm bao nhiêu % tổng lượng tìm kiếm. Tốt từ 50%, trung bình 25–49%, yếu dưới 25%. Hạng tra gần nhất: ${ck.d?fmtD(ck.d):"—"}. SGA = % câu hỏi khách hay hỏi mà Naver AI 브리핑 lấy bài brand làm nguồn; hệ thống tự tìm từng câu mỗi ngày, không cần ghi tay.`,`노출 = 브랜드 키워드 ${L.length}개 중 해당 채널로 네이버 순위가 있는 비율과 그 키워드의 검색량 비중. 50% 이상 좋음, 25~49% 보통, 25% 미만 약함. 최근 순위 점검: ${ck.d?fmtD(ck.d):"—"}. SGA = 고객 질문 중 네이버 AI 브리핑이 브랜드 글을 출처로 쓴 비율이며, 시스템이 매일 질문을 직접 검색해 측정합니다.`))}</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>${esc(T("Mảng","영역"))}</th><th>${esc(T("Đánh giá","평가"))}</th><th>${esc(T("Hiển thị (% từ khóa)","노출 (키워드 %)"))}</th><th>${esc(T("Chiếm % lượng tìm","검색량 비중"))}</th><th>${esc(T("Top 1–5","1~5위"))}</th><th>${esc(T("Bài tháng này","이번 달 글"))}</th><th>${esc(T("Hạng mục","업무"))}</th></tr></thead><tbody>
+ ${R.map(r=>{const g=r.e&&r.e.few?["",T("Mới đo ít câu","측정 표본 적음")]:grade(r.e?r.e.pct:null);return `<tr${r.total?' style="font-weight:600"':""}><td>${esc(r.name)}</td><td><span class="chip ${g[0]}">${esc(g[1])}</span></td>
+  <td>${r.e?`<div class="bar" style="margin:0;padding:0;grid-template-columns:minmax(80px,1fr) 40px"><span class="tr"><i style="width:${r.e.pct}%"></i></span><em>${r.e.pct}%</em></div><span class="note">${r.e.n}/${r.e.of||L.length}${r.e.unit?" "+esc(r.e.unit):""}${r.sga?` · <a href="#sga">${esc(T(`đã đo ${r.e.of}/${r.sga} câu`,`${r.sga}개 중 ${r.e.of}개 측정`))}</a>`:""}</span>`:`<span class="note">${esc(r.why||"")}</span>`}</td>
+  <td class="r">${r.e&&r.e.vp!=null?r.e.vp+"%":"—"}</td><td class="r">${r.e&&r.e.t5!=null?r.e.t5:"—"}</td><td class="r">${r.posts==null?"—":r.posts}</td>
+  <td>${r.work?`<span class="chip ${cls(WST,r.work)}">${esc(lab(WST,r.work))}</span>`:""}</td></tr>`}).join("")}</tbody></table></div></div>`}
+// ── SGA theo câu hỏi: kết quả hệ thống tự đo (Naver AI 브리핑 + kết quả tìm kiếm) ──
+async function sgaInfo(force){if(!isLocal()||(S.sgaInfo&&!force))return;try{const r=await fetch("/_sga").then(r=>r.json());const had=!!S.sgaInfo;S.sgaInfo=r.questions;if(!had)rerender()}catch(e){}}
+S.sf={f:"all",c:""};
+function vSga(){if(!isLocal())return `<h1>AI hiển thị (SGA)</h1><p class="sub">${esc(T("Mục này chỉ có ở bản Messeze chạy trên máy văn phòng.","사무실 PC의 Messeze에서만 볼 수 있습니다."))}</p>`;
+ const info=S.sgaInfo&&S.sgaInfo[S.brand],L=sgaList(),st=(S.meta&&S.meta.sga)||{},pc=(a,b)=>b?Math.round(a/b*100)+"%":"—";
+ if(!info||!info.total)return `<h1>AI hiển thị (SGA) · ${esc(BNAME[S.brand]||S.brand)}</h1><div class="card empty">${esc(info?T("Brand này chưa có danh sách câu hỏi.","이 브랜드는 질문 목록이 없습니다."):T("Đang tải…","불러오는 중…"))}</div>`;
+ const cats=Object.keys(info.cats),by=c=>L.filter(x=>x.cat===c);
+ const F={all:[T("Tất cả câu đã đo","측정된 전체"),()=>1],src:[T("Brand là nguồn AI 브리핑","AI 브리핑 출처에 브랜드"),x=>x.aibBrand],miss:[T("Có AI 브리핑 nhưng không có brand","AI 브리핑 있음·브랜드 없음"),x=>x.aib&&!x.aibBrand],noaib:[T("Không có AI 브리핑","AI 브리핑 없음"),x=>!x.aib],none:[T("Brand không hiện ở đâu","어디에도 브랜드 없음"),x=>!x.aibBrand&&!x.web]};
+ const rows=L.filter(x=>(!S.sf.c||x.cat===S.sf.c)&&F[S.sf.f][1](x)).sort((a,b)=>(b.aibBrand-a.aibBrand)||(a.cat||"").localeCompare(b.cat||"")||(a.q||"").localeCompare(b.q||""));
+ const yes=t=>`<span class="chip s-pub">${esc(t||T("Có","있음"))}</span>`,no=`<span class="note">—</span>`;
+ const last=st.running?T(`Đang đo: ${st.done||0}/${st.total||0} câu`,`측정 중: ${st.done||0}/${st.total||0}`):st.endedAt?T(`Lần đo gần nhất ${fmtD(st.endedAt.slice(0,10))} ${st.endedAt.slice(11,16)} · ${st.done||0} câu`,`최근 측정 ${fmtD(st.endedAt.slice(0,10))} · ${st.done||0}개`)+(st.error?" · "+st.error:""):T("Chưa đo lượt nào","아직 측정 전");
+ return `<div class="row"><h1 style="margin:0">AI hiển thị (SGA) · ${esc(BNAME[S.brand]||S.brand)}</h1><span class="sp"></span>
+  ${st.running?`<button class="btn" id="sgastop">${esc(T("Dừng đo","측정 중지"))}</button>`:`<button class="btn pri" id="sgarun">${esc(T("Đo ngay 20 câu","지금 20개 측정"))}</button>`}</div>
+ <p class="sub">${esc(T(`Hệ thống tự tìm từng câu hỏi trên Naver mỗi ngày (100 câu/brand, xoay vòng hết ${info.total} câu) và ghi: Naver có hiện AI 브리핑 không, AI 브리핑 có lấy bài của brand làm nguồn không, brand có hiện trong kết quả tìm không. Không cần ghi tay. Câu hỏi lấy từ danh sách câu hỏi của chương trình viết bài.`,`시스템이 매일 질문을 네이버에서 직접 검색해(브랜드당 100개, ${info.total}개 순환) AI 브리핑 노출, 브리핑 출처에 브랜드 글 포함, 검색 결과에 브랜드 노출을 기록합니다. 직접 입력할 필요 없습니다. 질문은 글쓰기 프로그램의 질문 목록입니다.`))}</p>
+ <p class="note" id="sgast">${esc(last)}</p><p class="err" id="sgaerr"></p>
+ <div class="card"><h2>${esc(T("Theo nhóm câu hỏi","질문 그룹별"))}</h2><div class="scroll"><table class="stack"><thead><tr><th>${esc(T("Nhóm","그룹"))}</th><th class="r">${esc(T("Đã đo","측정"))}</th><th class="r">${esc(T("Có AI 브리핑","AI 브리핑 노출"))}</th><th class="r">${esc(T("Brand là nguồn","브랜드 출처"))}</th><th class="r">${esc(T("Tóm tắt nhắc tên brand","요약에 브랜드명"))}</th><th class="r">${esc(T("Brand trong kết quả tìm","검색 결과에 브랜드"))}</th></tr></thead><tbody>
+ ${[...cats,null].map(c=>{const X=c?by(c):L,n=X.length;return `<tr${c?"":' style="font-weight:600"'}><td>${esc(c||T("Tổng","합계"))}</td><td class="r">${n}/${c?info.cats[c]:info.total}</td><td class="r">${pc(X.filter(x=>x.aib).length,n)}</td><td class="r">${pc(X.filter(x=>x.aibBrand).length,n)}</td><td class="r">${pc(X.filter(x=>x.aibText).length,n)}</td><td class="r">${pc(X.filter(x=>x.aibBrand||x.web).length,n)}</td></tr>`}).join("")}</tbody></table></div></div>
+ <div class="card"><div class="row" style="gap:8px"><h2 style="margin:0">${esc(T("Từng câu hỏi","질문별 결과"))}</h2><span class="sp"></span>
+  <select id="sgac" aria-label="${esc(T("Nhóm","그룹"))}"><option value="">${esc(T("Mọi nhóm","전체 그룹"))}</option>${cats.map(c=>`<option ${c===S.sf.c?"selected":""}>${esc(c)}</option>`).join("")}</select>
+  <select id="sgaf" aria-label="${esc(T("Lọc","필터"))}">${Object.entries(F).map(([k,v])=>`<option value="${k}" ${k===S.sf.f?"selected":""}>${esc(v[0])}</option>`).join("")}</select></div>
+ <p class="note">${rows.length} ${esc(T("câu","개"))}. ${esc(T("Bấm vào câu hỏi để xem các nguồn AI 브리핑 đã dùng.","질문을 누르면 AI 브리핑 출처를 볼 수 있습니다."))}</p>
+ ${rows.length?`<div class="scroll"><table class="stack"><thead><tr><th>${esc(T("Câu hỏi","질문"))}</th><th>${esc(T("AI 브리핑","AI 브리핑"))}</th><th>${esc(T("Brand là nguồn","브랜드 출처"))}</th><th>${esc(T("Kết quả tìm","검색 결과"))}</th><th>${esc(T("Ngày đo","측정일"))}</th></tr></thead><tbody>
+ ${rows.slice(0,300).map(x=>`<tr><td><details><summary>${esc(x.q)}</summary><div class="note" style="margin-top:6px">${esc(x.cat||"")} · <a href="https://search.naver.com/search.naver?query=${encodeURIComponent(x.q)}" target="_blank" rel="noopener">${esc(T("Mở Naver","네이버에서 보기"))}</a></div>
+   ${(x.srcs||[]).length?`<ol style="margin:6px 0 0;padding-left:20px">${x.srcs.map(s=>`<li${s.mine?' style="font-weight:600"':""}>${esc(s.name||"")} · ${esc(s.platform||"")} · <a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title||s.url)}</a></li>`).join("")}</ol>`:""}
+   ${x.summary?`<p class="note" style="white-space:pre-wrap;margin-top:6px">${esc(x.summary)}</p>`:""}</details></td>
+  <td>${x.aib?yes():no}</td><td>${x.aibBrand?yes(T(`Có · nguồn #${x.aibPos}`,`있음 · ${x.aibPos}번째`)):x.aib?`<span class="chip s-late">${esc(T("Không","없음"))}</span>`:no}${x.aibText?`<div class="note">${esc(T("có nhắc tên","이름 언급"))}</div>`:""}</td>
+  <td>${x.web?yes():no}</td><td>${esc(fmtD((x.at||"").slice(0,10)))}</td></tr>`).join("")}</tbody></table></div>${rows.length>300?`<p class="note">${esc(T("Hiện 300 câu đầu.","처음 300개만 표시."))}</p>`:""}`:`<div class="empty">${esc(L.length?T("Không có câu nào khớp bộ lọc.","조건에 맞는 질문이 없습니다."):T("Chưa có kết quả đo. Bấm “Đo ngay” hoặc chờ lượt tự đo hằng ngày.","측정 결과가 없습니다. 「지금 측정」을 누르거나 매일 자동 측정을 기다리세요."))}</div>`}</div>`}
+after.sga=()=>{sgaInfo();
+ if($("sgac"))$("sgac").onchange=e=>{S.sf.c=e.target.value;render()};
+ if($("sgaf"))$("sgaf").onchange=e=>{S.sf.f=e.target.value;render()};
+ if($("sgarun"))$("sgarun").onclick=async e=>{e.target.disabled=true;try{const r=await fetch("/_sga/run",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({brands:[S.brand],n:20,by:S.myName||""})}).then(r=>r.json());if(!r.ok)$("sgaerr").textContent=r.error||"";}catch(x){$("sgaerr").textContent=x.message}};
+ if($("sgastop"))$("sgastop").onclick=async e=>{e.target.disabled=true;try{await fetch("/_sga/stop",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:"sga"})})}catch(x){}}};
+// ── Bộ câu hỏi: danh sách gốc từ chương trình viết bài + câu thêm trên Messeze; câu nào đang bật đều được tự đo mỗi ngày ──
+S.qs={};S.qf={c:"",t:"",off:false};
+async function loadQs(force){const b=S.brand;if(S.qs[b]&&!force)return;try{const r=await fetch("/_sga/questions?brand="+encodeURIComponent(b)).then(r=>r.json());S.qs[b]=Array.isArray(r)?r:[];if(S.view==="questions")render()}catch(e){}}
+async function qEdit(body){const r=await fetch("/_sga/q",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({brand:S.brand,by:S.myName||"",...body})}).then(r=>r.json());if(r.error)throw new Error(r.error);await loadQs(true);return r}
+function qResult(x){const r=(S.sga||[]).find(y=>y.id===x.id);if(!r)return `<span class="note">${esc(T("Chưa đo","측정 전"))}</span>`;
+ return (r.aibBrand?`<span class="chip s-pub">${esc(T(`Brand là nguồn #${r.aibPos}`,`브랜드 출처 ${r.aibPos}번째`))}</span>`:r.aib?`<span class="chip s-late">${esc(T("AI 브리핑 không có brand","AI 브리핑에 브랜드 없음"))}</span>`:`<span class="chip">${esc(T("Không có AI 브리핑","AI 브리핑 없음"))}</span>`)+`<div class="note">${esc(fmtD((r.at||"").slice(0,10)))}</div>`}
+function vQs(){const nm=esc(BNAME[S.brand]||S.brand);if(!isLocal())return `<h1>Bộ câu hỏi</h1><p class="sub">${esc(T("Mục này chỉ có ở bản Messeze chạy trên máy văn phòng.","사무실 PC의 Messeze에서만 볼 수 있습니다."))}</p>`;
+ const L=S.qs[S.brand];if(!L)return `<h1>Bộ câu hỏi · ${nm}</h1><div class="card empty">${esc(T("Đang tải…","불러오는 중…"))}</div>`;
+ if(!L.length)return `<h1>Bộ câu hỏi · ${nm}</h1><div class="card empty">${esc(T("Brand này chưa có bộ câu hỏi. Hiện có Redtrans và WinChina.","이 브랜드는 질문 세트가 없습니다. 현재 레드트랜스·윈차이나만 있습니다."))}</div>`;
+ const cats=[...new Set(L.map(x=>x.cat))],on=L.filter(x=>!x.off),t=S.qf.t.trim().toLowerCase();
+ const rows=L.filter(x=>(S.qf.off?x.off:!x.off)&&(!S.qf.c||x.cat===S.qf.c)&&(!t||x.q.toLowerCase().includes(t)));
+ return `<h1>Bộ câu hỏi · ${nm}</h1>
+ <p class="sub">${esc(T(`Các câu khách hay hỏi để đo brand có hiện trong câu trả lời AI không. ${on.length} câu đang được đo, mỗi ngày hệ thống tự tìm 100 câu theo vòng xoay. Câu gốc lấy từ danh sách câu hỏi của chương trình viết bài; câu thêm ở đây chỉ dùng để đo, chưa tự chép sang chương trình viết bài.`,`AI 답변에 브랜드가 나오는지 측정하는 고객 질문 목록입니다. ${on.length}개 측정 중이며 매일 100개씩 순환 자동 측정합니다. 기본 질문은 글쓰기 프로그램의 질문 목록이고, 여기서 추가한 질문은 측정에만 쓰이며 글쓰기 프로그램에는 아직 반영되지 않습니다.`))}</p>
+ <div class="card"><h2>${esc(T("Thêm câu hỏi","질문 추가"))}</h2>
+  <div class="row" style="gap:8px;align-items:flex-start;flex-wrap:wrap"><label style="flex:0 0 220px">${esc(T("Nhóm","그룹"))}<input id="qcat" list="qcats" value="${esc(S.qf.nc||cats[0]||"")}" autocomplete="off"><datalist id="qcats">${cats.map(c=>`<option value="${esc(c)}">`).join("")}</datalist></label>
+  <label style="flex:1 1 360px">${esc(T("Câu hỏi (mỗi dòng 1 câu, viết như khách hỏi)","질문 (한 줄에 하나, 고객 말투로)"))}<textarea id="qnew" rows="3"></textarea></label></div>
+  <div class="row" style="margin-top:8px"><button class="btn pri" id="qadd">${esc(T("Thêm vào bộ câu hỏi","질문 세트에 추가"))}</button><span class="note" id="qmsg" role="status"></span></div></div>
+ <div class="card"><h2>${esc(T("Theo nhóm","그룹별"))}</h2><div class="row" style="gap:6px;flex-wrap:wrap">
+  <button class="btn ${!S.qf.c?"pri":""}" data-qc="">${esc(T("Tất cả","전체"))} · ${on.length}</button>${cats.map(c=>`<button class="btn ${c===S.qf.c?"pri":""}" data-qc="${esc(c)}">${esc(c)} · ${on.filter(x=>x.cat===c).length}</button>`).join("")}</div></div>
+ <div class="card"><div class="row" style="gap:8px;flex-wrap:wrap"><h2 style="margin:0">${esc(S.qf.off?T("Câu đã bỏ đo","측정 제외한 질문"):T("Câu đang đo","측정 중인 질문"))}</h2><span class="sp"></span>
+  <input id="qsearch" type="search" placeholder="${esc(T("Tìm câu hỏi…","질문 검색…"))}" value="${esc(S.qf.t)}" aria-label="${esc(T("Tìm câu hỏi","질문 검색"))}" style="max-width:260px">
+  <button class="btn" id="qoff">${esc(S.qf.off?T("Xem câu đang đo","측정 중인 질문 보기"):T(`Xem câu đã bỏ đo (${L.length-on.length})`,`측정 제외 보기 (${L.length-on.length})`))}</button></div>
+ <p class="note">${rows.length} ${esc(T("câu","개"))}</p>
+ ${rows.length?`<div class="scroll"><table class="stack"><thead><tr><th>${esc(T("Câu hỏi","질문"))}</th><th>${esc(T("Nhóm","그룹"))}</th><th>${esc(T("Nguồn","출처"))}</th><th>${esc(T("Kết quả đo gần nhất","최근 측정 결과"))}</th><th></th></tr></thead><tbody>
+ ${rows.slice(0,400).map(x=>`<tr><td>${esc(x.q)}</td><td>${esc(x.cat)}</td><td><span class="note">${x.src==="add"?esc(T("Thêm trên Messeze","Messeze에서 추가"))+(x.by?" · "+esc(x.by):""):esc(T("Chương trình viết bài","글쓰기 프로그램"))}</span></td><td>${qResult(x)}</td>
+  <td style="white-space:nowrap">${x.off?`<button class="btn" data-qa="on" data-q="${esc(x.q)}">${esc(T("Đo lại","다시 측정"))}</button>`:`<button class="btn" data-qa="off" data-q="${esc(x.q)}">${esc(T("Bỏ đo","측정 제외"))}</button>`}${x.src==="add"?` <button class="btn" data-qa="del" data-q="${esc(x.q)}">${esc(T("Xóa","삭제"))}</button>`:""}</td></tr>`).join("")}</tbody></table></div>${rows.length>400?`<p class="note">${esc(T("Hiện 400 câu đầu, dùng ô tìm để lọc.","처음 400개만 표시, 검색으로 좁혀 보세요."))}</p>`:""}`:`<div class="empty">${esc(T("Không có câu nào.","질문이 없습니다."))}</div>`}</div>`}
+after.questions=()=>{loadQs();
+ main.querySelectorAll("[data-qc]").forEach(b=>b.onclick=()=>{S.qf.c=b.dataset.qc;render()});
+ if($("qoff"))$("qoff").onclick=()=>{S.qf.off=!S.qf.off;render()};
+ if($("qsearch"))$("qsearch").oninput=e=>{S.qf.t=e.target.value;clearTimeout(S.qst);S.qst=setTimeout(()=>{render();const el=$("qsearch");if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length)}},250)};
+ if($("qadd"))$("qadd").onclick=async e=>{const q=$("qnew").value.split(/\n+/).map(x=>x.trim()).filter(Boolean),cat=$("qcat").value.trim();
+  if(!q.length){$("qmsg").textContent=T("Nhập ít nhất 1 câu hỏi.","질문을 1개 이상 입력하세요.");return}
+  e.target.disabled=true;try{const r=await qEdit({op:"add",cat,q});S.qf.nc=cat;S.qf.c=cat;render();$("qmsg").textContent=r.n?T(`Đã thêm ${r.n} câu. Câu mới sẽ được đo trong lượt tới.`,`${r.n}개 추가됨. 다음 측정 때 측정합니다.`):T("Câu này đã có trong bộ câu hỏi.","이미 있는 질문입니다.")}catch(x){$("qmsg").textContent=x.message;e.target.disabled=false}};
+ main.querySelectorAll("[data-qa]").forEach(b=>b.onclick=async()=>{const a=b.dataset.qa;
+  if(a==="del"&&b.dataset.c!=="1"){b.dataset.c="1";b.textContent=T("Bấm lần nữa để xóa","한 번 더 누르면 삭제");return}
+  b.disabled=true;try{await qEdit({op:a,q:b.dataset.q})}catch(x){b.disabled=false;b.textContent=x.message}})};
+// ── Tổng quan = báo cáo tổng thể của brand (chi tiết khách hỏi nằm ở menu Khách hỏi) ──
+function vDash(){const now=new Date(),td=today(),m=monday(now),a=ymd(m),b=ymd(addD(m,6)),SA=schedAll(),wk=SA.filter(p=>inRange(p,a,b));
+ const sched=wk.filter(p=>p.status==="sched").length,pubW=wk.filter(p=>p.status==="pub").length,rev=SA.filter(p=>p.status==="review").length,late=SA.filter(isLate).length;
+ const up=SA.filter(p=>p.date>=td&&p.date<=ymd(addD(now,7))&&p.status!=="pub").sort((x,y)=>(x.date+(x.time||"")).localeCompare(y.date+(y.time||""))).slice(0,6);
+ const pa=S.arch?pubAll():[],y=now.getFullYear(),mo=now.getMonth(),mN=mo+1,m1=ymd(new Date(y,mo,1)),pm1=ymd(new Date(y,mo-1,1)),pmE=ymd(new Date(y,mo-1,Math.min(now.getDate(),new Date(y,mo,0).getDate())));
+ const pMo=pa.filter(p=>p.date>=m1&&p.date<=td),pPm=pa.filter(p=>p.date>=pm1&&p.date<=pmE);
+ const byMo=CH.map(c=>[c[1],pMo.filter(p=>p.channel===c[0]).length,pPm.filter(p=>p.channel===c[0]).length]).filter(x=>x[1]||x[2]),mxMo=Math.max(1,...byMo.map(x=>Math.max(x[1],x[2])));
+ const P=iqLoading()?null:iqPer(),won=P?(P.mo.st["진행확정"]||0):0,rate=P&&P.mo.n?Math.round(won/P.mo.n*100):0;
+ const st=kwStats(),kwN=st?st.all.length:0,t5=st?st.all.filter(k=>k.best!=null&&k.best<=5).length:0,ck=kwChecked();
+ const wsL=AREAS.map(ar=>[ar,S.works[S.brand+"__"+ar[0]]||{}]),issue=wsL.filter(([,w])=>w.status==="block"||w.status==="stop").length;
+ const conf=(S.md||"").split("【확인 필요").length-1;
+ const kpi=(v,l,sub,al)=>`<div class="card kpi c3 ${al?"alert":""}"><b>${v}</b><span>${l}${sub||""}</span></div>`;
+ return `<h1>${esc(T(`Báo cáo tổng thể · ${BNAME[S.brand]||S.brand}`,`종합 보고 · ${BNAME[S.brand]||S.brand}`))}</h1>
+ <p class="sub">${esc(T(`Tháng ${mN}/${y}, tính đến ${fmtD(td)}. Chi tiết từng phần ở menu bên trái.`,`${y}년 ${mN}월, ${fmtD(td)} 기준. 세부 내용은 왼쪽 메뉴에서 확인하세요.`))}</p>
+ <div class="grid">
+ ${kpi(P?P.mo.n:"—",esc(T(`Lượt khách hỏi tháng ${mN}`,`${mN}월 문의`)),P?cmpH(P.mo.n,P.pmo.n,"cùng kỳ tháng trước","지난달 같은 기간"):"")}
+ ${kpi(P?won:"—",esc(T("Đã chốt (진행확정)","진행확정")),P&&P.mo.n?`<br>${esc(T(`tỉ lệ ${rate}% số lượt hỏi`,`문의 대비 ${rate}%`))}`:"")}
+ ${kpi(S.arch?pMo.length:"—",esc(T(`Bài đã đăng tháng ${mN}`,`${mN}월 게시 글`)),S.arch?cmpH(pMo.length,pPm.length,"cùng kỳ tháng trước","지난달 같은 기간"):"")}
+ ${kpi(st?t5:"—",esc(T(st?`Từ khóa top 1–5 / ${kwN}`:"Từ khóa top 1–5",st?`1~5위 키워드 / ${kwN}`:"1~5위 키워드")),st&&ck.d?`<br>${esc(T("tra hạng ","점검 "))}${fmtD(ck.d)}`:"")}
+ ${evalCard(S.arch?pMo:null)}
+
+ <div class="card c6"><div class="row"><h2>${esc(T("Khách hỏi","문의"))}</h2><span class="sp"></span><a href="#inquiries">${esc(T("Xem chi tiết","자세히 보기"))}</a></div>
+  ${P?(()=>{const sts=Object.entries(P.mo.st||{}).filter(x=>x[1]>0).sort((x,y)=>y[1]-x[1]),mx=Math.max(1,...sts.map(x=>x[1]));
+   return `<table><tbody><tr><td><b>${esc(T(`Tháng ${mN}`,`${mN}월`))}</b><br><span class="note">${esc(T(`đã ghi đến ${fmtD(P.last)}`,`${fmtD(P.last)}까지 기록`))}</span></td><td class="r"><b style="font-size:22px">${P.mo.n}</b><span class="note">${cmpH(P.mo.n,P.pmo.n,"cùng kỳ","전월 동기")}</span></td><td class="r">${won}<br><span class="note">${esc(T("đã chốt","확정"))}${P.mo.n?" · "+rate+"%":""}</span></td></tr></tbody></table>
+   ${sts.length?`<div style="margin-top:8px">${sts.map(([k,v])=>`<div class="bar"><span>${esc(k)}</span><span class="tr"><i style="width:${v/mx*100}%"></i></span><em>${v}</em></div>`).join("")}</div>`:""}`})()+`
+  ${P.last<ymd(addD(now,-3))?`<p class="note" style="color:var(--red)">${esc(T(`${BNAME[S.brand]} chưa ghi lượt hỏi nào sau ${fmtD(P.last)}.`,`${BNAME[S.brand]}: ${fmtD(P.last)} 이후 기록 없음.`))}</p>`:""}`
+  :`<p class="note">${esc(iqLoading()?T("Đang tải…","불러오는 중…"):T("Chưa có số liệu khách hỏi.","문의 데이터가 없습니다."))}</p>`}</div>
+
+ <div class="card c6"><div class="row"><h2>${esc(T(`Bài đã đăng tháng ${mN} theo kênh`,`${mN}월 채널별 게시`))}</h2><span class="sp"></span><a href="#published">${esc(T("Xem bài","글 보기"))}</a></div>
+  ${!S.arch?`<p class="note">${S.archErr?esc(S.archErr):esc(T("Đang tải…","불러오는 중…"))}</p>`:byMo.length?byMo.map(x=>`<div class="bar"><span>${esc(x[0])}</span><span class="tr"><i style="width:${x[1]/mxMo*100}%"></i></span><em>${x[1]}</em></div>`).join("")+`<p class="note">${esc(T(`Cùng kỳ tháng trước: ${pPm.length} bài.`,`지난달 같은 기간: ${pPm.length}건.`))}</p>`:`<p class="note">${esc(T("Tháng này chưa có bài nào.","이번 달 게시 글이 없습니다."))}</p>`}</div>
+
+ <div class="card c6"><div class="row"><h2>${esc(T(`Lịch đăng bài · tuần ${fmtD(a)}–${fmtD(b)}`,`게시 일정 · ${fmtD(a)}–${fmtD(b)}`))}</h2><span class="sp"></span><a href="#schedule">${esc(T("Mở lịch","일정 열기"))}</a></div>
+  <table><tbody><tr><td>${esc(T("Đã lên lịch","예정"))}</td><td class="r"><b>${sched}</b></td></tr><tr><td>${esc(T("Đã đăng tuần này","이번 주 게시"))}</td><td class="r"><b>${pubW}</b></td></tr><tr><td>${esc(T("Chờ duyệt","검토 대기"))}</td><td class="r"><b>${rev}</b></td></tr><tr><td>${esc(T("Trễ hạn","지연"))}</td><td class="r"><b style="${late?"color:var(--red)":""}">${late}</b></td></tr></tbody></table>
+  ${up.length?`<h3 style="font-size:15px;margin:14px 0 6px">${esc(T("Sắp tới 7 ngày","향후 7일"))}</h3><div class="list">${up.map(itemHTML).join("")}</div>`:""}</div>
+
+ <div class="card c6"><div class="row"><h2>${esc(T("Hạng mục Messeze","업무 현황"))}</h2><span class="sp"></span><a href="#work">${esc(T("Xem tất cả","전체 보기"))}</a></div>
+  ${issue?`<p class="note" style="color:var(--red)">${esc(T(`${issue} hạng mục đang tạm dừng hoặc bị vướng.`,`${issue}개 항목이 중단 또는 막힘 상태.`))}</p>`:""}
+  <div class="scroll"><table>${wsL.map(([ar,w])=>`<tr><td>${esc(T(ar[1],ar[2]))}</td><td>${w.status?`<span class="chip ${cls(WST,w.status)}">${esc(lab(WST,w.status))}</span>`:'<span class="note">—</span>'}</td></tr>`).join("")}</table></div></div>
+
+ ${isLocal()&&!isView()&&WPORT[S.brand]?`<div class="card c6"><div class="row"><h2>${esc(T("Chương trình viết bài","글쓰기 프로그램"))}</h2><span class="sp"></span><a href="#write">${esc(T("Mở","열기"))}</a></div>
+  <table><tbody>${WCH_ALL.filter(x=>x[0]!=="naver").map(([k,l])=>{const p=WPORT[S.brand][k];return `<tr><td>${esc(l)}</td><td class="r"><span data-run="${p}">${S.wrun[p]?"● "+esc(T("đang chạy","실행 중")):""}</span></td></tr>`}).join("")}</tbody></table></div>`:""}
+ <div class="card ${isLocal()&&!isView()&&WPORT[S.brand]?"c6":"c12"}"><h2>Brand MD</h2>${S.md?`<p>${esc(T("Phiên bản","버전"))} <b>v${S.mdVer}</b>${S.mdAt?` · ${esc(T("cập nhật","갱신"))} ${esc(S.mdAt.slice(0,10))}`:""} · <span class="chip s-review">${conf} ${esc(T("mục cần xác nhận","확인 필요"))}</span></p><a class="btn" href="#brand">${esc(T("Mở Brand MD","브랜드 MD 열기"))}</a>`:`<p class="note">${S.loaded.md?esc(T("Brand này chưa có MD.","이 브랜드는 MD가 없습니다.")):esc(T("Đang tải…","불러오는 중…"))}</p>`}</div>
+ </div>`}
+after.dashboard=()=>{bindNew();if(isLocal()){if(WPORT[S.brand]&&!isView())wStates();sgaInfo()}};
+
+function dashKwInq(){const st=kwStats(),ck=kwChecked();let kc=`<p class="note">${S.db&&(!S.live.meta||!S.live.kw)?"Đang tải bộ từ khóa…":esc(S.kwErr||T("Brand này chưa có bộ từ khóa.","이 브랜드는 키워드가 없습니다."))}</p>`;
+ if(st){const n=st.all.length,t5=st.all.filter(k=>k.best!=null&&k.best<=5).length,no=st.all.filter(k=>k.best==null);
+  const nv=no.reduce((a,k)=>a+(k.vol||0),0).toLocaleString(LOC());
+  kc=`<p><b style="font-size:28px">${t5}</b> ${esc(T(`/ ${n} từ khóa đang ở top 1–5 · ${no.length} từ khóa chưa có hạng (${nv} lượt tìm/tháng)`,`/ ${n}개 키워드가 1~5위 · 순위 없음 ${no.length}개 (월 검색 ${nv}회)`))}</p><p class="note">${esc(T("Lần tra hạng gần nhất: ","최근 순위 점검: "))}${ck.d?fmtD(ck.d):"—"}${ck.by?" · "+esc(ck.by):""}</p>`}
+ return `<div class="card c12"><div class="row"><h2>Từ khóa</h2><span class="sp"></span><a href="#keywords">Xem bộ từ khóa</a></div>${kc}</div>`}
+function dashInq(){const imp=isImp(S.brand),can=imp&&canEdit(),nb=can?`<button class="btn pri" data-inew>${esc(T("+ Ghi lượt hỏi","+ 문의 기록"))}</button>`:"";if(iqLoading())return `<h1>${esc(T("Đang tải số lượt khách hỏi…","문의 현황 불러오는 중…"))}</h1>`;
+ const P=iqPer();if(!P)return `<div class="row"><h1 style="flex:1 1 300px">${esc(T("Khách hỏi tư vấn","문의 현황"))}</h1>${nb}</div>${S.inqDenied&&imp?`<div class="banner">${esc(T("Bạn chưa có quyền xem 문의. Cần quyền Contributor.","문의를 볼 권한이 없습니다. Contributor 권한이 필요합니다."))}</div>`:""}<div class="card empty">${esc((!imp&&S.inqErr)||T("Chưa có số liệu khách hỏi.","문의 데이터가 없습니다."))}</div>`;
+ const mN=P.L.getMonth()+1,won=P.mo.st["진행확정"]||0,rate=P.mo.n?Math.round(won/P.mo.n*100):0,src=imp?"":safeUrl((S.inq[S.brand]||{}).source);
+ const old=P.last<ymd(addD(new Date(),-3)),days=iqD().slice(-22),dmx=Math.max(1,...days.map(d=>d.n));
+ const recent=iqD().slice().reverse().find(d=>d.it&&d.it.length);
+ return `<div class="row"><h1 style="flex:1 1 360px">${esc(T(`Tháng ${mN}: ${P.mo.n} lượt khách hỏi · ${won} đã chốt`,`${mN}월 문의 ${P.mo.n}건 · 진행확정 ${won}건`))}</h1>${nb}</div>
+ <p class="sub">${imp?esc(T(`Chỉ số quan trọng nhất của brand. Người quản lý ghi từng lượt hỏi trong hệ thống, đã ghi đến ${fmtD(P.last)}. Tháng trước cả tháng: ${P.pmAll.n} lượt.`,`브랜드 핵심 지표입니다. 담당자가 시스템에 문의를 한 건씩 기록하며 ${fmtD(P.last)}까지 기록됨. 지난달 전체 ${P.pmAll.n}건.`)):""}${imp?"":esc(T(`Chỉ số quan trọng nhất của brand. Số liệu từ tab 데일리 문의시트, đã nhập đến ${fmtD(P.last)}. Tháng trước cả tháng: ${P.pmAll.n} lượt.`,`브랜드 핵심 지표입니다. 데일리 문의시트 기준, ${fmtD(P.last)}까지 입력됨. 지난달 전체 ${P.pmAll.n}건.`))}${src?` <a href="${esc(src)}" target="_blank" rel="noopener">${esc(T("Mở sheet","시트 열기"))}</a>`:""}</p>
+ ${old?`<div class="banner">${esc(imp?T(`Chưa có lượt hỏi nào được ghi sau ${fmtD(P.last)}. Nhớ ghi lượt hỏi mỗi ngày.`,`${fmtD(P.last)} 이후 기록된 문의가 없습니다. 매일 기록해 주세요.`):T(`Sheet chưa được nhập từ sau ${fmtD(P.last)}. Số liệu dưới đây có thể thiếu.`,`${fmtD(P.last)} 이후 시트 입력이 없습니다. 아래 수치가 빠져 있을 수 있습니다.`))}</div>`:""}
+ <div class="grid">
+ <div class="card kpi c3"><b>${P.ld.n}</b><span>${esc(T("Ngày nhập gần nhất","최근 입력일"))} · ${fmtD(P.last)}</span></div>
+ <div class="card kpi c3"><b>${P.wk.n}</b><span>${esc(T("Tuần này","이번 주"))}${cmpH(P.wk.n,P.pwk.n,"cùng kỳ tuần trước","지난주 같은 기간")}</span></div>
+ <div class="card kpi c3"><b>${P.mo.n}</b><span>${esc(T(`Tháng ${mN}`,`${mN}월`))}${cmpH(P.mo.n,P.pmo.n,"cùng kỳ tháng trước","지난달 같은 기간")}</span></div>
+ <div class="card kpi c3"><b>${won}</b><span>${esc(T(`Đã chốt (진행확정) tháng ${mN}`,`${mN}월 진행확정`))}${P.mo.n?`<br>${esc(T(`tỉ lệ ${rate}% số lượt hỏi`,`문의 대비 ${rate}%`))}`:""}</span></div>
+ <div class="card c12"><h2>${esc(T("Số lượt hỏi mỗi ngày","일별 문의 수"))}</h2><p class="note">${esc(T(`${days.length} ngày làm việc gần nhất`,`최근 ${days.length}영업일`))}</p>
+ <div class="cols" style="grid-template-columns:repeat(${days.length},minmax(0,1fr));height:170px">${days.map(d=>`<div class="col" title="${esc(fmtD(d.d))}: ${d.n}"><em>${d.n}</em><i style="height:${d.n/dmx*100}%"></i><span>${d.d.slice(8)}</span></div>`).join("")}</div></div>
+ <div class="card c4"><h2>${esc(T(`Khách hỏi về gì · tháng ${mN}`,`${mN}월 문의 유형`))}</h2>${barsH(ent(P.mo.t),iqT,T("Sheet chưa chia theo loại.","유형 미입력"))}</div>
+ <div class="card c4"><h2>${esc(T("Khách liên hệ qua","문의 경로"))}</h2>${barsH(ent(P.mo.ch,IQCH.map(x=>x[0])),iqC,T("Chưa có dữ liệu.","데이터 없음"))}</div>
+ <div class="card c4"><h2>${esc(T("Kết quả tư vấn","상담 결과"))}</h2>${barsH(ent(P.mo.st,IQST.map(x=>x[0])),iqS,T("Chưa có dữ liệu.","데이터 없음"))}</div>
+ <div class="card c12"><div class="row"><h2>${esc(T("Khách hỏi gần nhất","최근 문의 내용"))}${recent?` · ${fmtD(recent.d)}`:""}</h2><span class="sp"></span><a href="#inquiries">${esc(T("Xem tất cả lượt hỏi","전체 문의 보기"))}</a></div>
+ ${recent?`<div class="list">${recent.it.slice(0,10).map(i=>iqItem(recent.d,i)).join("")}</div>`:`<div class="empty">${esc(T("Sheet chưa ghi nội dung câu hỏi.","문의 세부내용이 없습니다."))}</div>`}</div>
+ </div>`}
+
+function itemHTML(p){return `<div class="item" data-id="${esc(p.id)}" tabindex="0"><span class="d">${fmtD(p.date)}${p.time?"<br>"+esc(p.time):""}</span><span><span class="t">${esc(p.title||"(chưa có tiêu đề)")}</span><br><span class="m">${esc(lab(CH,p.channel))} · ${esc(p._arch?(p.acc||""):nm(p.owner))}${p._arch||p._auto?" · "+esc(T("tự động","자동")):""}</span></span>${chipP(p)}</div>`}
+function bindNew(){main.querySelectorAll("[data-new]").forEach(b=>b.onclick=()=>openPost(null));
+ main.querySelectorAll(".item[data-id]").forEach(el=>{const f=()=>{const p=S.posts.find(x=>x.id===el.dataset.id)||schedAll().find(x=>x.id===el.dataset.id);if(!p)return;const q=schedAll().find(x=>x.id===p.id)||p;openPost(q._arch?{...q,_new:true}:q)};el.onclick=f;el.onkeydown=e=>{if(e.key==="Enter")f()}})}
+
+function vSched(){let a,b;const m=monday(new Date());
+ if(S.range==="week"){a=ymd(m);b=ymd(addD(m,6))}else if(S.range==="next"){a=ymd(addD(m,7));b=ymd(addD(m,13))}else if(S.range==="month"){const d=new Date();a=ymd(new Date(d.getFullYear(),d.getMonth(),1));b=ymd(new Date(d.getFullYear(),d.getMonth()+1,0))}else{a="0000";b="9999"}
+ let L=schedAll().filter(p=>inSc(p.channel)&&(S.range==="all"?true:inRange(p,a,b)));if(S.fch)L=L.filter(p=>p.channel===S.fch);if(S.fst)L=L.filter(p=>S.fst==="late"?isLate(p):p.status===S.fst);
+ L.sort((x,y)=>((x.date||"9")+(x.time||"")).localeCompare((y.date||"9")+(y.time||"")));const nAll=L.length;if(S.range==="all"){L.reverse();L=L.slice(0,300)}
+ const g={};L.forEach(p=>(g[p.date||"—"]=g[p.date||"—"]||[]).push(p));
+ return `<h1>${esc(T("Lịch đăng bài","게시 일정"))} · ${scName()}</h1><p class="sub">${esc(scope()==="sga"?T("Kênh SGA: Tistory, Blogspot, Homepage. Mỗi bài là một dòng: kênh, ngày giờ (giờ Hàn), người phụ trách, trạng thái, kết quả.","SGA 채널: 티스토리·블로그스팟·홈페이지. 한 줄에 글 하나: 채널·일시(KST)·담당·상태·결과."):T("Kênh viral: Naver blog, cafe, Instagram, Threads, card news, Shorts, newsletter. Mỗi bài là một dòng: kênh, ngày giờ (giờ Hàn), người phụ trách, trạng thái, kết quả.","바이럴 채널: 네이버 블로그·카페·인스타·스레드·카드뉴스·쇼츠·뉴스레터. 한 줄에 글 하나: 채널·일시(KST)·담당·상태·결과."))}</p>
+ <p class="banner" style="background:var(--bluesoft);color:var(--blue)">${esc(T(`Bài đã đăng (Naver blog, cafe, Tistory, Blogspot, column) được hệ thống tự thêm vào lịch mỗi sáng${S.arch?` · lần gom gần nhất ${S.arch.updatedAt}`:""}. Chỉ cần lên lịch trước cho bài sắp viết; khi bài lên mạng, hệ thống thấy cùng từ khóa hoặc tiêu đề sẽ tự chuyển sang “Đã đăng”.`,`게시된 글(네이버 블로그·카페·티스토리·블로그스팟·칼럼)은 매일 아침 시스템이 일정에 자동 추가합니다${S.arch?` · 최근 수집 ${S.arch.updatedAt}`:""}. 앞으로 쓸 글만 미리 예약하면 되고, 글이 올라가면 같은 키워드나 제목을 찾아 자동으로 「게시 완료」로 바뀝니다.`))}</p>
+ ${writeCard()}
+ <div class="card"><div class="row">
+ <select id="rg" style="width:auto">${[["week","Tuần này"],["next","Tuần sau"],["month","Tháng này"],["all","Tất cả"]].map(x=>`<option value="${x[0]}" ${S.range===x[0]?"selected":""}>${x[1]}</option>`).join("")}</select>
+ <select id="fc" style="width:auto"><option value="">Mọi kênh</option>${scCH().map(c=>`<option value="${c[0]}" ${S.fch===c[0]?"selected":""}>${esc(c[1])}</option>`).join("")}</select>
+ <select id="fs" style="width:auto"><option value="">Mọi trạng thái</option>${ST.map(s=>`<option value="${s[0]}" ${S.fst===s[0]?"selected":""}>${esc(s[1])}</option>`).join("")}<option value="late" ${S.fst==="late"?"selected":""}>Trễ hạn</option></select>
+ <span class="sp"></span><button class="btn pri" data-new>+ Thêm bài</button></div>
+ ${!S.loaded.posts?`<p class="note">Đang tải…</p>`:L.length?Object.keys(g).map(d=>`<div class="day">${d==="—"?"Chưa có ngày":fmtD(d)}</div><div class="list">${g[d].map(itemHTML).join("")}</div>`).join(""):`<div class="empty">Không có bài nào khớp bộ lọc.</div>`}${S.range==="all"&&nAll>L.length?`<p class="note">${esc(T(`Hiện ${L.length} bài mới nhất trên ${nAll}. Xem đủ ở trang Bài đã đăng.`,`최근 ${L.length}건 표시 (전체 ${nAll}건). 전체는 게시 완료 콘텐츠에서 보세요.`))}</p>`:""}
+ <p class="note">Gợi ý tần suất tháng 12: mỗi tuần 1 Reels (= 1 Shorts), 2 card news, 3 Threads. Giờ đăng (giờ Hàn): Threads 08:00 · card news 12:00 · Reels 20:00.</p></div>`}
+after.schedule=()=>{bindNew();bindWrite();$("rg").onchange=e=>{S.range=e.target.value;render()};$("fc").onchange=e=>{S.fch=e.target.value;render()};$("fs").onchange=e=>{S.fst=e.target.value;render()}};
+
+// ── hạng bài trên Naver: server tự tìm từ khóa của bài mỗi ngày (sga.js rankRun), ở đây chỉ tra kết quả ──
+function postKey(u){u=String(u||"");let m=u.match(/blog\.naver\.com\/([\w-]+)\/(\d{6,})/i)||u.match(/blogId=([\w-]+)&(?:amp;)?logNo=(\d+)/i);if(m)return "b:"+m[1].toLowerCase()+"/"+m[2];
+ m=u.match(/cafe\.naver\.com\/(?:ca-fe\/cafes\/\d+\/articles\/|[\w-]+\/)(\d{3,})/i)||u.match(/articleid=(\d+)/i);return m?"c:"+m[1]:webKey(u)}
+// bài ngoài Naver (Tistory, Blogspot, homepage) — giống webKey trong local-server/sga.js
+function webKey(u){try{const x=new URL(String(u||"").replace(/&amp;/g,"&")),h=x.hostname.toLowerCase().replace(/^(www|m)\./,"");if(/(^|\.)(naver\.(com|net)|pstatic\.net)$/.test(h))return "";let p;try{p=decodeURIComponent(x.pathname.replace(/%(?![0-9a-f]{2})/gi,"%25"))}catch(e){p=x.pathname}p=p.replace(/\/+$/,"");if(h.endsWith(".tistory.com"))p=p.replace(/^\/m(?=\/)/,"");if(!p)return "";const q=/[?&](id|p|no|idx|wr_id|post)=/.test(x.search)?x.search:"";return "u:"+h+p.toLowerCase()+q}catch(e){return ""}}
+// hạng bài SGA: mỗi bài đo theo từ khóa · cụm từ khóa · câu hỏi khách hay hỏi (server ghép sẵn ở postq/<brand>), vị trí = thứ tự trong khối 웹사이트 của Naver
+const QT={kw:["Từ khóa","키워드"],ph:["Cụm từ khóa","키워드 구"],q:["Câu hỏi khách","고객 질문"]};
+function sgaRank(p){if(!SGA_CH.includes(p.channel))return null;const key=postKey(p.url),pq=key&&S.postq&&S.postq[S.brand];const e=pq&&pq.map&&pq.map[key];if(!e)return null;const ix=rankIx();
+ return e.qs.map(([t,q])=>{const d=ix.by[S.brand+"|"+q];const w=d&&d.wn!==undefined;return {t,q,on:!!w,pos:w?(d.wpos||{})[key]||null:null,n:w?d.wn:0,prev:w&&d.prevAt?((d.prevw||{})[key]||null):undefined,aib:d?(d.aib||{})[key]||null:null,at:d?d.at:""}})}
+function rkSum(p){const L=sgaRank(p);if(L){const on=L.filter(x=>x.on),ps=on.map(x=>x.pos).filter(Boolean);return {pos:ps.length?Math.min(...ps):null,aib:L.some(x=>x.aib),on:on.length>0}}
+ const r=rankOf(p);return r?{pos:r.pos,aib:!!r.aib,on:true}:null}
+function sgaCell(p){const L=sgaRank(p);if(!L)return `<span class="note">${esc(T("chưa có truy vấn","측정 질의 없음"))}</span>`;
+ return L.map(x=>{const mv=x.prev===undefined||!x.pos?"":x.prev==null?` <span class="note" style="color:var(--green,#2e7d32)">${esc(T("mới vào","신규"))}</span>`:x.prev>x.pos?` <span class="note" style="color:var(--green,#2e7d32)">▲${x.prev-x.pos}</span>`:x.prev<x.pos?` <span class="note" style="color:var(--red)">▼${x.pos-x.prev}</span>`:"";
+  const v=!x.on?`<span class="note">${esc(T("chưa đo","미측정"))}</span>`:x.pos?`<b>${x.pos}</b><span class="note">${esc(T("","위"))}</span>${mv}`:`<span class="note">${esc(T(`ngoài top ${x.n}`,`${x.n}위 밖`))}</span>`;
+  return `<div class="sgr" title="${esc(x.q)}${x.at?" · "+esc(x.at.slice(0,10)):""}"><span class="note">${esc(T(...QT[x.t]))}</span> ${v}${x.aib?` <span class="chip s-pub">AI 브리핑</span>`:""}<br><span class="note sgq">${esc(x.q)}</span></div>`}).join("")+
+  `<div class="sgr"><span class="note">Google</span> <span class="note">${esc(T("chưa kết nối","미연결"))}</span></div>`}
+function sgaNote(){const st=(S.meta&&S.meta.sgarank)||{},pq=(S.postq&&S.postq[S.brand])||{},n=Object.keys(pq.map||{}).length;
+ const qs=new Set();Object.values(pq.map||{}).forEach(e=>e.qs.forEach(x=>qs.add(x[1])));const ix=rankIx();let done=0;qs.forEach(q=>{const d=ix.by[S.brand+"|"+q];if(d&&d.wn!==undefined)done++});
+ return `<div class="row" style="margin-top:12px;gap:8px"><p class="note" style="margin:0;flex:1 1 300px">${esc(T(`Hạng SGA trên Naver = vị trí của bài trong khối 웹사이트 (mỗi kết quả là 1 hạng) khi tìm: từ khóa trong bộ từ khóa có trong tiêu đề · cụm từ khóa (vế đầu tiêu đề) · câu hỏi khách hay hỏi gần nhất trong Bộ câu hỏi. Đo bài 90 ngày gần nhất, mỗi truy vấn đo lại sau 3 ngày (tối đa 150 lần tìm/ngày, sau 10:00). AI 브리핑 = bài được AI 브리핑 trích làm nguồn. Google cần kết nối Search Console. ${n} bài · ${qs.size} truy vấn · đã đo ${done}.`,`SGA 네이버 순위 = 웹사이트 영역 안의 순서(결과 1개=1위). 질의: 제목에 들어간 키워드 · 키워드 구(제목 앞부분) · 질문 세트의 가장 가까운 고객 질문. 최근 90일 글, 질의마다 3일 간격 재측정(하루 최대 150회, 10시 이후). 구글은 Search Console 연결 필요. 글 ${n}개 · 질의 ${qs.size}개 · 측정 ${done}개.`))}${st.running?` · ${esc(T(`đang đo ${st.done||0}/${st.total||0}`,`측정 중 ${st.done||0}/${st.total||0}`))}`:st.error?` · ${esc(st.error)}`:""}</p>
+ ${st.running?`<button class="btn" id="skstop">${esc(T("Dừng","중지"))}</button>`:`<button class="btn" id="skrun">${esc(T("Đo hạng ngay","지금 순위 측정"))}</button>`}</div>`}
+const headKw=t=>{const h=String(t||"").split(/[,，:|]/)[0].trim();return h.length>=2&&h.length<=30?h:""};
+function rankIx(){if(S.rankIx)return S.rankIx;const by={},hit={};(S.rank||[]).forEach(d=>{by[d.brand+"|"+d.k]=d;for(const [k,v] of Object.entries(d.pos||{})){const o=hit[k];if(!o||v<o.pos)hit[k]={pos:v,d}}});return S.rankIx={by,hit}}
+function rankOf(p){if(p.channel!=="naver"&&p.channel!=="cafe")return null;const key=postKey(p.url);if(!key)return null;const ix=rankIx(),k=p.keyword||headKw(p.title),d=ix.by[S.brand+"|"+k];
+ if(d){const pos=(d.pos||{})[key]||null,pv=(d.prev||{})[key]||null;return {k,pos,prev:d.prevAt?pv:undefined,aib:(d.aib||{})[key]||null,n:d.n,at:d.at}}
+ const h=ix.hit[key];return h?{k:h.d.k,pos:h.pos,prev:h.d.prevAt?((h.d.prev||{})[key]||null):undefined,aib:(h.d.aib||{})[key]||null,n:h.d.n,at:h.d.at,other:true}:null}
+function rankCell(p){const r=rankOf(p);if(!r)return `<span class="note">—</span>`;
+ const mv=r.prev===undefined||!r.pos?"":r.prev==null?` <span class="note" style="color:var(--green,#2e7d32)">${esc(T("mới vào","신규"))}</span>`:r.prev>r.pos?` <span class="note" style="color:var(--green,#2e7d32)">▲${r.prev-r.pos}</span>`:r.prev<r.pos?` <span class="note" style="color:var(--red)">▼${r.pos-r.prev}</span>`:"";
+ return (r.pos?`<b style="font-size:17px">${r.pos}${esc(T("",""))}</b><span class="note">${esc(T("","위"))}</span>${mv}`:`<span class="note">${esc(T(`ngoài top ${r.n||""}`,`${r.n||""}위 밖`))}</span>`)+
+  (r.aib?`<br><span class="chip s-pub" style="margin-top:3px">${esc(T(`AI 브리핑 #${r.aib}`,`AI 브리핑 ${r.aib}번째`))}</span>`:"")+`<br><span class="note">${esc(r.k)}${r.other?" *":""} · ${esc(fmtD((r.at||"").slice(0,10)))}</span>`}
+function rankNote(){const st=(S.meta&&S.meta.rank)||{},ds=(S.rank||[]).filter(d=>d.brand===S.brand),has=new Set();ds.forEach(d=>Object.keys(d.pos||{}).forEach(k=>has.add(k)));
+ const last=ds.reduce((a,d)=>d.at>a?d.at:a,"");
+ return `<div class="row" style="margin-top:12px;gap:8px"><p class="note" style="margin:0;flex:1 1 300px">${esc(T(`Hạng Naver = vị trí của bài trong các bài blog/cafe trên trang 통합검색 khi tìm từ khóa của bài (phần đầu tiêu đề), không tính AI 브리핑 và quảng cáo. Hệ thống tự đo mỗi ngày sau 10:00 cho từ khóa của bài đăng trong 90 ngày. ▲▼ so với lần đo trước. Dấu * = bài đang có hạng ở từ khóa khác. Đã đo ${ds.length} từ khóa, ${has.size} bài đang có hạng${last?`, lần đo gần nhất ${fmtD(last.slice(0,10))} ${last.slice(11,16)}`:""}.`,`네이버 순위 = 글 키워드(제목 앞부분)를 통합검색했을 때 블로그·카페 글 중 위치(AI 브리핑·광고 제외). 최근 90일 글의 키워드를 매일 10시 이후 자동 측정, ▲▼는 직전 측정 대비, * = 다른 키워드로 순위 있음. 키워드 ${ds.length}개 측정, 순위 있는 글 ${has.size}건${last?`, 최근 측정 ${fmtD(last.slice(0,10))}`:""}.`))}${st.running?" · "+esc(T(`Đang đo ${st.done||0}/${st.total||0}`,`측정 중 ${st.done||0}/${st.total||0}`)):""}</p>
+ ${st.running?"":`<button class="btn" id="rkrun">${esc(T("Đo hạng ngay","지금 순위 측정"))}</button>`}</div>`}
+function pubFilter(all){const q=S.pq.trim().toLowerCase();return all.filter(p=>(!S.prk||(()=>{const r=rkSum(p);return S.prk==="top5"?r&&r.pos&&r.pos<=5:S.prk==="has"?r&&r.pos:S.prk==="out"?r&&r.on&&!r.pos:S.prk==="aib"?r&&r.aib:true})())&&(!S.pch||p.channel===S.pch)&&(!S.pacc||p.acc===S.pacc)&&(!S.pmon||(p.date||"").startsWith(S.pmon))&&(!q||(p.title||"").toLowerCase().includes(q)||(p.keyword||"").toLowerCase().includes(q)||(p.cat||"").toLowerCase().includes(q)))}
+function vPub(){if(!S.arch&&!S.archErr)return `<h1>Bài đã đăng</h1><div class="card empty">Đang tải danh sách bài đã đăng…</div>`;
+ const all=pubAll().filter(p=>inSc(p.channel)),now=new Date(),d30=ymd(addD(now,-30)),d14=ymd(addD(now,-14)),mon=ymd(now).slice(0,7);
+ const acc={};all.forEach(p=>{const k=(p.channel||"")+"|"+(p.acc||"—");const a=acc[k]=acc[k]||{ch:p.channel,acc:p.acc||"—",n:0,n30:0,last:""};a.n++;if(p.date>=d30)a.n30++;if((p.date||"")>a.last)a.last=p.date||""});
+ const accs=Object.values(acc).sort((x,y)=>CH.findIndex(c=>c[0]===x.ch)-CH.findIndex(c=>c[0]===y.ch)||y.n-x.n);
+ const months=[];for(let i=11;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push(d.getFullYear()+"-"+pad(d.getMonth()+1))}
+ const mc=months.map(m=>all.filter(p=>(p.date||"").startsWith(m)).length),mx=Math.max(1,...mc);
+ const L=pubFilter(all),per=50,pages=Math.max(1,Math.ceil(L.length/per));if(S.ppage>=pages)S.ppage=pages-1;const pg=L.slice(S.ppage*per,S.ppage*per+per);
+ const n30=all.filter(p=>p.date>=d30).length,nm=all.filter(p=>(p.date||"").startsWith(mon)).length;
+ const accOpts=[...new Set(all.filter(p=>!S.pch||p.channel===S.pch).map(p=>p.acc).filter(Boolean))].sort();
+ return `<h1>${scName()?scName()+" · ":""}${esc(T(`${all.length.toLocaleString(LOC())} bài đã đăng · ${n30} bài trong 30 ngày qua`,`게시 완료 ${all.length.toLocaleString(LOC())}건 · 최근 30일 ${n30}건`))}</h1>
+ <p class="sub">${esc(scope()==="sga"?T("SGA · gom từ Tistory, Blogspot, column homepage","SGA · 티스토리·블로그스팟·홈페이지 칼럼에서 수집"):T("Viral · gom từ Naver blog và cafe","바이럴 · 네이버 블로그·카페에서 수집"))}${S.arch?` · ${esc(T("cập nhật","업데이트"))} ${esc(S.arch.updatedAt)} ${esc(T("(giờ Hàn)","(KST)"))}`:""}. ${scope()==="sga"?"":esc(T("Instagram, Threads, YouTube nhập tay bằng “+ Thêm bài đã đăng”.","인스타그램·스레드·유튜브는 「+ 게시글 추가」 버튼으로 직접 입력합니다."))}</p>
+ ${S.archErr?`<div class="banner">${esc(S.archErr)}</div>`:""}
+ <div class="grid">
+ <div class="card kpi c3"><b>${all.length.toLocaleString(LOC())}</b><span>Tổng số bài</span></div>
+ <div class="card kpi c3"><b>${nm}</b><span>Tháng này</span></div>
+ <div class="card kpi c3"><b>${n30}</b><span>30 ngày qua</span></div>
+ <div class="card kpi c3 ${accs.some(a=>a.last<d14)?"alert":""}"><b>${accs.filter(a=>a.last<d14).length}</b><span>Tài khoản 14 ngày chưa có bài</span></div>
+ <div class="card c7"><h2>Số bài theo tháng · 12 tháng</h2><div class="cols">${months.map((m,i)=>`<div class="col" title="${m}: ${mc[i]} bài"><em>${mc[i]}</em><i style="height:${mc[i]/mx*100}%"></i><span>${m.slice(5)}/${m.slice(2,4)}</span></div>`).join("")}</div></div>
+ <div class="card c5"><h2>Theo tài khoản</h2><div class="scroll"><table><thead><tr><th>Tài khoản</th><th class="r">Tổng</th><th class="r">30 ngày</th><th>Bài mới nhất</th></tr></thead><tbody>
+ ${accs.map(a=>`<tr><td>${esc(lab(CH,a.ch))}<br><span class="note">${esc(a.acc)}</span></td><td class="r">${a.n}</td><td class="r">${a.n30}</td><td>${a.last?fmtD(a.last):"—"}${a.last<d14?' <span class="chip s-late">lâu chưa đăng</span>':""}</td></tr>`).join("")}</tbody></table></div></div>
+ <div class="card c12"><div class="row">
+ <input id="pq" type="search" placeholder="Tìm theo tiêu đề, từ khóa, danh mục… (kiểm tra chủ đề đã viết chưa)" value="${esc(S.pq)}" style="flex:2 1 260px">
+ <select id="pch" style="width:auto"><option value="">Mọi kênh</option>${scCH().map(c=>`<option value="${c[0]}" ${S.pch===c[0]?"selected":""}>${esc(c[1])}</option>`).join("")}</select>
+ <select id="pacc" style="width:auto"><option value="">Mọi tài khoản</option>${accOpts.map(a=>`<option ${S.pacc===a?"selected":""}>${esc(a)}</option>`).join("")}</select>
+ ${isLocal()?`<select id="prk" style="width:auto" aria-label="${esc(T("Lọc theo hạng","순위 필터"))}"><option value="">${esc(T("Mọi hạng","전체 순위"))}</option>${[["has",T("Đang có hạng","순위 있음")],["top5",T("Top 1–5","1~5위")],["out",T("Ngoài top","순위 밖")],["aib",T("Được AI 브리핑 trích","AI 브리핑 인용")]].map(o=>`<option value="${o[0]}" ${S.prk===o[0]?"selected":""}>${esc(o[1])}</option>`).join("")}</select>`:""}
+ <select id="pmon" style="width:auto"><option value="">Mọi tháng</option>${months.slice().reverse().map(m=>`<option ${S.pmon===m?"selected":""}>${m}</option>`).join("")}</select>
+ <span class="sp"></span><button class="btn" id="pcsv">Sao chép CSV</button><button class="btn pri" id="pnew">+ Thêm bài đã đăng</button></div>
+ <p class="note">${L.length.toLocaleString(LOC())} bài khớp bộ lọc</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Ngày</th><th>Kênh · tài khoản</th><th>Tiêu đề</th><th>${esc(scope()==="sga"?T("Hạng Naver (웹사이트) · Google","네이버(웹사이트)·구글 순위"):T("Hạng Naver","네이버 순위"))}</th><th class="r">Lượt xem</th><th class="r">Hỏi Kakao</th><th></th></tr></thead><tbody>
+ ${pg.map(p=>`<tr><td style="white-space:nowrap">${fmtD(p.date)}<br><span class="note">${esc((p.date||"").slice(0,4))}</span></td><td>${esc(lab(CH,p.channel))}<br><span class="note">${esc(p.acc||"")}</span></td>
+ <td>${safeUrl(p.url)?`<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title||"(không tiêu đề)")}</a>`:esc(p.title||"(không tiêu đề)")}${p.keyword?`<br><span class="note">Từ khóa: ${esc(p.keyword)}</span>`:""}</td>
+ <td style="${scope()==="sga"?"min-width:220px":"white-space:nowrap"}">${scope()==="sga"?sgaCell(p):rankCell(p)}</td><td class="r">${p.views!=null?esc(p.views):"—"}</td><td class="r">${p.inq!=null?esc(p.inq):"—"}</td><td><button class="btn" data-ed="${esc(p.id)}" style="min-height:36px;padding:6px 10px">Sửa</button></td></tr>`).join("")||`<tr><td colspan="7" class="empty">Không có bài nào khớp.</td></tr>`}
+ </tbody></table></div>
+ ${pages>1?`<div class="row" style="margin-top:12px"><button class="btn" id="pprev" ${S.ppage?"":"disabled"}>‹ Trước</button><span class="note">Trang ${S.ppage+1} / ${pages}</span><button class="btn" id="pnext" ${S.ppage<pages-1?"":"disabled"}>Sau ›</button></div>`:""}
+ ${isLocal()?(scope()==="sga"?sgaNote():rankNote()):""}
+ <p class="note">Lượt xem tự lấy được với cafe; các kênh khác nhập tay khi kiểm tra số liệu. Danh sách được làm mới bằng script <code>E:\\15. MESSEZE\\tools\\collect_published.py</code>.</p></div></div>`}
+after.published=()=>{const all=pubAll();
+ const re=(k,v)=>{S[k]=v;S.ppage=0;render()};let t;
+ if(!$("pq"))return;$("pq").oninput=e=>{clearTimeout(t);t=setTimeout(()=>{S.pq=e.target.value;S.ppage=0;render();const q=$("pq");q.focus();q.setSelectionRange(q.value.length,q.value.length)},250)};
+ $("pch").onchange=e=>{S.pacc="";re("pch",e.target.value)};$("pacc").onchange=e=>re("pacc",e.target.value);$("pmon").onchange=e=>re("pmon",e.target.value);if($("prk"))$("prk").onchange=e=>re("prk",e.target.value);
+ if($("skrun"))$("skrun").onclick=async e=>{e.target.disabled=true;try{const r=await fetch("/_rank/run",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({brands:[S.brand],by:S.myName||"",sga:true})}).then(r=>r.json());if(!r.ok){e.target.textContent=r.error||"Lỗi"}}catch(x){e.target.textContent=x.message}};
+ if($("skstop"))$("skstop").onclick=async e=>{e.target.disabled=true;try{await fetch("/_sga/stop",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:"sgarank"})})}catch(x){}};
+ if($("rkrun"))$("rkrun").onclick=async e=>{e.target.disabled=true;try{const r=await fetch("/_rank/run",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({brands:[S.brand],by:S.myName||""})}).then(r=>r.json());if(!r.ok){e.target.textContent=r.error||"Lỗi"}}catch(x){e.target.textContent=x.message}};
+ if($("pprev"))$("pprev").onclick=()=>{S.ppage--;render()};if($("pnext"))$("pnext").onclick=()=>{S.ppage++;render()};
+ $("pnew").onclick=()=>openPost({_new:true,channel:scope()==="sga"?"tistory":"reels",status:"pub",pillar:"other",date:today(),time:""});
+ main.querySelectorAll("[data-ed]").forEach(b=>b.onclick=()=>{const p=all.find(x=>x.id===b.dataset.ed);if(p)openPost(p._arch?{...p,_new:true}:p)});
+ $("pcsv").onclick=async()=>{const rows=[["date","channel","account","title","url","views","inquiries"],...pubFilter(all.filter(p=>inSc(p.channel))).map(p=>[p.date,lab(CH,p.channel),p.acc,p.title,p.url,p.views??"",p.inq??""])];
+  const csv=rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\n");try{await navigator.clipboard.writeText(csv);$("pcsv").textContent="Đã sao chép"}catch(e){$("pcsv").textContent="Không sao chép được"}}};
+
+function kwFilter(all){const q=nz(S.kq);let L=all.filter(k=>(!S.kt||k.lv===S.kt)&&(!S.kr||rk(k)===S.kr)&&(!q||k.z.includes(q)));
+ const by={vol:(a,b)=>(b.vol||0)-(a.vol||0),rank:(a,b)=>(a.best??999)-(b.best??999)||(b.vol||0)-(a.vol||0),few:(a,b)=>(a.posts??0)-(b.posts??0)||(b.vol||0)-(a.vol||0),old:(a,b)=>(a.last||"0").localeCompare(b.last||"0")||(b.vol||0)-(a.vol||0),chk:(a,b)=>(a.checkedAt||"0").localeCompare(b.checkedAt||"0")||(b.vol||0)-(a.vol||0)}[S.ks]||((a,b)=>(b.vol||0)-(a.vol||0));return L.sort(by)}
+const rkCell=s=>!s?'<span class="note">—</span>':s==="없음"?`<span class="chip">${esc(T("đã tra · không có","점검 · 없음"))}</span>`:esc(s);
+const LST=[["발행 완료","Đã đăng","s-pub"],["발행 대기 중","Đã đặt lịch","s-sched"],["세이브원고","Bản nháp lưu","s-write"]];
+// ── tra hạng tự động (server): chọn từ khóa → tra; hoặc tra tất cả; mỗi ngày hệ thống tự tra 100 từ lâu chưa tra nhất + từ khóa của bài mới ──
+S.ksel=new Set();
+function kwCheckBar(L){const st=(S.meta&&S.meta.kwcheck)||{},au=(S.meta&&S.meta.rank)||{},n=S.ksel.size;
+ const run=st.running?T(`Đang tra hạng ${st.done||0}/${st.total||0} từ khóa…`,`순위 점검 중 ${st.done||0}/${st.total||0}…`):st.endedAt?T(`Lần tra gần nhất: ${st.done||0} từ khóa · ${fmtD(st.endedAt.slice(0,10))} ${st.endedAt.slice(11,16)}`,`최근 점검: ${st.done||0}개 · ${fmtD(st.endedAt.slice(0,10))}`)+(st.error?" · "+st.error:""):"";
+ return `<div class="row" style="margin-top:10px;gap:8px;flex-wrap:wrap">
+  <button class="btn pri" id="kck" ${n&&!st.running?"":"disabled"}>${esc(T(`Tra hạng ${n} từ đã chọn`,`선택한 ${n}개 순위 점검`))}</button>
+  <button class="btn" id="kckall" ${st.running?"disabled":""}>${esc(T(`Tra hạng tất cả (${(kwList()||[]).length})`,`전체 순위 점검 (${(kwList()||[]).length})`))}</button>
+  ${n?`<button class="btn" id="kclr">${esc(T("Bỏ chọn","선택 해제"))}</button>`:""}
+  ${st.running?`<button class="btn" id="kstop">${esc(T("Dừng","중지"))}</button>`:""}
+  <span class="note" role="status">${esc(run)}</span></div>
+ <p class="note" style="margin:6px 0 0">${esc(T(`Cách tính hạng: tìm từ khóa trên Naver, bỏ AI 브리핑, quảng cáo, clip…, rồi đánh số các bài blog/cafe từ bài đầu tiên 1, 2, 3… Blog/Cafe = vị trí các bài của brand; Trang chủ = thứ tự trang web của brand trong khối 웹사이트. Mỗi lần tra khoảng 7 giây/từ. Hệ thống còn tự tra mỗi ngày sau 10:00 (từ khóa của bài mới + 100 từ lâu chưa tra nhất)${au.endedAt?`, lần tự tra gần nhất ${fmtD(au.endedAt.slice(0,10))}`:""}.`,`순위 계산: 네이버 검색 → AI 브리핑·광고·클립 제외 → 첫 블로그/카페 글부터 1, 2, 3… 번호. 블로그/카페 = 브랜드 글 위치, 홈페이지 = 웹사이트 영역에서의 순서. 키워드당 약 7초. 매일 10시 이후 자동 점검(새 글 키워드 + 오래 미점검 100개).`))}</p>`}
+function vKw(){const st=kwStats(),imp=isImp(S.brand),can=imp&&canEdit();
+ if(!st)return `<h1>${esc(T("Từ khóa","키워드"))}</h1><div class="card empty">${esc(S.db&&(!S.live.meta||!S.live.kw)?T("Đang tải bộ từ khóa…","키워드 불러오는 중…"):S.kwErr||T("Brand này chưa có bộ từ khóa.","이 브랜드는 키워드가 없습니다."))}</div>`;
+ const all=st.all,nMain=all.filter(k=>k.lv==="main").length,cnt=k=>all.filter(x=>rk(x)===k).length,no=all.filter(k=>k.best==null),d14=ymd(addD(new Date(),-14)),ck=kwChecked();
+ const pick=all.filter(k=>(k.best==null||k.best>5)&&(!k.last||k.last<d14)).sort((a,b)=>(b.vol||0)-(a.vol||0)).slice(0,12);
+ const L=kwFilter(all),per=50,pages=Math.max(1,Math.ceil(L.length/per));if(S.kpage>=pages)S.kpage=pages-1;const pg=L.slice(S.kpage*per,S.kpage*per+per);
+ const log=kwLogAll(),wk=ymd(monday(new Date())),lw=log.filter(l=>l.d>=wk),noPm=log.filter(l=>l.pm===false&&l.status!=="발행 완료"&&l.main).length;
+ const mx=Math.max(1,...RK.map(r=>cnt(r[0]))),old=imp?all.filter(k=>!k.checkedAt||k.checkedAt<d14).length:0,ed=S.kedit&&can,ck2=isLocal()&&imp&&!ed;
+ return `<h1>${esc(T(`Bộ từ khóa · ${nMain} chính, ${all.length-nMain} phụ`,`키워드 · 메인 ${nMain}개, 서브 ${all.length-nMain}개`))}</h1>
+ <p class="sub">${esc(imp?T(`Theo dõi hạng trên Naver (블로그 · 카페 · 홈페이지), người quản lý nhập trực tiếp ở đây. Lần tra gần nhất: ${ck.d?fmtD(ck.d):"—"}${ck.by?" · "+ck.by:""}.`,`네이버 순위(블로그 · 카페 · 홈페이지)를 담당자가 여기서 직접 입력합니다. 최근 점검: ${ck.d?fmtD(ck.d):"—"}${ck.by?" · "+ck.by:""}.`)
+  :T(`Đang đọc từ Google Sheet (ngày kiểm tra ${ck.d||"?"}). Chuyển dữ liệu vào hệ thống để nhập trực tiếp.`,`구글 시트에서 읽는 중 (점검일 ${ck.d||"?"}). 시스템으로 이전하면 여기서 직접 입력할 수 있습니다.`))}</p>
+ <div class="grid">
+ <div class="card kpi c3"><b>${cnt("t3")+cnt("t5")}</b><span>Đang ở top 1–5</span></div>
+ <div class="card kpi c3"><b>${cnt("t10")+cnt("far")}</b><span>Có hạng nhưng ngoài top 5</span></div>
+ <div class="card kpi c3 alert"><b>${no.length}</b><span>Chưa có hạng ở kênh nào</span></div>
+ ${imp?`<div class="card kpi c3 ${old?"alert":""}"><b>${old}</b><span>${esc(T("Từ khóa chưa tra hạng trong 14 ngày","14일간 순위 미점검 키워드"))}</span></div>`:`<div class="card kpi c3"><b>${no.reduce((a,k)=>a+(k.vol||0),0).toLocaleString(LOC())}</b><span>Lượt tìm/tháng của từ khóa chưa có hạng</span></div>`}
+ <div class="card c7"><h2>Nên viết tiếp</h2><p class="note">Chưa vào top 5, 14 ngày qua chưa dùng, lượt tìm cao trước.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Từ khóa</th><th class="r">Lượt tìm/tháng</th><th>Hạng tốt nhất</th><th class="r">Bài đã viết</th><th></th></tr></thead><tbody>
+ ${pick.map(k=>`<tr><td><b>${esc(k.k)}</b><br><span class="note">${k.lv==="main"?"Chính":"Phụ"}${k.last?` · dùng lần cuối ${fmtD(k.last)}`:""}</span></td><td class="r">${k.vol!=null?k.vol.toLocaleString(LOC()):"—"}</td><td>${k.best!=null?k.best+"위":'<span class="chip s-late">chưa có</span>'}</td><td class="r">${k.posts??"…"}</td><td><button class="btn" data-plan="${esc(k.k)}" style="min-height:36px;padding:6px 10px">Lên lịch</button></td></tr>`).join("")||`<tr><td colspan="5" class="empty">Không còn từ khóa nào cần ưu tiên.</td></tr>`}</tbody></table></div></div>
+ <div class="card c5"><h2>Phân bố hạng</h2>${RK.map(r=>`<div class="bar"><span>${esc(r[1])}</span><span class="tr"><i style="width:${cnt(r[0])/mx*100}%"></i></span><em>${cnt(r[0])}</em></div>`).join("")}
+ <p class="note" style="margin-top:12px">${esc(T("Hạng tốt nhất = vị trí cao nhất của brand trong 3 cột Blog · Cafe · Trang chủ.","최고 순위 = 블로그 · 카페 · 홈페이지 3개 열 중 가장 높은 순위."))}${st.arch?"":" Đang chờ danh sách bài đã đăng để đếm số bài."}</p></div>
+ <div class="card c12"><div class="row">
+ <input id="kq" type="search" placeholder="Tìm từ khóa…" value="${esc(S.kq)}" style="flex:2 1 200px">
+ <select id="kt" style="width:auto"><option value="">Chính + phụ</option><option value="main" ${S.kt==="main"?"selected":""}>Từ khóa chính</option><option value="sub" ${S.kt==="sub"?"selected":""}>Từ khóa phụ</option></select>
+ <select id="kr" style="width:auto"><option value="">Mọi hạng</option>${RK.map(r=>`<option value="${r[0]}" ${S.kr===r[0]?"selected":""}>${esc(r[1])}</option>`).join("")}</select>
+ <select id="ks" style="width:auto">${[["vol","Lượt tìm cao trước"],["rank","Hạng cao trước"],["few","Ít bài trước"],["old","Lâu chưa dùng trước"],["chk","Lâu chưa tra hạng trước"]].map(x=>`<option value="${x[0]}" ${S.ks===x[0]?"selected":""}>${esc(T(x[1],{vol:"검색량 높은 순",rank:"순위 높은 순",few:"글 적은 순",old:"오래 미사용 순",chk:"오래 미점검 순"}[x[0]]))}</option>`).join("")}</select>
+ ${can?`<button class="btn ${ed?"pri":""}" id="kedit">${esc(ed?T("Xong","완료"):T("Nhập hạng","순위 입력"))}</button><button class="btn" id="kadd">${esc(T("+ Thêm từ khóa","+ 키워드 추가"))}</button>`:""}</div>
+ ${ed?`<p class="banner" style="margin:10px 0 0">${esc(T("Gõ số hạng vào ô, ví dụ 3 hoặc 3, 7. Gõ x nếu đã tra mà không thấy bài. Rời ô là lưu ngay, ngày tra tự ghi là hôm nay.","칸에 순위를 입력하세요 (예: 3 또는 3, 7). 점검했는데 글이 없으면 x. 칸을 벗어나면 바로 저장되고 점검일은 오늘로 기록됩니다."))}</p>`:""}
+ ${ck2?kwCheckBar(L):""}
+ <p class="note">${L.length} từ khóa khớp bộ lọc</p>
+ <div class="scroll"><table class="stack"><thead><tr>${ck2?`<th style="width:34px"><input type="checkbox" id="kall" aria-label="${esc(T("Chọn cả trang","이 페이지 전체 선택"))}" ${pg.length&&pg.every(k=>S.ksel.has(k.id))?"checked":""}></th>`:""}<th>Từ khóa</th><th class="r">Lượt tìm/tháng</th><th>Blog</th><th>Cafe</th><th>Trang chủ</th><th class="r">Bài đã viết</th><th>${esc(T("Tra hạng","점검일"))}</th><th>Ghi chú</th></tr></thead><tbody>
+ ${pg.map(k=>{const cell=f=>ed?`<td><input data-kf="${f}" data-kid="${esc(k.id)}" value="${esc(k[f]||"")}" aria-label="${esc(k.k)} ${f}" style="min-height:36px;padding:4px 8px;font-size:14px;width:7.5em"></td>`:`<td>${rkCell(k[f])}</td>`;
+  return `<tr>${ck2?`<td><input type="checkbox" data-ksel="${esc(k.id)}" aria-label="${esc(k.k)}" ${S.ksel.has(k.id)?"checked":""}></td>`:""}<td>${safeUrl(k.url)?`<a href="${esc(k.url)}" target="_blank" rel="noopener">${esc(k.k)}</a>`:esc(k.k)}<br><span class="note">${k.lv==="main"?"Chính":"Phụ"}${k.type?" · "+esc(k.type):""}${k.last?` · ${esc(T("dùng","사용"))} ${fmtD(k.last)}`:""}</span></td><td class="r">${k.vol!=null?k.vol.toLocaleString(LOC()):"—"}</td>${cell("blog")}${cell("cafe")}${cell("home")}<td class="r">${k.posts??"…"}</td>
+  <td style="white-space:nowrap">${k.checkedAt?fmtD(k.checkedAt):"—"}${k.checkedBy?`<br><span class="note">${esc(k.checkedBy)}</span>`:""}</td><td class="note">${esc(k.note)}${can?`<br><button class="btn" data-ked="${esc(k.id)}" style="min-height:32px;padding:4px 10px;margin-top:4px">Sửa</button>`:""}</td></tr>`}).join("")||`<tr><td colspan="${ck2?9:8}" class="empty">Không có từ khóa nào khớp.</td></tr>`}
+ </tbody></table></div>
+ ${pages>1?`<div class="row" style="margin-top:12px"><button class="btn" id="kprev" ${S.kpage?"":"disabled"}>‹ Trước</button><span class="note">Trang ${S.kpage+1} / ${pages}</span><button class="btn" id="knext" ${S.kpage<pages-1?"":"disabled"}>Sau ›</button></div>`:""}
+ <p class="note">Bài đã viết = số bài đã đăng có từ khóa trong tiêu đề (mọi kênh). Bấm tên từ khóa để mở kết quả tìm kiếm Naver.</p></div>
+ <div class="card c12"><div class="row"><h2>${esc(T("Nhật ký đăng bài Naver","네이버 게시 기록"))}</h2><span class="sp"></span>${canEdit()?`<button class="btn" id="klog">${esc(T("+ Lên lịch bài","+ 게시 예약"))}</button>`:""}</div>
+ <p class="sub" style="margin-bottom:10px">${esc(T(`Tuần này ${lw.length} bài trong nhật ký`,`이번 주 ${lw.length}건 기록`))}${noPm?` · <span class="chip s-review">${esc(T(`${noPm} bài chưa có PM duyệt`,`PM 미승인 ${noPm}건`))}</span>`:""}. ${esc(T(`Bài đã đăng trên Naver blog và cafe được hệ thống tự thêm vào mỗi sáng${S.arch?` (lần gom gần nhất ${S.arch.updatedAt})`:""}, từ khóa tự nhận theo tiêu đề. Không cần ghi tay; bấm “Bổ sung” nếu muốn thêm PM duyệt hoặc kết quả kiểm tra hiển thị.`,`네이버 블로그·카페에 게시된 글은 매일 아침 시스템이 자동으로 추가합니다${S.arch?` (최근 수집 ${S.arch.updatedAt})`:""}. 키워드는 제목에서 자동 인식합니다. 직접 입력할 필요 없고, PM 승인이나 노출 체크를 적으려면 「보완」을 누르세요.`))}${imp?"":" "+esc(T("Dòng cũ chép từ tab 데일리 포스팅.","이전 기록은 데일리 포스팅 탭에서 복사됨."))}</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Ngày</th><th>Kênh · tài khoản</th><th>Từ khóa</th><th>Tiêu đề</th><th>Người viết</th><th>Trạng thái</th><th>Kiểm tra hiển thị</th></tr></thead><tbody>
+ ${log.slice(0,40).map(l=>`<tr><td style="white-space:nowrap">${fmtD(l.d)}</td><td>${esc(l.media==="카페"?"Cafe":"Blog")}<br><span class="note">${esc(l.acc)}</span></td><td><b>${esc(l.main)}</b>${l.sub?`<br><span class="note">${esc(l.sub)}</span>`:""}</td>
+ <td>${safeUrl(l.url)?`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.title||"(xem bài)")}</a>`:esc(l.title)}${l.memo?`<br><span class="note">${esc(l.memo)}</span>`:""}${l.pid&&canEdit()?`<br><button class="btn" data-pe="${esc(l.pid)}" style="min-height:32px;padding:4px 10px;margin-top:4px">Sửa</button>`:""}${l.auto&&canEdit()&&safeUrl(l.url)?`<br><button class="btn" data-pa="${esc(l.url)}" style="min-height:32px;padding:4px 10px;margin-top:4px">${esc(T("Bổ sung","보완"))}</button>`:""}</td>
+ <td>${esc(l.who||l.team||"—")}${l.auto&&l.who?`<br><span class="note">${esc(T("đoán theo tài khoản","계정 기준 추정"))}</span>`:""}${l.pm===true?'<br><span class="note">PM đã duyệt</span>':""}</td><td><span class="chip ${cls(LST,l.status)}">${esc(lab(LST,l.status)||"—")}</span>${l.auto?`<br><span class="note">${esc(T("tự động","자동"))}</span>`:""}</td><td class="note">${esc(l.exp||"—")}</td></tr>`).join("")||`<tr><td colspan="7" class="empty">Nhật ký trống.</td></tr>`}
+ </tbody></table></div><p class="note">${esc(T(`Hiện 40 dòng mới nhất trên tổng ${log.length}.`,`최근 40건 표시 (전체 ${log.length}건)`))}</p></div></div>`}
+after.keywords=()=>{if(!$("kq"))return;let t;const re=(k,v)=>{S[k]=v;S.kpage=0;render()};
+ $("kq").oninput=e=>{clearTimeout(t);t=setTimeout(()=>{S.kq=e.target.value;S.kpage=0;render();const q=$("kq");q.focus();q.setSelectionRange(q.value.length,q.value.length)},250)};
+ $("kt").onchange=e=>re("kt",e.target.value);$("kr").onchange=e=>re("kr",e.target.value);$("ks").onchange=e=>re("ks",e.target.value);
+ if($("kprev"))$("kprev").onclick=()=>{S.kpage--;render()};if($("knext"))$("knext").onclick=()=>{S.kpage++;render()};
+ if($("kedit"))$("kedit").onclick=()=>{S.kedit=!S.kedit;render()};
+ main.querySelectorAll("[data-ksel]").forEach(c=>c.onchange=()=>{c.checked?S.ksel.add(c.dataset.ksel):S.ksel.delete(c.dataset.ksel);render()});
+ if($("kall"))$("kall").onchange=e=>{main.querySelectorAll("[data-ksel]").forEach(c=>e.target.checked?S.ksel.add(c.dataset.ksel):S.ksel.delete(c.dataset.ksel));render()};
+ if($("kclr"))$("kclr").onclick=()=>{S.ksel.clear();render()};
+ const kgo=async(body,btn)=>{btn.disabled=true;try{const r=await fetch("/_rank/run",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({brands:[S.brand],by:S.myName||"",...body})}).then(r=>r.json());if(!r.ok){btn.textContent=r.error||"Lỗi";return}S.ksel.clear()}catch(x){btn.textContent=x.message}};
+ if($("kck"))$("kck").onclick=e=>kgo({ids:[...S.ksel]},e.target);
+ if($("kckall"))$("kckall").onclick=e=>{const b=e.target;if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent=T(`Bấm lần nữa: tra ${(kwList()||[]).length} từ, khoảng ${Math.ceil((kwList()||[]).length*7/60)} phút`,`한 번 더 누르면 ${(kwList()||[]).length}개 점검 (약 ${Math.ceil((kwList()||[]).length*7/60)}분)`);return}kgo({all:true},b)};
+ if($("kstop"))$("kstop").onclick=async e=>{e.target.disabled=true;try{await fetch("/_sga/stop",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({key:"kwcheck"})})}catch(x){}};if($("kadd"))$("kadd").onclick=()=>openKw(null);
+ if($("klog"))$("klog").onclick=()=>openPost({_new:true,channel:"naver",status:"sched",pillar:"other",date:today(),time:""});
+ main.querySelectorAll("[data-pa]").forEach(b=>b.onclick=()=>{const l=kwLogAll().find(x=>x.auto&&x.url===b.dataset.pa);if(!l)return;const p=pubAll().find(x=>x.url===l.url)||{};openPost({...p,_new:true,id:p._arch?undefined:p.id,channel:l.media==="카페"?"cafe":"naver",status:"pub",acc:l.acc,title:l.title,url:l.url,date:l.d,keyword:l.main,sub:l.sub,writer:l.who,pillar:p.pillar||"other",time:p.time||""})});
+ main.querySelectorAll("[data-ked]").forEach(b=>b.onclick=()=>openKw(S.kwDocs.find(k=>k.id===b.dataset.ked)));
+ main.querySelectorAll("[data-pe]").forEach(b=>b.onclick=()=>openPost(S.posts.find(p=>p.id===b.dataset.pe)));
+ const ins=[...main.querySelectorAll("[data-kf]")];
+ ins.forEach((el,i)=>{el.onchange=()=>saveRank(el.dataset.kid,el.dataset.kf,el.value,el);el.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();const nx=ins[i+3]||ins[i+1];if(nx)nx.focus();else el.blur()}}});
+ main.querySelectorAll("[data-plan]").forEach(b=>b.onclick=()=>openPost({_new:true,channel:"naver",status:"idea",pillar:"other",date:"",time:"",keyword:b.dataset.plan}))};
+async function saveRank(id,f,v,el){const k=S.kwDocs.find(x=>x.id===id);if(!k||!S.db)return;const val=normRank(v);if(el)el.value=val;if(val===(k[f]||""))return;
+ const d=today(),h=(k.hist||[]).filter(x=>x.d!==d);h.push({d,blog:k.blog||"",cafe:k.cafe||"",home:k.home||"",[f]:val});
+ try{await S.db.doc("keywords/"+id).update({[f]:val,checkedAt:d,checkedBy:S.myName||"",hist:h.slice(-30),updatedAt:new Date().toISOString(),updatedBy:S.me||null});if(el)el.style.borderColor="var(--ok)"}
+ catch(e){if(el){el.style.borderColor="var(--red)";el.title=T("Lưu không được: ","저장 실패: ")+(e.message||e.code)}}}
+function openKw(k){const n=!k;k=k||{lv:"main"};
+ $("pf").innerHTML=`<h2 class="full">${esc(n?T("Thêm từ khóa","키워드 추가"):T("Sửa từ khóa","키워드 수정"))} · ${esc(BNAME[S.brand]||S.brand)}</h2>
+ <label class="f full">${esc(T("Từ khóa","키워드"))}<input name="k" value="${esc(k.k)}" required></label>
+ <label class="f">${esc(T("Loại","구분"))}<select name="lv"><option value="main" ${k.lv==="main"?"selected":""}>${esc(T("Từ khóa chính","메인 키워드"))}</option><option value="sub" ${k.lv==="sub"?"selected":""}>${esc(T("Từ khóa phụ","서브 키워드"))}</option></select></label>
+ <label class="f">${esc(T("Lượt tìm/tháng","월 검색량"))}<input type="number" min="0" name="vol" value="${esc(k.vol??"")}"></label>
+ <label class="f full">${esc(T("Link tìm kiếm Naver (통검 링크)","통검 링크"))}<input name="url" value="${esc(k.url)}" placeholder="https://search.naver.com/…"></label>
+ <label class="f">${esc(T("Dạng kết quả (통검 유형)","통검 유형"))}<input name="type" value="${esc(k.type)}"></label>
+ <label class="f">Blog<input name="blog" value="${esc(k.blog)}" placeholder="3, 7"></label>
+ <label class="f">Cafe<input name="cafe" value="${esc(k.cafe)}"></label>
+ <label class="f">${esc(T("Trang chủ","홈페이지"))}<input name="home" value="${esc(k.home)}"></label>
+ <label class="f full">${esc(T("Ghi chú","메모"))}<input name="note" value="${esc(k.note)}"></label>
+ <div class="row full">${n?"":`<button type="button" class="btn" id="kdel">${esc(T("Xóa","삭제"))}</button>`}<span class="sp"></span><button type="button" class="btn" id="kcancel">${esc(T("Đóng","닫기"))}</button><button class="btn pri" id="ksave">${esc(T("Lưu","저장"))}</button></div>
+ <p class="note full" id="kerr"></p>`;
+ $("dlg").showModal();$("kcancel").onclick=()=>$("dlg").close();
+ if($("kdel"))$("kdel").onclick=async()=>{if($("kdel").dataset.c!=="1"){$("kdel").dataset.c="1";$("kdel").textContent=T("Bấm lần nữa để xóa","한 번 더 누르면 삭제");return}
+  try{await S.db.doc("keywords/"+k.id).delete();$("dlg").close()}catch(e){$("kerr").textContent=T("Không xóa được: ","삭제 실패: ")+(e.message||e.code)}};
+ $("pf").onsubmit=async e=>{e.preventDefault();if(!S.db){$("kerr").textContent=T("Chưa kết nối dữ liệu.","데이터에 연결되지 않았습니다.");return}
+  const f=new FormData($("pf")),s=x=>String(f.get(x)||"").trim(),word=s("k"),lv=s("lv")==="sub"?"sub":"main",now=new Date().toISOString(),d0=today();
+  const d={brand:S.brand,lv,k:word,vol:s("vol")===""?null:Math.max(0,Number(s("vol"))),url:s("url"),type:s("type"),note:s("note"),blog:normRank(s("blog")),cafe:normRank(s("cafe")),home:normRank(s("home")),updatedAt:now,updatedBy:S.me||null};
+  const rc=["blog","cafe","home"].some(x=>d[x]!==(k[x]||""));if(rc){d.checkedAt=d0;d.checkedBy=S.myName||"";d.hist=[...(k.hist||[]).filter(x=>x.d!==d0),{d:d0,blog:d.blog,cafe:d.cafe,home:d.home}].slice(-30)}
+  $("ksave").disabled=true;
+  try{if(n){const id=S.brand+"__"+hsh(lv+"|"+word);if(S.kwDocs.some(x=>x.id===id))throw new Error(T("từ khóa này đã có","이미 있는 키워드입니다"));await S.db.doc("keywords/"+id).set({hist:[],checkedAt:"",checkedBy:"",...d})}else await S.db.doc("keywords/"+k.id).update(d);$("dlg").close()}
+  catch(e2){$("ksave").disabled=false;$("kerr").textContent=T("Lưu không được: ","저장 실패: ")+(e2.message||e2.code)}}}
+
+function vInq(){const ds=iqD(),imp=isImp(S.brand),can=imp&&canEdit(),src=imp?"":safeUrl((S.inq[S.brand]||{}).source),nb=can?`<button class="btn pri" data-inew>${esc(T("+ Ghi lượt hỏi","+ 문의 기록"))}</button>`:"";
+ if(iqLoading())return `<h1>${esc(T("Khách hỏi tư vấn","문의 현황"))}</h1><div class="card empty">${esc(T("Đang tải…","불러오는 중…"))}</div>`;
+ if(!ds.length)return `<div class="row"><h1 style="flex:1 1 300px">${esc(T("Khách hỏi tư vấn","문의 현황"))}</h1>${nb}</div>${S.inqDenied&&imp?`<div class="banner">${esc(T("Bạn chưa có quyền xem 문의. Cần quyền Contributor.","문의를 볼 권한이 없습니다. Contributor 권한이 필요합니다."))}</div>`:""}<div class="card empty">${esc((!imp&&S.inqErr)||T("Chưa có số liệu khách hỏi.","문의 데이터가 없습니다."))}</div>`;
+ const months=[...new Set(ds.map(d=>d.d.slice(0,7)))],cur=months.includes(S.imon)?S.imon:months[months.length-1];
+ const md=ds.filter(d=>d.d.startsWith(cur)),s=iqSum(md),won=s.st["진행확정"]||0,lost=(s.st["진행불가"]||0)+(s.st["이탈디비"]||0);
+ const mc=months.map(mm=>{const x=iqSum(ds.filter(d=>d.d.startsWith(mm)));return [mm,x.n,x.st["진행확정"]||0,x.nd]}),mmx=Math.max(1,...mc.map(x=>x[1]));
+ const its=md.slice().reverse().flatMap(d=>(d.it||[]).map(i=>({...i,d:d.d}))),fit=its.filter(i=>!S.ist||i.st===S.ist);
+ const curLab=T(`tháng ${Number(cur.slice(5))}/${cur.slice(0,4)}`,`${cur.slice(0,4)}년 ${Number(cur.slice(5))}월`);
+ return `<h1>${esc(T(`Khách hỏi (문의) · ${curLab}: ${s.n} lượt`,`문의 · ${curLab} ${s.n}건`))}</h1>
+ <p class="sub">${imp?esc(T(`Người quản lý ghi từng lượt hỏi bằng nút “+ Ghi lượt hỏi”. Số liệu trước ngày chuyển hệ thống (${fmtD(((S.meta[S.brand]||{}).importedAt||"").slice(0,10))}) chép từ sheet 데일리 문의시트.`,`담당자가 「+ 문의 기록」으로 문의를 한 건씩 기록합니다. 시스템 이전일(${fmtD(((S.meta[S.brand]||{}).importedAt||"").slice(0,10))}) 이전 수치는 데일리 문의시트에서 복사됨.`)):""}${imp?"":esc(T(`Nguồn: tab 데일리 문의시트 (nhóm nhập mỗi ngày). Trang lấy về lúc ${(S.inq[S.brand]||{}).updatedAt||"?"} (giờ Hàn).`,`출처: 데일리 문의시트(팀 매일 입력). 페이지 반영 ${(S.inq[S.brand]||{}).updatedAt||"?"} (KST).`))}${src?` <a href="${esc(src)}" target="_blank" rel="noopener">${esc(T("Mở sheet","시트 열기"))}</a>`:""}</p>
+ <div class="row" style="margin-bottom:16px"><label class="note" for="imon">${esc(T("Xem tháng","월 선택"))}</label><select id="imon" style="width:auto">${months.slice().reverse().map(mm=>`<option value="${mm}" ${mm===cur?"selected":""}>${esc(mLab(mm))}</option>`).join("")}</select><span class="sp"></span>${nb}</div>${S.inqDenied&&imp?`<div class="banner">${esc(T("Bạn chưa có quyền xem 문의. Cần quyền Contributor.","문의를 볼 권한이 없습니다. Contributor 권한이 필요합니다."))}</div>`:""}
+ <div class="grid">
+ <div class="card kpi c3"><b>${s.n}</b><span>${esc(T(`Tổng lượt hỏi · ${s.nd} ngày làm việc`,`총 문의 · ${s.nd}영업일`))}</span></div>
+ <div class="card kpi c3"><b>${s.nd?(s.n/s.nd).toFixed(1):"0"}</b><span>${esc(T("Trung bình mỗi ngày","하루 평균"))}</span></div>
+ <div class="card kpi c3"><b>${won}</b><span>${esc(T("Đã chốt (진행확정)","진행확정"))}${s.n?`<br>${esc(T(`${Math.round(won/s.n*100)}% số lượt hỏi`,`문의 대비 ${Math.round(won/s.n*100)}%`))}`:""}</span></div>
+ <div class="card kpi c3 ${lost?"alert":""}"><b>${lost}</b><span>${esc(T("Không nhận được + khách bỏ đi","진행불가 + 이탈디비"))}</span></div>
+ ${iqLiveCard(cur)}
+ <div class="card c12"><h2>${esc(T("Lượt hỏi theo tháng","월별 문의 수"))}</h2><p class="note">${esc(T("Số trên cột: tổng lượt hỏi · số đã chốt.","막대 위 숫자: 총 문의 · 진행확정"))}</p>
+ <div class="cols" style="grid-template-columns:repeat(${mc.length},minmax(0,1fr));height:170px">${mc.map(x=>`<div class="col" title="${esc(mLab(x[0]))}: ${x[1]} · ${x[2]}"><em>${x[1]}${x[2]?` · ${x[2]}`:""}</em><i style="height:${x[1]/mmx*100}%;${x[0]===cur?"":"opacity:.45"}"></i><span>${esc(mLab(x[0]))}</span></div>`).join("")}</div>
+ <p class="note">${esc(T("Tháng đang chạy chưa đủ ngày, so với tháng trước nên xem ở Tổng quan (cùng kỳ).","진행 중인 달은 일수가 적으므로 전월 비교는 대시보드(같은 기간)를 보세요."))}</p></div>
+ <div class="card c4"><h2>${esc(T("Hỏi về dịch vụ gì","문의 유형"))}</h2>${barsH(ent(s.t),iqT,T("Sheet chưa chia theo loại.","유형 미입력"))}</div>
+ <div class="card c4"><h2>${esc(T("Khách liên hệ qua","문의 경로"))}</h2>${barsH(ent(s.ch,IQCH.map(x=>x[0])),iqC,T("Chưa có dữ liệu.","데이터 없음"))}</div>
+ <div class="card c4"><h2>${esc(T("Kết quả tư vấn","상담 결과"))}</h2>${barsH(ent(s.st,IQST.map(x=>x[0])),iqS,T("Chưa có dữ liệu.","데이터 없음"))}</div>
+ <div class="card c12"><h2>${esc(T("Theo ngày","일별 현황"))}</h2><div class="scroll"><table class="stack"><thead><tr><th>${esc(T("Ngày","날짜"))}</th><th class="r">${esc(T("Lượt hỏi","문의"))}</th><th>${esc(T("Loại","유형"))}</th><th>${esc(T("Kênh","경로"))}</th><th>${esc(T("Kết quả","결과"))}</th></tr></thead><tbody>
+ ${md.slice().reverse().map(d=>`<tr><td style="white-space:nowrap">${fmtD(d.d)}</td><td class="r"><b>${d.n}</b></td><td>${ent(d.t).map(x=>esc(iqT(x[0]))+" "+x[1]).join(" · ")||"—"}</td><td>${ent(d.ch,IQCH.map(x=>x[0])).map(x=>esc(iqC(x[0]))+" "+x[1]).join(" · ")||"—"}</td><td>${ent(d.st,IQST.map(x=>x[0])).map(x=>`<span class="chip ${cls(IQST,x[0])}">${esc(iqS(x[0]))} ${x[1]}</span>`).join(" ")||"—"}</td></tr>`).join("")}
+ </tbody></table></div></div>
+ <div class="card c12"><div class="row"><h2>${esc(T(`Khách hỏi gì · ${fit.length} câu`,`문의 내용 · ${fit.length}건`))}</h2><span class="sp"></span>
+ <select id="ist" style="width:auto"><option value="">${esc(T("Mọi kết quả","전체 결과"))}</option>${IQST.map(x=>`<option value="${x[0]}" ${S.ist===x[0]?"selected":""}>${esc(iqS(x[0]))}</option>`).join("")}</select>
+ <button class="btn" id="iqcopy" ${fit.length?"":"disabled"}>${esc(T("Sao chép danh sách","목록 복사"))}</button></div>
+ <p class="note">${esc(T("Câu hỏi thật của khách: dùng làm đề bài SGA / FAQ. Câu “Không nhận được” và “Khách bỏ đi” cho biết dịch vụ hoặc thông tin trên web còn thiếu.","고객이 실제로 물은 질문입니다. SGA·FAQ 주제로 쓰세요. 진행불가·이탈디비 질문은 서비스나 웹 정보가 부족한 지점을 보여 줍니다."))}</p>
+ ${fit.length?`<div class="list">${fit.slice(0,150).map(i=>iqItem(i.d,i)).join("")}</div>${fit.length>150?`<p class="note">${esc(T(`Hiện 150 câu mới nhất trên ${fit.length}.`,`최근 150건 표시 (전체 ${fit.length}건)`))}</p>`:""}`:`<div class="empty">${esc(T("Không có câu nào.","내용 없음"))}</div>`}</div>
+ </div>`}
+after.inquiries=()=>{if(!$("imon"))return;$("imon").onchange=e=>{S.imon=e.target.value;render()};$("ist").onchange=e=>{S.ist=e.target.value;render()};
+ $("iqcopy").onclick=async()=>{const cur=$("imon").value,t=iqD().filter(d=>d.d.startsWith(cur)).flatMap(d=>(d.it||[]).filter(i=>!S.ist||i.st===S.ist).map(i=>[d.d,i.st,i.cat,i.q].join("\t"))).join("\n");
+  try{await navigator.clipboard.writeText(t);$("iqcopy").textContent=T("Đã sao chép","복사됨")}catch(e){$("iqcopy").textContent=T("Không sao chép được","복사 실패")}}};
+
+function openInq(it){const n=!it;const now=new Date();it=it||{d:today(),time:pad(now.getHours())+":"+pad(now.getMinutes()),type:"",ch:"",st:""};
+ const ro=!canEdit(),types=IQTYPES[S.brand]||["기타"],kws=(kwList()||[]).map(k=>k.k);let cnt=0;
+ const opt=(arr,v,f)=>arr.map(x=>`<option value="${esc(x)}" ${x===v?"selected":""}>${esc(f?f(x):x)}</option>`).join("");
+ $("pf").innerHTML=`<h2 class="full">${esc(n?T("Ghi lượt khách hỏi","문의 기록"):T("Sửa lượt khách hỏi","문의 수정"))} · ${esc(BNAME[S.brand]||S.brand)}</h2>
+ <label class="f">${esc(T("Ngày","날짜"))}<input type="date" name="d" value="${esc(it.d)}" required></label>
+ <label class="f">${esc(T("Giờ","시간"))}<input type="time" name="time" value="${esc(it.time)}"></label>
+ <label class="f">${esc(T("Hỏi về dịch vụ","문의 유형"))}<select name="type" required><option value="">—</option>${opt(types.includes(it.type)||!it.type?types:[...types,it.type],it.type,iqT)}</select></label>
+ <label class="f">${esc(T("Khách liên hệ qua","문의 경로"))}<select name="ch" required><option value="">—</option>${opt(IQCH.map(x=>x[0]),it.ch,iqC)}</select></label>
+ <label class="f full">${esc(T("Khách hỏi gì","문의 내용"))}<textarea name="q" style="min-height:90px">${esc(it.q)}</textarea></label>
+ <label class="f">${esc(T("Kết quả tư vấn","상담 결과"))}<select name="st"><option value="">${esc(T("Chưa có kết quả","결과 미정"))}</option>${opt(IQST.map(x=>x[0]),it.st,iqS)}</select></label>
+ <label class="f">${esc(T("Từ khóa khách tìm (nếu biết)","유입 키워드 (알면)"))}<input name="keyword" list="iqkw" value="${esc(it.keyword)}"><datalist id="iqkw">${kws.map(k=>`<option value="${esc(k)}">`).join("")}</datalist></label>
+ <label class="f full">${esc(T("Ghi chú","메모"))}<input name="note" value="${esc(it.note)}"></label>
+ <p class="note full">${esc(T("Không ghi tên, số điện thoại, email của khách. Chỉ ghi nội dung câu hỏi.","고객 이름·전화번호·이메일은 적지 마세요. 질문 내용만 적습니다."))}${!n&&it.createdName?" · "+esc(T("Người ghi: ","기록자: ")+it.createdName):""}</p>
+ <div class="row full">${n||ro?"":`<button type="button" class="btn" id="idel">${esc(T("Xóa","삭제"))}</button>`}<span class="sp"></span><button type="button" class="btn" id="icancel">${esc(T("Đóng","닫기"))}</button>${ro?"":`${n?`<button type="button" class="btn" id="imore">${esc(T("Lưu và ghi tiếp","저장 후 계속 입력"))}</button>`:""}<button class="btn pri" id="isave">${esc(T("Lưu","저장"))}</button>`}</div>
+ <p class="note full" id="ierr" role="status"></p>`;
+ $("dlg").showModal();$("icancel").onclick=()=>$("dlg").close();
+ if($("idel"))$("idel").onclick=async()=>{if($("idel").dataset.c!=="1"){$("idel").dataset.c="1";$("idel").textContent=T("Bấm lần nữa để xóa","한 번 더 누르면 삭제");return}
+  try{await S.db.doc("inq/"+it.id).delete();$("dlg").close()}catch(e){$("ierr").textContent=T("Không xóa được: ","삭제 실패: ")+(e.message||e.code)}};
+ const btns=on=>["isave","imore"].forEach(i=>{if($(i))$(i).disabled=!on});
+ const save=async more=>{if(!S.db){$("ierr").textContent=T("Chưa kết nối dữ liệu.","데이터에 연결되지 않았습니다.");return}if(!$("pf").reportValidity())return;
+  const f=new FormData($("pf")),s=x=>String(f.get(x)||"").trim();
+  const d={brand:S.brand,d:s("d"),time:s("time"),type:s("type"),ch:s("ch"),st:s("st"),q:s("q").slice(0,2000),keyword:s("keyword"),note:s("note").slice(0,500),updatedAt:new Date().toISOString(),updatedBy:S.me||null};
+  btns(false);
+  try{if(n)await S.db.collection("inq").add({...d,createdBy:S.me||null,createdName:S.myName||""});else await S.db.doc("inq/"+it.id).update(d);
+   if(more){cnt++;["q","note","keyword"].forEach(k=>$("pf").elements[k].value="");$("pf").elements.st.value="";btns(true);$("ierr").textContent=T(`Đã lưu ${cnt} lượt. Ghi lượt tiếp theo.`,`${cnt}건 저장됨. 다음 문의를 입력하세요.`);$("pf").elements.q.focus()}else $("dlg").close()}
+  catch(e){btns(true);$("ierr").textContent=e.code==="invalid_argument"||e.code==="permission_denied"?T("Bạn không có quyền ghi 문의.","문의를 기록할 권한이 없습니다."):T("Lưu không được: ","저장 실패: ")+(e.message||e.code)}};
+ $("pf").onsubmit=e=>{e.preventDefault();save(false)};if($("imore"))$("imore").onclick=()=>save(true)}
+function iqLiveCard(cur){if(!isImp(S.brand))return "";const can=canEdit();
+ const L=S.inqDocs.filter(i=>i.brand===S.brand&&(i.d||"").startsWith(cur)).sort((a,b)=>((b.d||"")+(b.time||"")).localeCompare((a.d||"")+(a.time||"")));
+ return `<div class="card c12"><div class="row"><h2>${esc(T(`Lượt hỏi đã ghi trong hệ thống · ${L.length}`,`시스템에 기록된 문의 · ${L.length}건`))}</h2><span class="sp"></span>${can?`<button class="btn pri" data-inew>${esc(T("+ Ghi lượt hỏi","+ 문의 기록"))}</button>`:""}</div>
+ <p class="note">${esc(T("Khi khách chốt hoặc bỏ đi, đổi kết quả ngay trong bảng, lưu luôn.","고객이 확정하거나 이탈하면 표에서 바로 결과를 바꾸세요. 즉시 저장됩니다."))}</p>
+ ${L.length?`<div class="scroll"><table class="stack"><thead><tr><th>${esc(T("Ngày · giờ","날짜 · 시간"))}</th><th>${esc(T("Loại · kênh","유형 · 경로"))}</th><th>${esc(T("Khách hỏi gì","문의 내용"))}</th><th>${esc(T("Kết quả","결과"))}</th><th>${esc(T("Người ghi","기록자"))}</th></tr></thead><tbody>
+ ${L.slice(0,200).map(i=>`<tr><td style="white-space:nowrap">${fmtD(i.d)}${i.time?"<br>"+esc(i.time):""}</td><td>${esc(iqT(i.type)||"—")}<br><span class="note">${esc(iqC(i.ch)||"")}</span></td>
+ <td>${esc(i.q||"—")}${i.keyword?`<br><span class="note">${esc(T("Từ khóa: ","키워드: ")+i.keyword)}</span>`:""}${i.note?`<br><span class="note">${esc(i.note)}</span>`:""}</td>
+ <td>${can?`<select data-iqs="${esc(i.id)}" aria-label="${esc(T("Kết quả","결과"))}" style="min-height:36px;padding:4px 8px;font-size:14px;width:auto"><option value="">${esc(T("Chưa có kết quả","결과 미정"))}</option>${IQST.map(x=>`<option value="${esc(x[0])}" ${i.st===x[0]?"selected":""}>${esc(iqS(x[0]))}</option>`).join("")}</select>`:i.st?`<span class="chip ${cls(IQST,i.st)}">${esc(iqS(i.st))}</span>`:"—"}</td>
+ <td>${esc(i.createdName||"—")}${can?`<br><button class="btn" data-iq="${esc(i.id)}" style="min-height:32px;padding:4px 10px;margin-top:4px">${esc(T("Sửa","수정"))}</button>`:""}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">${esc(T("Tháng này chưa ghi lượt hỏi nào trong hệ thống.","이번 달 시스템에 기록된 문의가 없습니다."))}</div>`}</div>`}
+async function setIqSt(id,v,el){try{await S.db.doc("inq/"+id).update({st:v,updatedAt:new Date().toISOString(),updatedBy:S.me||null});el.style.borderColor="var(--ok)"}catch(e){el.style.borderColor="var(--red)";el.title=T("Lưu không được: ","저장 실패: ")+(e.message||e.code)}}
+function bindCommon(){if($("impgo"))$("impgo").onclick=()=>importBrand(S.brand);
+ main.querySelectorAll("[data-inew]").forEach(b=>b.onclick=()=>openInq(null));
+ main.querySelectorAll("[data-iq]").forEach(el=>{const f=()=>{const d=S.inqDocs.find(x=>x.id===el.dataset.iq);if(d)openInq(d)};el.onclick=f;if(el.tagName!=="BUTTON")el.onkeydown=e=>{if(e.key==="Enter")f()}});
+ main.querySelectorAll("[data-iqs]").forEach(el=>el.onchange=()=>setIqSt(el.dataset.iqs,el.value,el))}
+let mdUn=null;
+async function baseMd(){const b=S.brand;if(b==="redtrans"){try{const r=await fetch("brands/redtrans.md");if(!r.ok)throw 0;const t=await r.text();if(S.brand===b){S.md=t;S.mdVer=1;S.mdAt="2026-12-03";S.mdBase=true}}catch(e){}}if(S.brand===b){S.loaded.md=true;rerender()}}
+function subMd(){if(typeof mdUn==="function"){try{mdUn()}catch(e){}}mdUn=null;S.md=null;S.mdVer=0;S.mdAt="";S.loaded.md=false;const b=S.brand;
+ if(!S.db){baseMd();return}
+ mdUn=S.db.doc("brands/"+b).onSnapshot(d=>{if(S.brand!==b)return;if(!d.exists){if(!d.metadata.fromCache)baseMd();return}const x=d.data();S.md=String(x.md||"");S.mdVer=Number(x.version)||1;S.mdAt=String(x.updatedAt||"");S.mdBase=false;S.loaded.md=true;rerender()},e=>{if(S.brand===b)baseMd()})}
+function setBrand(b,first){if(!ACTIVE.includes(b))b="redtrans";S.brand=b;$("brand").value=b;document.title="Messeze · "+(BNAME[b]||b);try{localStorage.setItem("mz_brand",b)}catch(e){}
+ Object.assign(S,{kq:"",kt:"",kr:"",kpage:0,pq:"",pch:"",pacc:"",pmon:"",ppage:0,imon:"",ist:"",editMd:false,aiOut:"",aiDraft:"",kedit:false,impMsg:"",fch:"",fst:""});
+ if(!first){loadArch();loadKw();subMd();render()}}
+// ── Viết bài tự động: Messeze ghi lệnh vào hàng chờ "jobs", máy văn phòng (Messeze cài thành app) gọi các chương trình viết bài trên máy ──
+const WR={redtrans:{tistory:5007,blogspot:5006,column:5013,dash:"E:\\4. REDTRANS\\redtrans-dashboard"},winchina:{tistory:5003,blogspot:5004,column:5005,dash:"E:\\5. WINCHINA\\winchina-dashboard"}};
+const BA={port:5002,dir:"E:\\11. CLAUDE AI\\blog_auto",exe:"블로그작성기.exe"};
+const JK=[["naver","Naver blog"],["cafe","Naver cafe"],["tistory","Tistory"],["blogspot","Blogspot"],["column","Column homepage"]];
+const JA={generate:["Viết bài hôm nay","오늘 글 생성"],post:["Đăng bài đã viết hôm nay","생성분 공개 게시"],"generate-and-post":["Viết → đăng luôn","생성 → 바로 공개 게시"],draft:["Viết bản thảo","원고 생성"]};
+const JST=[["queued","Chờ máy văn phòng","s-review"],["running","Đang chạy","s-sched"],["done","Xong","s-pub"],["error","Lỗi","s-late"]];
+const jstL=k=>({queued:T("Chờ máy văn phòng","사무실 PC 대기"),running:T("Đang chạy","실행 중"),done:T("Xong","완료"),error:T("Lỗi","오류")}[k]||k);
+const stationOn=()=>{const s=S.meta.station;return !!(s&&s.at&&Date.now()-Date.parse(s.at)<180000)};
+async function enqueue(kind,action,input){if(!S.db||!canEdit())return;const el=$("werr");
+ try{await S.db.collection("jobs").add({brand:S.brand,kind,action,input:input||{},status:"queued",createdAt:new Date().toISOString(),createdBy:S.me||null,createdName:S.myName||"",log:"",result:null});if(el)el.textContent=T("Đã gửi lệnh. Máy văn phòng sẽ chạy theo thứ tự.","명령을 보냈습니다. 사무실 PC가 순서대로 실행합니다.")}
+ catch(e){if(el)el.textContent=T("Gửi lệnh không được: ","명령 전송 실패: ")+(e.message||e.code)}}
+function writeCard(){if(!ACTIVE.includes(S.brand)||isView())return "";if(isLocal())return `<div class="card" style="margin-bottom:16px;border-color:var(--acc)"><div class="row"><h2 style="margin:0">${esc(T("✍ Viết bài tự động","✍ 자동 글쓰기"))}</h2><span class="sp"></span><a class="btn pri" href="#${scope()==="viral"?"viral_write":"write"}" style="text-decoration:none">${esc(T("Mở chương trình viết bài","글쓰기 프로그램 열기"))}</a></div><p class="note" style="margin:6px 0 0">${esc(T("Dashboard viết bài gốc (Blogspot · Tistory · Homepage) và 블로그 작성기 (Naver) nằm ở mục “Viết bài tự động”.","원래 글쓰기 대시보드(블로그스팟·티스토리·홈페이지)와 블로그 작성기(네이버)는 「자동 글쓰기」 메뉴에 있습니다."))}</p></div>`;const can=canEdit(),on=stationOn(),k=S.wk||"naver",st=S.meta.station||{};
+ const jobs=S.jobs.filter(j=>j.brand===S.brand).sort((a,b)=>(b.createdAt||"").localeCompare(a.createdAt||"")).slice(0,8);
+ const kws=(kwStats()||{all:[]}).all.slice().sort((a,b)=>(b.vol||0)-(a.vol||0)).map(x=>x.k);
+ const draft=k==="naver"||k==="cafe";
+ const desk=S.desk,inApp=!!(desk&&desk.fs);
+ return `<div class="card" style="margin-bottom:16px;border-color:var(--acc)"><div class="row"><h2 style="margin:0">${esc(T("✍ Viết bài tự động","✍ 자동 글쓰기"))} · ${esc(BNAME[S.brand])}</h2><span class="sp"></span>
+ <span class="chip ${on?"s-pub":"s-late"}">${esc(on?T(`Máy văn phòng đang mở${st.name?" · "+st.name:""}`,`사무실 PC 연결됨${st.name?" · "+st.name:""}`):T("Máy văn phòng chưa mở · lệnh sẽ chờ","사무실 PC 꺼짐 · 명령 대기"))}</span></div>
+ <p class="note" style="margin:6px 0 12px">${esc(T("Bấm nút là gửi lệnh cho các chương trình viết bài trên máy văn phòng (블로그 작성기, dashboard viết bài Tistory · Blogspot · column). Bài viết xong tự hiện trong lịch dưới đây.","버튼을 누르면 사무실 PC의 글쓰기 프로그램(블로그 작성기, 티스토리·블로그스팟·칼럼 작성기)에 명령이 전달됩니다. 완성된 글은 아래 일정에 자동으로 표시됩니다."))}</p>
+ <div class="row" role="tablist">${JK.map(x=>`<button class="btn ${x[0]===k?"pri":""}" data-wk="${x[0]}" role="tab" aria-selected="${x[0]===k}" style="min-height:38px;padding:6px 12px">${esc(x[1])}</button>`).join("")}</div>
+ ${!can?`<p class="note">${esc(T("Cần quyền Contributor để gửi lệnh viết bài.","글쓰기 명령을 보내려면 Contributor 권한이 필요합니다."))}</p>`:draft?`<div class="grid" style="margin-top:12px;gap:10px">
+  <label class="f c6">${esc(T("Từ khóa chính","메인 키워드"))}<input data-wf="keyword" list="wkwl" value="${esc(S.wf.keyword)}" placeholder="${esc(T("Chọn từ bộ từ khóa hoặc gõ","키워드 목록에서 고르거나 입력"))}"><datalist id="wkwl">${kws.map(x=>`<option value="${esc(x)}">`).join("")}</datalist></label>
+  <label class="f c6">${esc(T("Từ khóa phụ (không bắt buộc)","서브 키워드 (선택)"))}<input data-wf="sub" value="${esc(S.wf.sub)}"></label>
+  <label class="f c12">${esc(T("Câu khách hay hỏi (không bắt buộc) — bài sẽ trả lời câu này","고객 질문 (선택) — 글 전체가 이 질문에 답합니다"))}<input data-wf="q" value="${esc(S.wf.q)}"></label>
+  <label class="f c12">${esc(T("Tiêu đề (không bắt buộc, người viết tự đặt thì tốt hơn)","제목 (선택, 사람이 정하면 더 좋음)"))}<input data-wf="title" value="${esc(S.wf.title)}"></label>
+  <div class="row c12"><button class="btn pri" data-wa="draft">${esc(T(...JA.draft))}</button><span class="note">${esc(T("Viết bằng 블로그 작성기 (Opus, 1–3 phút). Xong sẽ nằm trong lịch ở trạng thái “Chờ duyệt”, có sẵn nội dung để chép lên Naver.","블로그 작성기로 작성(Opus, 1~3분). 완료되면 「검토 대기」로 일정에 들어가며, 네이버에 붙여 넣을 원고가 들어 있습니다."))}</span></div></div>`
+ :`<div class="row" style="margin-top:12px">${["generate","post","generate-and-post"].map(a=>`<button class="btn ${a==="generate"?"pri":""}" data-wa="${a}">${esc(T(...JA[a]))}</button>`).join("")}</div>
+  <p class="note">${esc(k==="column"?T("Column: 2 bài/ngày (sáng · chiều) theo lịch câu hỏi của hệ thống.","칼럼: 질문 일정에 따라 하루 2건(오전·오후)."):T("Mỗi blog 1 bài theo câu hỏi trong bộ câu hỏi (5 blog = 5 bài). “Đăng” là đăng công khai.","블로그마다 질문 목록에서 1건씩(5개 블로그 = 5건). 「게시」는 공개 게시입니다."))}</p>`}
+ ${accBox()}
+ <p class="note" id="werr" role="status"></p>
+ ${jobs.length?`<div class="list" style="margin-top:6px">${jobs.map(j=>{const r=j.result||{};const rs=(r.items||[]).filter(x=>x.title).map(x=>x.title);return `<div class="item" style="grid-template-columns:88px minmax(0,1fr) auto;cursor:default"><span class="d">${fmtD((j.createdAt||"").slice(0,10))}<br>${esc((j.createdAt?new Date(j.createdAt).toTimeString().slice(0,5):""))}</span>
+  <span><span class="t">${esc(lab(JK,j.kind))} · ${esc(T(...(JA[j.action]||[j.action,j.action])))}</span>${j.input&&j.input.keyword?` · ${esc(j.input.keyword)}`:""}<br><span class="m">${esc(j.createdName||"")}${r.title?" · "+esc(r.title):""}${rs.length?" · "+esc(rs.slice(0,3).join(" / ")):""}${r.summary?" · "+esc(r.summary):""}${j.error?" · "+esc(j.error)+(isLocal()&&authErr(j.error)?" → "+T("đăng nhập lại ở khung Tài khoản Claude bên trên","위 Claude 계정에서 다시 로그인"):""):""}</span>${j.status==="running"&&j.log?`<br><span class="m" style="white-space:pre-wrap">${esc(String(j.log).split("\n").slice(-2).join("\n"))}</span>`:""}</span>
+  <span class="row" style="gap:6px"><span class="chip ${cls(JST,j.status)}">${esc(jstL(j.status))}</span>${j.status==="queued"&&can?`<button class="btn" data-wx="${esc(j.id)}" style="min-height:32px;padding:4px 10px">${esc(T("Hủy","취소"))}</button>`:""}</span></div>`}).join("")}</div>`:""}
+ ${inApp?(S.isStation?`<p class="note">${esc(T("Máy này đang là máy viết bài. Giữ cửa sổ Messeze mở để lệnh được chạy.","이 PC가 글쓰기 PC입니다. 명령이 실행되도록 Messeze 창을 열어 두세요."))} <button class="btn" id="wstop" style="min-height:32px;padding:4px 10px">${esc(T("Tắt","끄기"))}</button></p>`:`<p class="note">${esc(T("Đây là app Messeze trên máy tính. Nếu đây là máy văn phòng có các chương trình viết bài, bật để máy này nhận lệnh.","PC용 Messeze 앱입니다. 글쓰기 프로그램이 있는 사무실 PC라면 켜서 명령을 받게 하세요."))} <button class="btn pri" id="wstation" style="min-height:32px;padding:4px 10px">${esc(T("Dùng máy này làm máy viết bài","이 PC를 글쓰기 PC로 사용"))}</button></p>`)
+  :S.deskInstall==="available"?`<p class="note">${esc(T("Máy văn phòng cần cài Messeze thành app (một lần) để nhận lệnh:","사무실 PC에 Messeze 앱을 한 번 설치해야 명령을 받습니다:"))} <button class="btn" id="winstall" style="min-height:32px;padding:4px 10px">${esc(T("Cài app trên máy này","이 PC에 앱 설치"))}</button></p>`:S.deskInstall==="installed"&&!on?`<p class="note">${esc(T("Máy này đã cài app Messeze. Mở app để nhận lệnh:","이 PC에 Messeze 앱이 설치되어 있습니다. 앱을 열어 명령을 받으세요:"))} <button class="btn" id="wopen" style="min-height:32px;padding:4px 10px">${esc(T("Mở app","앱 열기"))}</button></p>`:""}
+ </div>`}
+// ── Tài khoản Claude cho máy viết bài (chỉ bản chạy trên máy: server Messeze quản lý kho C:\claude-accounts) ──
+const isLocal=()=>!!(window.claude&&window.claude.local);
+const isView=()=>!!(window.claude&&window.claude.view);   // bản xem chỉ đọc trên GitHub Pages (tools/view.js)
+S.acc={list:null,busy:"",login:null,err:"",loaded:false,adding:false};
+async function loadAcc(fresh){if(!isLocal()||isView())return;S.acc.busy=fresh?"check":S.acc.busy;try{S.acc.list=await fetch("/_acc"+(fresh?"?fresh=1":"")).then(r=>r.json());S.acc.err=""}catch(e){S.acc.err=e.message}S.acc.busy="";S.acc.loaded=true;rerender()}
+const accPost=(u,b)=>fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(r=>r.json()).then(j=>{if(j&&j.error&&!j.ok&&j.ok!==undefined)throw new Error(j.error);if(j&&j.error&&j.ok===undefined)throw new Error(j.error);return j});
+const authErr=s=>/세션|로그인|login|authenticate|expired|hết phiên/i.test(String(s||""));
+function accBox(){if(!isLocal())return "";const A=S.acc;if(!A.loaded){A.loaded=true;setTimeout(()=>loadAcc(true),0)}
+ const L=(A.list&&A.list.accounts)||[],act=A.list&&A.list.active,okN=L.filter(a=>a.loggedIn).length;
+ return `<div style="border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:12px 0 4px">
+ <div class="row"><b>${esc(T("Tài khoản Claude để viết bài","글쓰기용 Claude 계정"))}</b><span class="sp"></span><button class="btn" data-acr="1" style="min-height:32px;padding:4px 10px" ${A.busy?"disabled":""}>${esc(A.busy==="check"?T("Đang kiểm tra…","확인 중…"):T("Kiểm tra lại","다시 확인"))}</button></div>
+ ${!A.list?`<p class="note">${esc(A.err||T("Đang đọc tài khoản…","계정 확인 중…"))}</p>`:`
+ ${okN?"":`<p class="note" style="color:var(--red)">${esc(T("Chưa có tài khoản nào đăng nhập, nên các nút viết bài sẽ báo lỗi. Bấm “Đăng nhập” ở một tài khoản (dùng chung cho Naver, Tistory, Blogspot, Column của cả 2 brand).","로그인된 계정이 없어 글쓰기 버튼이 실패합니다. 계정 하나에서 「로그인」을 누르세요(네이버·티스토리·블로그스팟·칼럼, 두 브랜드 공용)."))}</p>`}
+ <div class="list" style="margin-top:6px">${L.map(a=>`<div class="item" style="grid-template-columns:minmax(0,1fr) auto;cursor:default"><span><span class="t">${esc(a.name==="기본"?T("Mặc định (máy này)","기본 (이 PC)"):a.name)}</span>${a.email?` · <span class="m">${esc(a.email)}</span>`:""}${a.name===act?` · <span class="chip s-sched">${esc(T("đang dùng","사용 중"))}</span>`:""}</span>
+  <span class="row" style="gap:6px"><span class="chip ${a.loggedIn?(a.cooling?"s-review":"s-pub"):"s-late"}">${esc(a.loggedIn?(a.cooling?T("Tạm hết lượt","한도 대기"):T("Đã đăng nhập","로그인됨")):T("Chưa đăng nhập","로그인 필요"))}</span>
+  ${!a.loggedIn?`<button class="btn pri" data-acl="${esc(a.name)}" style="min-height:32px;padding:4px 10px" ${A.busy?"disabled":""}>${esc(T("Đăng nhập","로그인"))}</button>`:a.name!==act?`<button class="btn" data-acu="${esc(a.name)}" style="min-height:32px;padding:4px 10px">${esc(T("Dùng tài khoản này","이 계정 사용"))}</button>`:""}</span></div>`).join("")}</div>
+ ${A.login?`<div style="background:var(--bluesoft);border-radius:10px;padding:12px 14px;margin-top:10px;display:flex;flex-direction:column;gap:8px">
+  <b>${esc(T("Đăng nhập tài khoản ","계정 로그인: "))}${esc(A.login.name)}</b>
+  <span>1. <a href="${esc(A.login.url)}" target="_blank" rel="noopener">${esc(T("Mở trang đăng nhập Claude","Claude 로그인 페이지 열기"))}</a> ${esc(T("→ đăng nhập đúng tài khoản Claude → bấm Authorize.","→ 해당 Claude 계정으로 로그인 → Authorize."))}</span>
+  <span>2. ${esc(T("Trang đó hiện một mã. Chép mã và dán vào đây:","페이지에 나온 코드를 복사해 붙여 넣으세요:"))}</span>
+  <div class="row"><input data-ac="code" placeholder="${esc(T("Dán mã ở đây","코드 붙여넣기"))}" style="flex:1;min-width:200px"><button class="btn pri" data-acc="1" ${A.busy?"disabled":""}>${esc(A.busy==="code"?T("Đang xác nhận…","확인 중…"):T("Xong","완료"))}</button><button class="btn" data-acx="1">${esc(T("Hủy","취소"))}</button></div></div>`:""}
+ <div class="row" style="margin-top:8px">${A.adding?`<input data-ac="name" placeholder="${esc(T("Tên tài khoản mới (vd. firstmk111)","새 계정 이름 (예: firstmk111)"))}" style="min-width:220px"><button class="btn" data-aca="go">${esc(T("Tạo và đăng nhập","만들고 로그인"))}</button>`:`<button class="btn" data-aca="open" style="min-height:32px;padding:4px 10px">${esc(T("+ Thêm tài khoản Claude","+ Claude 계정 추가"))}</button>`}</div>`}
+ ${A.err&&A.list?`<p class="note" style="color:var(--red)">${esc(A.err)}</p>`:""}
+ <p class="note">${esc(T("Mật khẩu không đi qua Messeze: bạn đăng nhập trên trang của Claude, chỉ dán mã vào đây. Đăng nhập 2 tài khoản thì khi một tài khoản hết lượt, chương trình tự chuyển sang tài khoản kia.","비밀번호는 Messeze를 거치지 않습니다: Claude 페이지에서 로그인하고 코드만 붙여 넣습니다. 계정 2개를 로그인해 두면 한도 소진 시 자동 전환됩니다."))}</p></div>`}
+async function startLogin(name){S.acc.busy="login";S.acc.err="";rerender();try{const r=await accPost("/_acc/login",{name});if(!r.ok)throw new Error(r.error||"login");S.acc.login={name,url:r.url};try{window.open(r.url,"_blank","noopener")}catch(e){}}catch(e){S.acc.err=T("Không mở được đăng nhập: ","로그인 시작 실패: ")+e.message}S.acc.busy="";render()}
+function bindAcc(){if(!isLocal())return;const q=s=>main.querySelector(s);
+ main.querySelectorAll("[data-acr]").forEach(b=>b.onclick=()=>loadAcc(true));
+ main.querySelectorAll("[data-acl]").forEach(b=>b.onclick=()=>startLogin(b.dataset.acl));
+ main.querySelectorAll("[data-acu]").forEach(b=>b.onclick=async()=>{try{await accPost("/_acc/use",{name:b.dataset.acu})}catch(e){}loadAcc(false)});
+ main.querySelectorAll("[data-acx]").forEach(b=>b.onclick=()=>{S.acc.login=null;render()});
+ main.querySelectorAll("[data-acc]").forEach(b=>b.onclick=async()=>{const code=(q('[data-ac="code"]')||{}).value||"";if(!code.trim())return;S.acc.busy="code";render();
+  try{const r=await accPost("/_acc/code",{name:S.acc.login.name,code});if(r.loggedIn){S.acc.login=null;S.acc.err=""}else S.acc.err=T("Mã không đúng hoặc đã hết hạn. Bấm Đăng nhập lại.","코드가 틀렸거나 만료되었습니다. 다시 로그인하세요.")}catch(e){S.acc.err=e.message}S.acc.busy="";await loadAcc(false);render()});
+ main.querySelectorAll("[data-aca]").forEach(b=>b.onclick=()=>{if(b.dataset.aca==="open"){S.acc.adding=true;render();const i=q('[data-ac="name"]');if(i)i.focus();return}
+  const n=((q('[data-ac="name"]')||{}).value||"").trim();if(!n)return;S.acc.adding=false;startLogin(n)})}
+// ── Viết bài tự động (bản chạy trên máy): mỗi chương trình một tab riêng, khung giữ nguyên khi đổi tab/đổi mục → chạy song song ──
+const WCH_ALL=[["blogspot","Blogspot"],["tistory","Tistory"],["column","Homepage"],["naver","Naver blog · cafe"]];
+const wch=()=>WCH_ALL.filter(w=>scope()==="viral"?w[0]==="naver":w[0]!=="naver");
+const wFix=()=>{const L=wch();if(!L.some(w=>w[0]===S.wt))S.wt=L[0][0]};
+const WPORT={redtrans:{blogspot:5006,tistory:5007,column:5013,naver:5002},winchina:{blogspot:5004,tistory:5003,column:5005,naver:5002}};
+const WNAME={blogspot:["Writer Blogspot","블로그스팟 작성기"],tistory:["Writer Tistory","티스토리 작성기"],column:["Writer column homepage","홈페이지 칼럼 작성기"],naver:["블로그 작성기","블로그 작성기"]};
+S.wt="blogspot";S.wrun={};let wPoll=null;
+const wPort=()=>(WPORT[S.brand]||{})[S.wt];
+function vWrite(){if(!isLocal())return `<h1>Viết bài tự động</h1><p class="sub">Mục này chỉ có ở bản Messeze chạy trên máy văn phòng.</p>`;
+ const P=WPORT[S.brand];if(!P)return `<h1>Viết bài tự động</h1><p class="sub">${esc(BNAME[S.brand]||S.brand)} chưa có chương trình viết bài tự động.</p>`;
+ return `<div class="row" style="margin-bottom:8px"><h1 style="margin:0">Viết bài tự động · ${scName()} · ${esc(BNAME[S.brand])}</h1><span class="sp"></span><a class="btn" id="wfull" href="/w/${wPort()}/" target="_blank" rel="noopener" style="min-height:38px;padding:6px 12px;text-decoration:none;display:inline-flex;align-items:center">${esc(T("Mở tab này toàn màn hình","이 탭 전체 화면"))}</a></div>
+ <div class="row" role="tablist" style="gap:6px">${(wFix(),wch()).map(([k,l])=>`<button class="btn ${k===S.wt?"pri":""}" data-wt="${k}" role="tab" aria-selected="${k===S.wt}" style="min-height:40px;padding:6px 14px">${esc(l)}<span data-run="${P[k]}" style="margin-left:6px;font-size:12px">${S.wrun[P[k]]?"● "+esc(T("đang chạy","실행 중")):""}</span></button>`).join("")}</div>
+ <p class="note" style="margin:8px 0 0">${esc(T("Mỗi tab là một chương trình riêng. Bấm chạy ở tab này rồi chuyển tab khác hoặc mục khác của Messeze, chương trình vẫn chạy tiếp. Naver: trong 블로그 작성기 bấm “+ 새 글” để viết nhiều bài cùng lúc. Bài đã đăng tự vào Lịch đăng bài sau lần cập nhật buổi sáng.","탭마다 별도 프로그램입니다. 한 탭에서 실행하고 다른 탭이나 다른 메뉴로 가도 계속 실행됩니다. 네이버는 블로그 작성기에서 「+ 새 글」로 여러 글을 동시에 쓸 수 있습니다. 게시된 글은 다음 날 아침 갱신 후 일정에 자동 반영됩니다."))}</p>`}
+after.write=()=>{main.querySelectorAll("[data-wt]").forEach(b=>b.onclick=()=>{S.wt=b.dataset.wt;render()})};
+function showFrames(){const host=$("wframes");if(!host)return;const P=WPORT[S.brand];
+ if((VBASE[S.view]||S.view)!=="write"||!isLocal()||!P){host.hidden=true;return}
+ wFix();
+ host.hidden=false;const port=wPort();
+ if(!host.querySelector(`iframe[data-port="${port}"]`)){const f=document.createElement("iframe");f.dataset.port=port;f.src=`/w/${port}/`;f.title=T(...WNAME[S.wt]);
+  f.style.cssText="width:100%;height:calc(100vh - 200px);min-height:600px;border:1px solid var(--line);border-radius:12px;background:#15181d";host.appendChild(f)}
+ host.querySelectorAll("iframe").forEach(f=>f.style.display=f.dataset.port===String(port)?"block":"none");
+ if(!wPoll){wPoll=setInterval(wStates,8000);wStates()}}
+async function wStates(){const ports=[...new Set(Object.values(WPORT).flatMap(o=>Object.values(o)))].filter(p=>p!==5002);
+ await Promise.all(ports.map(async p=>{try{const s=await fetch(`/w/${p}/api/state`).then(r=>r.ok?r.json():null);S.wrun[p]=!!(s&&s.job&&s.job.running)}catch(e){S.wrun[p]=false}}));
+ document.querySelectorAll("[data-run]").forEach(el=>{el.textContent=S.wrun[el.dataset.run]?"● "+T("đang chạy","실행 중"):""})}
+function bindWrite(){bindAcc();main.querySelectorAll("[data-wk]").forEach(b=>b.onclick=()=>{S.wk=b.dataset.wk;render()});
+ main.querySelectorAll("[data-wf]").forEach(el=>el.oninput=()=>{S.wf[el.dataset.wf]=el.value});
+ main.querySelectorAll("[data-wa]").forEach(b=>b.onclick=async()=>{const k=S.wk||"naver",a=b.dataset.wa;
+  if(a==="draft"){const kw=(S.wf.keyword||"").trim();if(!kw){$("werr").textContent=T("Nhập từ khóa chính trước.","메인 키워드를 먼저 입력하세요.");return}
+   b.disabled=true;await enqueue(k,"draft",{keyword:kw,subkeyword:(S.wf.sub||"").trim(),question:(S.wf.q||"").trim(),title:(S.wf.title||"").trim()});S.wf={keyword:"",sub:"",q:"",title:""};render();return}
+  if(a!=="generate"&&b.dataset.c!=="1"){b.dataset.c="1";b.textContent=T("Bấm lần nữa: bài sẽ đăng công khai","한 번 더 누르면 공개 게시됩니다");return}
+  b.disabled=true;await enqueue(k,a,{});render()});
+ main.querySelectorAll("[data-wx]").forEach(b=>b.onclick=async()=>{try{await S.db.doc("jobs/"+b.dataset.wx).update({status:"error",error:T("Đã hủy","취소됨")+" · "+(S.myName||""),doneAt:new Date().toISOString()})}catch(e){}});
+ if($("winstall"))$("winstall").onclick=async()=>{try{await S.desk.install.request()}catch(e){$("werr").textContent=e.message}};
+ if($("wopen"))$("wopen").onclick=async()=>{try{await S.desk.install.open()}catch(e){$("werr").textContent=e.message}};
+ if($("wstation"))$("wstation").onclick=async()=>{try{const r=await S.desk.permissions.request(["full-access"]);if(r["full-access"]!=="granted"){$("werr").textContent=T("Chưa được cho phép chạy chương trình trên máy này.","이 PC에서 프로그램 실행이 허용되지 않았습니다.");return}
+  try{localStorage.setItem("mz_station","1")}catch(e){}startStation();render()}catch(e){$("werr").textContent=e.message}};
+ if($("wstop"))$("wstop").onclick=()=>{try{localStorage.removeItem("mz_station")}catch(e){}S.isStation=false;clearInterval(S.hb);render()}}
+// ── phần chạy trên máy văn phòng ──
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let stBusy=false;
+async function sx(cmd,timeout){return S.desk.childProcess.exec(cmd,{timeout:timeout||30000})}
+async function lh(port,path,body,timeout){const tm=Math.round((timeout||30000)/1000),dir=S.tmp,out=dir+"\\mz_out.json";let cmd=`curl -s -m ${tm} -o "${out}" `;
+ if(body!==undefined){const f=dir+"\\mz_req.json";await S.desk.fs.writeFile(f,JSON.stringify(body),"utf8");cmd+=`-X POST -H "Content-Type: application/json" --data-binary "@${f}" `}
+ cmd+=`http://127.0.0.1:${port}${path}`;const r=await sx(cmd,(timeout||30000)+10000);if(r.code!==0)throw new Error("NOCONN "+port+" ("+r.code+")");
+ const t=await S.desk.fs.readFile(out,"utf8");try{return JSON.parse(t)}catch(e){throw new Error("Trả lời lạ từ cổng "+port+": "+t.slice(0,120))}}
+async function ensureUp(port,path,start,name){try{await lh(port,path,undefined,4000);return}catch(e){}
+ await start();for(let i=0;i<30;i++){await sleep(3000);try{await lh(port,path,undefined,4000);return}catch(e){}}throw new Error(T(`Không mở được ${name}`,`${name}을(를) 열지 못했습니다`))}
+const startDash=b=>()=>sx(`start "" /min /D "${WR[b].dash}" node dashboard.js`,15000);
+const startBA=()=>sx(`start "" /D "${BA.dir}" "${BA.exe}"`,15000);
+async function runJob(j){const ref=S.db.doc("jobs/"+j.id),now=()=>new Date().toISOString(),upd=d=>ref.update(d).catch(()=>{});
+ await ref.update({status:"running",startedAt:now(),station:S.myName||""});
+ try{const inp=j.input||{};
+  if(j.kind==="naver"||j.kind==="cafe"){await ensureUp(BA.port,"/api/status",startBA,"블로그 작성기");
+   await upd({log:T("블로그 작성기 đang viết…","블로그 작성기 작성 중…")});
+   const r=await lh(BA.port,"/api/generate",{brand:j.brand,channel:j.kind==="naver"?"blog":"cafe",keyword:inp.keyword,subkeyword:inp.subkeyword||"",question:inp.question||"",title:inp.title||""},1500000);
+   if(!r.ok)throw new Error(r.msg||"블로그 작성기 lỗi");const p=r.post||{},ex=p.extra||{};
+   const text=String(p.raw||"").split(/\n\s*카드뉴스\s*[:：]/)[0].trim(),tags=typeof ex.tags==="string"?ex.tags:(ex.tags?JSON.stringify(ex.tags):"");
+   await S.db.collection("posts").add({brand:j.brand,channel:j.kind,status:"review",title:p.title||"",keyword:inp.keyword,sub:inp.subkeyword||"",date:today(),time:"",pillar:"other",owner:j.createdBy||null,acc:"",url:"",views:null,inq:null,note:(text+(tags?"\n\n"+tags:"")).slice(0,20000),writer:"블로그 작성기 (AI)",jobId:j.id,createdBy:j.createdBy||null,updatedAt:now(),updatedBy:S.me||null});
+   await upd({status:"done",doneAt:now(),log:"",result:{title:p.title||""}});return}
+  const port=(WR[j.brand]||{})[j.kind];if(!port)throw new Error("Không có chương trình cho "+j.kind);
+  await ensureUp(port,"/api/state",startDash(j.brand),lab(JK,j.kind));
+  const pub=j.kind==="column"?{publish:true}:{mode:"publish"};const body=j.action==="generate"?{}:pub;
+  const r=await lh(port,"/api/"+j.action,body,30000);if(!r.ok)throw new Error(r.msg||"refused");
+  let seen=false,t0=Date.now(),lw=0,s={};
+  while(true){await sleep(5000);s=await lh(port,"/api/state",undefined,15000);const jb=s.job||{};if(jb.running)seen=true;
+   if(!jb.running&&(seen||Date.now()-t0>20000))break;if(Date.now()-t0>5400000)throw new Error(T("Quá 90 phút","90분 초과"));
+   if(Date.now()-lw>20000){lw=Date.now();await upd({log:(jb.logs||[]).slice(-4).join("\n").slice(-800)})}}
+  const jb=s.job||{},items=(jb.results||[]).map(x=>({ok:!!x.ok,title:String(x.title||""),acc:String(x.account||""),reason:String(x.reason||"").slice(0,150)})).slice(0,10);
+  if(j.action!=="post")for(const x of items.filter(x=>x.ok&&x.title))await S.db.collection("posts").add({brand:j.brand,channel:j.kind,status:j.action==="generate"?"review":"sched",title:x.title,keyword:"",date:today(),time:"",pillar:"other",owner:j.createdBy||null,acc:x.acc,url:"",views:null,inq:null,note:"",writer:lab(JK,j.kind)+" (AI)",jobId:j.id,createdBy:j.createdBy||null,updatedAt:now(),updatedBy:S.me||null});
+  const okN=items.filter(x=>x.ok).length;
+  await upd({status:"done",doneAt:now(),log:(jb.logs||[]).slice(-3).join("\n").slice(-500),result:{items,summary:items.length?T(`${okN}/${items.length} bài thành công`,`${okN}/${items.length}건 성공`):""}})}
+ catch(e){await upd({status:"error",doneAt:now(),error:String(e.message||e).slice(0,300)})}}
+function stationTick(){if(!S.isStation||stBusy)return;const q=S.jobs.filter(j=>j.status==="queued").sort((a,b)=>(a.createdAt||"").localeCompare(b.createdAt||""))[0];if(!q)return;
+ stBusy=true;runJob(q).finally(()=>{stBusy=false;setTimeout(stationTick,500)})}
+async function startStation(){if(!S.desk||!S.desk.childProcess||!S.db)return;try{S.tmp=await S.desk.os.tmpdir()}catch(e){return}
+ S.isStation=true;const beat=()=>S.db.doc("meta/station").set({at:new Date().toISOString(),name:S.myName||""}).catch(()=>{});beat();clearInterval(S.hb);S.hb=setInterval(beat,60000);
+ const old=Date.now()-5400000;S.jobs.filter(j=>j.status==="running"&&Date.parse(j.startedAt||0)<old).forEach(j=>S.db.doc("jobs/"+j.id).update({status:"error",error:T("Máy văn phòng bị đóng giữa chừng","사무실 PC가 도중에 꺼짐")}).catch(()=>{}));
+ stationTick()}
+
+function kwGuess(b,title){const KL=(kwList(b)||[]).map(k=>({k:k.k,z:nz(k.k),lv:k.lv})).filter(k=>k.z);const tz=nz(title),head=String(title||"").split(/[,，:|]/)[0].trim(),hz=nz(head);
+ const hit=KL.filter(k=>tz.includes(k.z)).sort((x,y)=>y.z.length-x.z.length);const m=hit.find(k=>k.z===hz)||hit.find(k=>k.lv==="main")||hit[0];
+ return {main:m?m.k:(head.length<=20?head:""),sub:hit.filter(k=>k!==m&&!(m&&m.z.includes(k.z))).slice(0,3).map(k=>k.k).join(", ")}}
+function writerGuess(acc){if(!acc)return "";const o={};try{kwLogAll().forEach(l=>{if(!l.auto&&l.acc===acc&&l.who)o[l.who]=(o[l.who]||0)+1})}catch(e){}const w=Object.entries(o).sort((x,y)=>y[1]-x[1])[0];return w?w[0]:""}
+// Dán link bài → tự điền tiêu đề, kênh, tài khoản, ngày giờ, từ khóa, người viết, trạng thái "Đã đăng"
+async function urlFill(isNew){const F=$("pf"),inp=F.elements.url,msg=$("purlmsg"),u=inp.value.trim();
+ if(!/^(https?:\/\/)?[\w-]+(\.[\w-]+)+\//i.test(u)){msg.textContent="";return}
+ const tok=(S.urlTok=(S.urlTok||0)+1);msg.className="note full";msg.textContent=T("Đang lấy thông tin bài…","글 정보를 가져오는 중…");
+ let info=null,err="";const k=ukey(u);
+ const a=k&&((S.arch&&S.arch.posts)||[]).find(x=>ukey(x.u)===k);
+ if(a)info={title:a.t,channel:a.ch,acc:a.acc,date:a.d,time:"",views:a.v??null,url:a.u};
+ if(isLocal()){try{const r=await fetch("/_postinfo?url="+encodeURIComponent(u));const j=await r.json();if(j.error)err=j.error;else{
+   if(j.channel==="cafe"){const same=((S.arch&&S.arch.posts)||[]).find(x=>x.ch==="cafe"&&x.u.includes(`/cafes/${j.club}/`));j.acc=same?same.acc:((j.cafeUrl||"cafe")+(j.menu?" #"+j.menu:""))}
+   info={...(info||{}),...Object.fromEntries(Object.entries(j).filter(([,v])=>v!==""&&v!=null))}}}catch(e){err=e.message}}
+ if(tok!==S.urlTok)return;
+ if(!info||!info.title&&!info.channel){msg.className="note full bad";msg.textContent=err?T("Không lấy được thông tin: ","정보를 가져오지 못했습니다: ")+err:T("Không tìm thấy bài này trong danh sách đã đăng.","게시 목록에 없는 글입니다.");return}
+ const g=info.title?kwGuess(S.brand,info.title):{main:"",sub:""};
+ const vals={title:info.title,channel:CH.some(c=>c[0]===info.channel)?info.channel:"",acc:info.acc,date:info.date,time:info.time,keyword:g.main,sub:g.sub,writer:writerGuess(info.acc),views:info.views,status:(info.date||a)?"pub":""};
+ const done=[];
+ for(const[n,v]of Object.entries(vals)){const el=F.elements[n];if(!el||v==null||v==="")continue;
+  // Không đè lên ô người dùng đã tự gõ; với bài cũ chỉ điền ô đang trống (trừ trạng thái)
+  if(el.dataset.touched)continue;if(!isNew&&n!=="status"&&String(el.value).trim()&&!el.dataset.auto)continue;
+  if(String(el.value)!==String(v)){el.value=v;el.dataset.auto="1";el.classList.add("autofill");done.push(n)}}
+ const L={title:T("tiêu đề","제목"),channel:T("kênh","채널"),acc:T("tài khoản","계정"),date:T("ngày","날짜"),time:T("giờ","시간"),keyword:T("từ khóa","키워드"),sub:T("từ khóa phụ","서브"),writer:T("người viết","작성자"),views:T("lượt xem","조회수"),status:T("trạng thái","상태")};
+ msg.className="note full ok";msg.textContent=done.length?T("Đã tự điền: ","자동 입력: ")+done.map(n=>L[n]).join(", ")+T(". Kiểm tra lại trước khi lưu.",". 저장 전에 확인하세요."):T("Thông tin đã khớp, không cần điền thêm.","이미 입력된 정보와 같습니다.");
+ if(err&&a)msg.textContent+=" ("+T("không đọc được trang: ","페이지 읽기 실패: ")+err+")"}
+function openPost(p){const n=!p||!!p._new;p=p||{channel:scope()==="sga"?"tistory":"naver",status:"idea",pillar:"mistake",date:today(),time:""};
+ const accList=[...new Set(((S.arch&&S.arch.posts)||[]).map(a=>a.acc))];
+ const ro=S.canWrite===false;const opt=(arr,v)=>arr.map(x=>`<option value="${x[0]}" ${x[0]===v?"selected":""}>${esc(x[1])}</option>`).join("");
+ const ppl=[...new Set([p.owner,S.me,...S.people].filter(Boolean))];
+ $("pf").innerHTML=`<h2 class="full">${p._arch?"Sửa bài đã đăng":n?"Thêm bài mới":"Sửa bài"}</h2>
+ <label class="f full">${esc(T("Link bài đã đăng","게시 글 링크"))}<input name="url" value="${esc(p.url)}" placeholder="${esc(T("Dán link bài — tiêu đề, kênh, tài khoản, ngày, từ khóa sẽ tự điền","글 링크를 붙여넣으면 제목·채널·계정·날짜·키워드가 자동 입력됩니다"))}"></label><p class="note full" id="purlmsg"></p>
+ <label class="f full">Tiêu đề (người viết, không giao AI)<input name="title" value="${esc(p.title)}" required></label>
+ <label class="f">Kênh<select name="channel">${opt(CH,p.channel)}</select></label>
+ <label class="f">Trạng thái<select name="status">${opt(ST,p.status)}</select></label>
+ <label class="f full">Tài khoản đăng<input name="acc" list="acclist" value="${esc(p.acc)}" placeholder="vd: redtrans01, zidan-1901, @redtrans.official"><datalist id="acclist">${accList.map(a=>`<option value="${esc(a)}">`).join("")}</datalist></label>
+ <label class="f">Ngày đăng<input type="date" name="date" value="${esc(p.date)}"></label>
+ <label class="f">Giờ (giờ Hàn)<input type="time" name="time" value="${esc(p.time)}"></label>
+ <label class="f">Từ khóa chính<input name="keyword" value="${esc(p.keyword)}"></label>
+ <label class="f">Trụ cột nội dung<select name="pillar">${opt(PILLAR,p.pillar)}</select></label>
+ <label class="f">${esc(T("Từ khóa phụ","서브 키워드"))}<input name="sub" value="${esc(p.sub)}"></label>
+ <label class="f">${esc(T("Người viết","작성자"))}<input name="writer" value="${esc(p.writer)}"></label>
+ <label class="f">${esc(T("Kiểm tra hiển thị","노출 체크"))}<input name="exp" value="${esc(p.exp)}" placeholder="메인: 1 서브: X/1"></label>
+ <label class="f" style="flex-direction:row;align-items:center;gap:8px;padding-top:22px"><input type="checkbox" name="pm" value="1" ${p.pm?"checked":""} style="width:22px;min-height:22px"> ${esc(T("PM đã duyệt","PM 승인"))}</label>
+ <label class="f full">Người phụ trách<select name="owner" id="ownsel"><option value="">Chưa giao</option>${ppl.map(id=>`<option value="${esc(id)}" ${id===p.owner?"selected":""}>${esc(id===S.me?"Tôi":nm(id))}</option>`).join("")}</select></label>
+ <label class="f">Lượt xem<input type="number" min="0" name="views" value="${esc(p.views??"")}"></label>
+ <label class="f">Lượt hỏi Kakao<input type="number" min="0" name="inq" value="${esc(p.inq??"")}"></label>
+ <label class="f full">Ghi chú<textarea name="note" style="min-height:80px">${esc(p.note)}</textarea></label>
+ <div class="row full">${n||ro?"":`<button type="button" class="btn" id="pdel">Xóa</button>`}${p.note&&String(p.note).length>200?`<button type="button" class="btn" id="pnc">${esc(T("Sao chép nội dung","원고 복사"))}</button>`:""}<span class="sp"></span><button type="button" class="btn" id="pcancel">Đóng</button>${ro?"":`<button class="btn pri" id="psave">Lưu</button>`}</div>
+ <p class="note full" id="perr"></p>`;
+ $("dlg").showModal();$("pcancel").onclick=()=>$("dlg").close();
+ {const F=$("pf");F.querySelectorAll("input,select,textarea").forEach(el=>{if(el.name!=="url")el.addEventListener("input",()=>{el.dataset.touched="1";el.classList.remove("autofill")})});let ut=null;const go=()=>{clearTimeout(ut);ut=setTimeout(()=>urlFill(n),350)};F.elements.url.addEventListener("input",go);F.elements.url.addEventListener("paste",go)}
+ $("ownsel").onfocus=fillPeople;if($("pnc"))$("pnc").onclick=async()=>{try{await navigator.clipboard.writeText(String(p.note||""));$("pnc").textContent=T("Đã sao chép","복사됨")}catch(e){}};
+ if($("pdel"))$("pdel").onclick=async()=>{if($("pdel").dataset.c!=="1"){$("pdel").dataset.c="1";$("pdel").textContent="Bấm lần nữa để xóa";return}
+  try{await S.db.doc("posts/"+p.id).delete();$("dlg").close()}catch(e){$("perr").textContent="Không xóa được: "+(e.message||e.code)}};
+ $("pf").onsubmit=async e=>{e.preventDefault();if(!S.db){$("perr").textContent="Chưa kết nối dữ liệu.";return}
+  const f=new FormData($("pf"));const num=k=>f.get(k)===""?null:Math.max(0,Number(f.get(k)));
+  const d={brand:S.brand,acc:String(f.get("acc")||"").trim(),title:String(f.get("title")).trim(),channel:f.get("channel"),status:f.get("status"),date:f.get("date"),time:f.get("time"),keyword:String(f.get("keyword")).trim(),pillar:f.get("pillar"),owner:f.get("owner")||null,url:String(f.get("url")).trim(),views:num("views"),inq:num("inq"),note:String(f.get("note")),sub:String(f.get("sub")||"").trim(),writer:String(f.get("writer")||"").trim(),exp:String(f.get("exp")||"").trim(),pm:f.get("pm")==="1",updatedAt:new Date().toISOString(),updatedBy:S.me||null};
+  if(n)d.createdBy=S.me||null;
+  $("psave").disabled=true;
+  try{if(n&&p.id)await S.db.doc("posts/"+p.id).set(d);else if(n)await S.db.collection("posts").add(d);else await S.db.doc("posts/"+p.id).set({...d,createdBy:p.createdBy||null});$("dlg").close()}
+  catch(e2){$("psave").disabled=false;$("perr").textContent=e2.code==="invalid_argument"?"Bạn không có quyền sửa dữ liệu này.":"Lưu không được: "+(e2.message||e2.code)}}}
+
+async function fillPeople(){if(!S.user||S.peopleDone)return;S.peopleDone=true;try{const r=await S.user.search("");S.people=[...new Set([...S.people,...(r||[]).map(h=>h.id)])];(r||[]).forEach(h=>{if(h.name)S.names[h.id]=h.name});
+ const sel=$("ownsel");if(sel){const cur=sel.value;sel.innerHTML=`<option value="">Chưa giao</option>`+[...new Set([S.me,...S.people].filter(Boolean))].map(id=>`<option value="${esc(id)}">${esc(id===S.me?"Tôi":nm(id))}</option>`).join("");sel.value=cur}}catch(e){}}
+
+function vWork(){const ro=S.canWrite===false;
+ return `<h1>Hạng mục Messeze · ${esc(BNAME[S.brand]||S.brand)}</h1><p class="sub">9 đầu việc trong ảnh ghi chú của sếp. Đổi trạng thái hoặc ghi chú là lưu ngay cho cả nhóm.</p>
+ <div class="card"><div class="scroll"><table class="stack"><thead><tr><th>Hạng mục</th><th>Trạng thái</th><th>Ghi chú hiện tại</th><th>Cập nhật</th></tr></thead><tbody>
+ ${AREAS.map(ar=>{const id=S.brand+"__"+ar[0];const w=S.works[id]||{};return `<tr><td><b>${esc(ar[1])}</b><br><span class="note">${esc(ar[2])}</span></td>
+ <td><select data-w="${esc(id)}" data-k="status" ${ro?"disabled":""}><option value="">—</option>${WST.map(s=>`<option value="${s[0]}" ${w.status===s[0]?"selected":""}>${esc(s[1])}</option>`).join("")}</select></td>
+ <td><textarea data-w="${esc(id)}" data-k="note" style="min-height:70px" ${ro?"readonly":""}>${esc(w.note)}</textarea></td>
+ <td class="note">${w.updatedAt?esc(w.updatedAt.slice(0,10))+"<br>"+esc(nm(w.updatedBy)):"—"}</td></tr>`}).join("")}
+ </tbody></table></div><p class="note" id="werr">${S.loaded.works?"":"Đang tải…"}</p></div>`}
+after.work=()=>{main.querySelectorAll("[data-w]").forEach(el=>el.onchange=async()=>{const id=el.dataset.w,ar=id.split("__")[1];const prev=S.works[id]||{};
+ const d={brand:S.brand,area:ar,status:prev.status||"",note:prev.note||"",[el.dataset.k]:el.value,updatedAt:new Date().toISOString(),updatedBy:S.me||null};
+ try{await S.db.doc("works/"+id).set(d)}catch(e){$("werr").textContent="Lưu không được: "+(e.message||e.code)}})};
+
+function vBrand(){const ro=!canEdit(),bn=BNAME[S.brand]||S.brand;
+ if(S.editMd)return `<h1>${esc(S.md?T("Sửa Brand MD","Brand MD 수정"):T("Tạo Brand MD","Brand MD 만들기"))} · ${esc(bn)}</h1><p class="sub">Lưu sẽ tạo phiên bản v${S.mdVer+1}. Ghi lý do sửa vào phần 12 (피드백 학습 기록).</p>
+ <div class="card"><textarea id="mded" style="min-height:70vh;font-family:'Noto Sans KR',monospace;font-size:14px">${esc(S.md||"")}</textarea>
+ <div class="row" style="margin-top:12px"><span class="note" id="mderr"></span><span class="sp"></span><button class="btn" id="mdcancel">Hủy</button><button class="btn pri" id="mdsave">Lưu phiên bản mới</button></div></div>`;
+ if(!S.md)return `<h1>Brand MD · ${esc(bn)}</h1><div class="card empty">${S.loaded.md?"Brand này chưa có Brand MD.":"Đang tải Brand MD…"}${S.loaded.md&&!ro?`<br><br><button class="btn pri" id="mdnew">${esc(T("Tạo Brand MD","Brand MD 만들기"))}</button>`:""}</div>`;
+ return `<div class="row"><div><h1>Brand MD · ${esc(bn)}</h1><p class="sub">v${S.mdVer}${S.mdAt?" · cập nhật "+esc(S.mdAt.slice(0,10)):""} · AI và người viết đều đọc file này trước khi làm.</p></div><span class="sp"></span>
+ <button class="btn" id="mdcopy">Sao chép MD</button>${ro?"":`<button class="btn pri" id="mdedit">Sửa</button>`}</div>
+ <div class="card"><div class="mdwrap"><nav class="toc" id="toc"></nav><article class="md" id="mdv"></article></div></div>`}
+after.brand=()=>{
+ if(S.editMd){$("mdcancel").onclick=()=>{S.editMd=false;render()};$("mdsave").onclick=async()=>{const t=$("mded").value;if(t===S.md||!t.trim()){S.editMd=false;render();return}$("mdsave").disabled=true;
+  try{await S.db.doc("brands/"+S.brand).set({name:BNAME[S.brand]||S.brand,md:t,version:S.mdVer+1,updatedAt:new Date().toISOString(),updatedBy:S.me||null});S.editMd=false;render()}catch(e){$("mdsave").disabled=false;$("mderr").textContent=T("Lưu không được: ","저장 실패: ")+(e.message||e.code)}};return}
+ if(!S.md){if($("mdnew"))$("mdnew").onclick=()=>{S.editMd=true;render()};return}
+ const html=window.marked&&window.DOMPurify?DOMPurify.sanitize(marked.parse(S.md)):`<pre>${esc(S.md)}</pre>`;$("mdv").innerHTML=html;
+ const hs=[...$("mdv").querySelectorAll("h2")];hs.forEach((h,i)=>h.id="s"+i);
+ $("toc").innerHTML=hs.map((h,i)=>`<a href="#brand" data-s="s${i}">${esc(h.textContent)}</a>`).join("");
+ $("toc").querySelectorAll("a").forEach(a=>a.onclick=e=>{e.preventDefault();$(a.dataset.s).scrollIntoView({behavior:"smooth"})});
+ $("mdcopy").onclick=async()=>{try{await navigator.clipboard.writeText(S.md);$("mdcopy").textContent="Đã sao chép"}catch(e){$("mdcopy").textContent="Không sao chép được"}};
+ if($("mdedit"))$("mdedit").onclick=()=>{S.editMd=true;render()}};
+
+const PRE=[
+ ["Viết nháp Threads","Viết 3 bản nháp bài Threads tiếng Hàn về chủ đề: [chủ đề]. Theo quy tắc Threads và phần 7 (문체) của Brand MD. Mỗi bài 1 ý, CTA nhẹ. KHÔNG viết câu hook mở đầu — để trống dòng đầu, người viết sẽ tự viết hook."],
+ ["5 ý tưởng theo trụ cột","Đề xuất 5 ý tưởng nội dung cho tuần tới, mỗi ý ghi: trụ cột (1 trong 3 trụ cột ở phần 9), kênh phù hợp, góc nhìn, vì sao khách sẽ lưu hoặc hỏi Kakao. Không viết tiêu đề."],
+ ["Kiểm tra bài theo Brand MD","Kiểm tra bản nháp dưới đây theo Brand MD: (1) số liệu có nằm trong bảng phần 5 không (2) hiệp định apostille hay lãnh sự đúng chưa (3) có câu cấm ở phần 7-5, phần 8 không. Liệt kê lỗi theo dòng, đề xuất sửa. Trả lời bằng tiếng Việt.\n\n[dán bản nháp vào đây]"],
+ ["Storyboard Reels","Viết storyboard Reels 15–30 giây về: [chủ đề]. Theo quy tắc Reels phần 10-5: vấn đề → lỗi thường gặp → cách đúng → CTA Kakao. Ghi từng cảnh: hình ảnh, chữ trên màn hình, thời lượng. Để trống phần hook 3 giây đầu cho người viết."],
+ ["Trả lời khách (Kakao)","Soạn câu trả lời tư vấn tiếng Hàn cho câu hỏi khách sau, chỉ dùng dữ liệu phần 5 và phụ lục A. Nếu bảng giá không có, ghi '서류 확인 후 안내'.\n\nCâu hỏi khách: [dán vào đây]"]];
+function vAI(){const ok=!!S.sample;
+ return `<h1>Hỏi AI theo Brand MD</h1><p class="sub">${esc(T(`Claude đọc toàn bộ Brand MD ${BNAME[S.brand]} (v${S.mdVer||"?"}) rồi mới trả lời. Hook và tiêu đề vẫn do người viết.`,`Claude가 ${BNAME[S.brand]} Brand MD 전체(v${S.mdVer||"?"})를 읽고 답합니다. 훅과 제목은 작성자가 직접 씁니다.`))}${S.loaded.md&&!S.md?" "+esc(T("Brand này chưa có Brand MD.","이 브랜드는 Brand MD가 없습니다.")):""}</p>
+ <div class="grid"><div class="card c6"><h2>Yêu cầu</h2><div class="presets">${PRE.map((p,i)=>`<button class="btn" data-p="${i}">${esc(p[0])}</button>`).join("")}</div>
+ <label class="f" style="margin-top:12px">Nội dung yêu cầu<textarea id="aq" style="min-height:220px" placeholder="Chọn mẫu ở trên hoặc tự viết yêu cầu…"></textarea></label>
+ <div class="row" style="margin-top:10px"><span class="note">${ok?"":"Trang này chưa được phép hỏi Claude ở chế độ xem hiện tại."}</span><span class="sp"></span>${S.aiBusy?`<button class="btn" id="astop">Dừng</button>`:""}<button class="btn pri" id="ago" ${ok&&S.md&&!S.aiBusy?"":"disabled"}>Gửi cho Claude</button></div></div>
+ <div class="card c6"><div class="row"><h2>Kết quả</h2><span class="sp"></span><button class="btn" id="acopy" ${S.aiOut?"":"disabled"}>Sao chép</button><button class="btn" id="asave" ${S.aiOut&&S.canWrite!==false?"":"disabled"}>Lưu thành bài nháp</button></div>
+ <div class="out" id="aout"></div><p class="note" id="aerr"></p></div></div>`}
+after.ai=()=>{$("aout").textContent=S.aiOut||T("Kết quả sẽ hiện ở đây.","결과가 여기에 표시됩니다.");
+ main.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>{$("aq").value=PRE[b.dataset.p][1];$("aq").focus()});
+ if(S.aiDraft)$("aq").value=S.aiDraft;$("aq").oninput=e=>S.aiDraft=e.target.value;
+ if($("astop"))$("astop").onclick=()=>S.ctl&&S.ctl.abort();
+ $("acopy").onclick=async()=>{try{await navigator.clipboard.writeText(S.aiOut);$("acopy").textContent="Đã sao chép"}catch(e){}};
+ $("asave").onclick=async()=>{try{await S.db.collection("posts").add({brand:S.brand,title:"(Nháp AI) "+(S.aiOut.split("\n").find(l=>l.trim())||"").slice(0,60),channel:"threads",status:"write",date:"",time:"",keyword:"",pillar:"other",owner:S.me||null,url:"",views:null,inq:null,note:S.aiOut.slice(0,20000),createdBy:S.me||null,updatedAt:new Date().toISOString(),updatedBy:S.me||null});$("asave").textContent="Đã lưu vào lịch"}catch(e){$("aerr").textContent="Lưu không được: "+(e.message||e.code)}};
+ $("ago").onclick=async()=>{const q=$("aq").value.trim();if(!q)return;S.aiBusy=true;S.aiOut="";S.ctl=new AbortController();render();
+  const prompt=`Bạn là trợ lý marketing của thương hiệu ${BNAME[S.brand]} trong hệ thống Messeze. Dưới đây là Brand MD — nguồn sự thật duy nhất. Không dùng số liệu, giá, thời gian, chế độ nằm ngoài Brand MD; nếu thiếu thì ghi rõ "【확인 필요】". Nội dung đăng cho khách viết bằng tiếng Hàn theo phần 7; ${LANG==="ko"?"giải thích cho nhân viên viết bằng tiếng Hàn.":"giải thích cho nhân viên viết bằng tiếng Việt."}\n\n<brand_md>\n${S.md}\n</brand_md>\n\nYêu cầu của nhân viên:\n${q}`;
+  try{const r=await S.sample(prompt,{signal:S.ctl.signal,cache:false,onText:({text})=>{S.aiOut=text;const o=$("aout");if(o)o.textContent=text}});S.aiOut=r.text+(r.truncated?"\n\n(…bị cắt bớt)":"")}
+  catch(e){if(e&&e.text)S.aiOut=e.text;S.aiErr=e.code==="rate_limited"?"Đang bị giới hạn, thử lại sau ít phút.":e.code==="not_granted"?"Chưa được phép hỏi Claude.":(e.name==="AbortError"?"Đã dừng.":"Lỗi: "+(e.message||e.code))}
+  S.aiBusy=false;render();if(S.aiErr){$("aerr").textContent=S.aiErr;S.aiErr=""}}};
+
+const CH_DEF={redtrans:{groups:CHANNELS.map(g=>({name:g[0],items:g[1].map(c=>({name:c[0],url:c[1]}))})),note:"Tistory và Blogspot đi theo cặp cùng chủ đề.\nHệ thống tự động (đang tạm dừng từ 05/11): Tistory 5007 · Blogspot 5006 · Column homepage 5013 · Dashboard 5010 trên máy văn phòng (E:\\4. REDTRANS). Không bật lại khi chưa có chỉ thị."}};
+const chData=b=>{const d=S.chans&&S.chans[b];if(d&&Array.isArray(d.groups))return d;return CH_DEF[b]||{groups:[],note:""}};
+const chUrl=u=>{u=String(u||"").trim();if(!u)return"";return /^https?:\/\//i.test(u)?u:"https://"+u};
+function vCh(){const b=S.brand,d=chData(b),E=S.chEdit&&S.chEdit.brand===b?S.chEdit:null,ro=S.canWrite===false;
+ const n=d.groups.reduce((a,g)=>a+g.items.length,0);
+ const who=d.updatedAt?` · ${T("Sửa lần cuối","최근 수정")} ${esc((x=>isNaN(x)?"":`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")} ${String(x.getHours()).padStart(2,"0")}:${String(x.getMinutes()).padStart(2,"0")}`)(new Date(d.updatedAt)))}${d.updatedName?" · "+esc(d.updatedName):""}`:"";
+ const head=`<div class="row"><h1 style="margin:0">${esc(T("Kênh & tài khoản","채널"))} · ${esc(BNAME[b]||b)}</h1><span class="sp"></span>${E?`<button class="btn" id="chcancel">${T("Hủy","취소")}</button><button class="btn pri" id="chsave">${T("Lưu","저장")}</button>`:`<button class="btn pri" id="chedit" ${ro?"disabled":""}>${T("Sửa / thêm kênh","채널 수정·추가")}</button>`}</div>`;
+ if(E){return head+`<p class="sub">${esc(T("Sửa tên, link; thêm hoặc xóa kênh và nhóm. Bấm Lưu để mọi người cùng thấy. Link không có https:// sẽ tự thêm.","이름·링크 수정, 채널·그룹 추가/삭제. 저장하면 모두에게 반영됩니다."))}</p><p class="note" id="cherr"></p>
+ <div class="grid">${E.groups.map((g,gi)=>`<div class="card c6"><div class="row" style="gap:6px"><input class="inp" data-cg="${gi}" value="${esc(g.name)}" placeholder="${T("Tên nhóm (VD: SNS)","그룹 이름")}" style="flex:1;font-weight:600"><button class="btn" data-cgdel="${gi}" title="${T("Xóa cả nhóm","그룹 삭제")}">${T("Xóa nhóm","그룹 삭제")}</button></div>
+  <div class="list" style="margin-top:8px">${g.items.map((c,ci)=>`<div class="chrow"><input class="inp" data-ci="${gi}_${ci}" data-cf="name" value="${esc(c.name)}" placeholder="${T("Tên kênh / tài khoản","채널·계정 이름")}"><input class="inp" data-ci="${gi}_${ci}" data-cf="url" value="${esc(c.url)}" placeholder="https://…"><button class="btn" data-cmv="${gi}_${ci}" title="${T("Lên trên","위로")}" ${ci?"":"disabled"}>↑</button><button class="btn" data-cdel="${gi}_${ci}" title="${T("Xóa","삭제")}">✕</button></div>`).join("")||`<p class="note">${T("Nhóm trống.","비어 있음")}</p>`}</div>
+  <button class="btn" data-cadd="${gi}" style="margin-top:8px">+ ${T("Thêm kênh","채널 추가")}</button></div>`).join("")}
+  <div class="card c6 chnew"><button class="btn" id="chgadd">+ ${T("Thêm nhóm mới","그룹 추가")}</button></div>
+  <div class="card c12"><h2>${T("Ghi chú","메모")}</h2><textarea id="chnote" style="min-height:90px;width:100%">${esc(E.note||"")}</textarea></div></div>`}
+ return head+`<p class="sub">${n}${T(" kênh","개 채널")}${who}</p>
+ <div class="grid">${d.groups.map(g=>`<div class="card c6"><h2>${esc(g.name||"—")}</h2><div class="list">${g.items.map(c=>`<div class="item" style="grid-template-columns:minmax(0,1fr) auto;cursor:default"><span>${esc(c.name||c.url)}</span>${c.url?`<a href="${esc(chUrl(c.url))}" target="_blank" rel="noopener">${T("Mở","열기")}</a>`:""}</div>`).join("")||`<p class="note">${T("Chưa có kênh.","채널 없음")}</p>`}</div></div>`).join("")||`<div class="card c12 empty">${esc(T(`Chưa có kênh nào của ${BNAME[b]}. Bấm "Sửa / thêm kênh" để nhập.`,`${BNAME[b]} 채널이 없습니다. 「채널 수정·추가」를 눌러 입력하세요.`))}</div>`}
+ ${d.note?`<div class="card c12"><h2>${T("Ghi chú","메모")}</h2><p class="note" style="white-space:pre-wrap">${esc(d.note)}</p></div>`:""}</div>`}
+after.channels=()=>{const b=S.brand;
+ if($("chedit"))$("chedit").onclick=()=>{const d=chData(b);S.chEdit={brand:b,groups:d.groups.map(g=>({name:g.name||"",items:g.items.map(c=>({name:c.name||"",url:c.url||""}))})),note:d.note||""};render()};
+ const E=S.chEdit;if(!E||E.brand!==b)return;
+ const re=()=>{render();};
+ main.querySelectorAll("[data-cg]").forEach(el=>el.oninput=()=>{E.groups[+el.dataset.cg].name=el.value});
+ main.querySelectorAll("[data-ci]").forEach(el=>el.oninput=()=>{const[g,c]=el.dataset.ci.split("_").map(Number);E.groups[g].items[c][el.dataset.cf]=el.value});
+ $("chnote").oninput=e=>E.note=e.target.value;
+ main.querySelectorAll("[data-cadd]").forEach(el=>el.onclick=()=>{E.groups[+el.dataset.cadd].items.push({name:"",url:""});re();const L=main.querySelectorAll(`[data-ci^="${el.dataset.cadd}_"][data-cf="name"]`);if(L.length)L[L.length-1].focus()});
+ main.querySelectorAll("[data-cdel]").forEach(el=>el.onclick=()=>{const[g,c]=el.dataset.cdel.split("_").map(Number);E.groups[g].items.splice(c,1);re()});
+ main.querySelectorAll("[data-cmv]").forEach(el=>el.onclick=()=>{const[g,c]=el.dataset.cmv.split("_").map(Number);const it=E.groups[g].items;[it[c-1],it[c]]=[it[c],it[c-1]];re()});
+ main.querySelectorAll("[data-cgdel]").forEach(el=>el.onclick=()=>{const gi=+el.dataset.cgdel,g=E.groups[gi];
+  if(g.items.length&&el.dataset.sure!=="1"){el.dataset.sure="1";el.textContent=T(`Bấm lần nữa để xóa ${g.items.length} kênh`,`한 번 더 누르면 ${g.items.length}개 삭제`);return}
+  E.groups.splice(gi,1);re()});
+ $("chgadd").onclick=()=>{E.groups.push({name:"",items:[{name:"",url:""}]});re();const L=main.querySelectorAll("[data-cg]");if(L.length)L[L.length-1].focus()};
+ $("chcancel").onclick=()=>{S.chEdit=null;render()};
+ $("chsave").onclick=async()=>{const groups=E.groups.map(g=>({name:g.name.trim(),items:g.items.map(c=>({name:c.name.trim(),url:chUrl(c.url)})).filter(c=>c.name||c.url)})).filter(g=>g.name||g.items.length);
+  if(groups.some(g=>!g.name)){$("cherr").textContent=T("Còn nhóm chưa có tên.","이름 없는 그룹이 있습니다.");return}
+  $("chsave").disabled=true;
+  try{await S.db.doc("channels/"+b).set({brand:b,groups,note:E.note.trim(),updatedAt:new Date().toISOString(),updatedBy:S.me||null,updatedName:S.myName||""});S.chEdit=null;render()}
+  catch(e){$("chsave").disabled=false;$("cherr").textContent=T("Lưu không được: ","저장 실패: ")+(e.message||e.code||e)}};
+};
+
+async function resolveNames(){if(!S.user)return;const ids=[...new Set([...S.posts.map(p=>p.owner),...Object.values(S.works).map(w=>w.updatedBy)].filter(id=>id&&!S.names[id]))];if(!ids.length)return;
+ try{const ps=await S.user.profiles(ids);let ch=false;ids.forEach(id=>{const n=(ps[id]&&ps[id].name)||"Ai đó";if(S.names[id]!==n){S.names[id]=n;ch=true}});if(ch&&!$("dlg").open&&!S.editMd&&S.view!=="ai"&&S.view!=="work")render()}catch(e){}}
+
+let rT=null;const blocked=()=>{const a=document.activeElement;return $("dlg").open||S.editMd||(S.view==="channels"&&!!S.chEdit)||S.view==="ai"||!!(a&&(a.id==="pq"||a.id==="kq"||(S.view==="work"&&a.dataset.w)||a.dataset.kf||a.dataset.wf||a.dataset.ac||a.id==="qnew"||a.id==="qcat"||a.id==="qsearch"))||(S.view==="questions"&&$("qnew")&&$("qnew").value.trim())||(S.view==="sga"&&!!main.querySelector("details[open]"))};
+const rerender=()=>{clearTimeout(rT);rT=setTimeout(()=>{if(blocked()){S.pend=true;return}S.pend=false;render()},60)};
+main.addEventListener("focusout",()=>{if(S.pend)rerender()});main.addEventListener("toggle",()=>{if(S.pend)rerender()},true);$("dlg").addEventListener("close",()=>{if(S.pend||S.view!=="ai")rerender()});
+
+const KOP=([["Hệ thống quản lý brand · 메세지","브랜드 관리 시스템 · Messeze"],["Brand đang xem","보고 있는 브랜드"],["Đang kết nối…","연결 중…"],["Đang tải hệ thống…","시스템 불러오는 중…"],["— chưa có MD","— MD 없음"],["— chưa mở","— 준비 중"],
+["Ý tưởng","아이디어"],["Đang viết","작성 중"],["Chờ duyệt","검토 대기"],["Đã lên lịch","예약됨"],["Đã đăng","게시 완료"],
+["Lỗi khiến hồ sơ bị trả về","서류 반려 원인"],["Luật mới · thay đổi chế độ","새 법령 · 제도 변경"],["Case thật của khách","실제 고객 사례"],["Khác","기타"],
+["Làm website","홈페이지 제작"],["Sửa website","홈페이지 수정"],["Tối ưu website","홈페이지 최적화"],["Cafe cộng đồng","카페 커뮤니티"],
+["Đang chạy","진행 중"],["Tạm dừng","일시 중지"],["Bị vướng","막힘"],["Chưa bắt đầu","시작 전"],["Cần kiểm tra","확인 필요"],["Đã xong","완료"],
+["(cổng chứng nhận · báo giá)","(인증 포털 · 견적)"],["(web cũ)","(기존 사이트)"],["(theo chủ đề)","(주제별)"],["Công chứng dịch · Apostille:","번역공증 · 아포스티유:"],["Giấy tờ doanh nghiệp:","기업 서류:"],["Du học · việc làm · di trú:","유학 · 취업 · 이민:"],["Pháp nhân VN · visa:","베트남 법인 · 비자:"],["Xuất khẩu VN · công bố:","베트남 수출 · 위생허가:"],
+["Chưa tải được danh sách bài đã đăng (","게시 목록을 불러오지 못했습니다 ("],["Chưa tải được bộ từ khóa (","키워드 데이터를 불러오지 못했습니다 ("],
+["Trễ · ","지연 · "],["Chưa giao","미배정"],
+["Chưa kết nối được dữ liệu chung. Hãy mở trang này trên claude.ai khi đã đăng nhập.","공유 데이터에 연결되지 않았습니다. claude.ai에 로그인한 상태로 이 페이지를 여세요."],
+["Chưa tải được dữ liệu mới nhất, số liệu có thể chưa cập nhật.","최신 데이터를 불러오지 못해 수치가 최신이 아닐 수 있습니다."],
+["Bạn đang ở quyền chỉ xem. Cần quyền Contributor trở lên để sửa.","보기 전용 권한입니다. 수정하려면 Contributor 이상 권한이 필요합니다."],
+["Nội dung · tuần","콘텐츠 · 주간"],["Đã lên lịch tuần này","이번 주 예약"],["Đã đăng tuần này","이번 주 게시"],["Đang chờ duyệt","검토 대기 중"],["Trễ hạn (chưa đăng)","지연 (미게시)"],
+["Sắp tới 7 ngày","향후 7일"],["+ Thêm bài đã đăng","+ 게시글 추가"],["+ Thêm bài","+ 글 추가"],["Chưa có bài nào trong 7 ngày tới.","향후 7일 동안 예정된 글이 없습니다."],["Bấm “+ Thêm bài” để lên lịch bài đầu tiên.","「+ 글 추가」를 눌러 첫 글을 예약하세요."],
+["Bài theo kênh · tuần này","채널별 글 · 이번 주"],["Chưa có bài trong tuần này.","이번 주 글이 없습니다."],["Đã đăng 30 ngày qua","최근 30일 게시"],["Xem tất cả bài đã đăng","게시 완료 전체 보기"],["Đang tải…","불러오는 중…"],["30 ngày qua chưa có bài nào.","최근 30일 게시글이 없습니다."],["Xem tất cả","전체 보기"],
+["Phiên bản","버전"],[" · cập nhật"," · 업데이트"],["Mọi bài viết và câu trả lời AI đều dựa vào file này.","모든 글과 AI 답변은 이 파일을 기준으로 합니다."],["Mở Brand MD","Brand MD 열기"],["Brand này chưa có MD.","이 브랜드는 MD가 없습니다."],
+["Đang tải bộ từ khóa…","키워드 불러오는 중…"],["Xem bộ từ khóa","키워드 보기"],
+["(chưa có tiêu đề)","(제목 없음)"],["Mỗi bài là một dòng: kênh, ngày giờ (giờ Hàn), người phụ trách, trạng thái, kết quả.","한 줄에 글 하나: 채널, 날짜·시간(KST), 담당자, 상태, 결과."],
+["Tuần sau","다음 주"],["Tuần này","이번 주"],["Tháng này","이번 달"],["Tất cả","전체"],["Mọi kênh","모든 채널"],["Mọi trạng thái","모든 상태"],["Trễ hạn","지연"],["Chưa có ngày","날짜 미정"],["Không có bài nào khớp bộ lọc.","필터에 맞는 글이 없습니다."],
+["Gợi ý tần suất tháng 12: mỗi tuần 1 Reels (= 1 Shorts), 2 card news, 3 Threads. Giờ đăng (giờ Hàn): Threads 08:00 · card news 12:00 · Reels 20:00.","12월 권장 빈도: 주당 릴스 1개(=쇼츠 1개), 카드뉴스 2개, 스레드 3개. 게시 시간(KST): 스레드 08:00 · 카드뉴스 12:00 · 릴스 20:00."],
+["Đang tải danh sách bài đã đăng…","게시 목록 불러오는 중…"],["Tổng số bài","전체 글 수"],["30 ngày qua","최근 30일"],["Tài khoản 14 ngày chưa có bài","14일간 글 없는 계정"],["Số bài theo tháng · 12 tháng","월별 글 수 · 12개월"],["Theo tài khoản","계정별"],["Tài khoản đăng","게시 계정"],["Tài khoản","계정"],["Tổng","합계"],["30 ngày","30일"],["Bài mới nhất","최근 글"],["lâu chưa đăng","장기 미게시"],["Mọi tài khoản","모든 계정"],["Mọi tháng","모든 달"],["Sao chép CSV","CSV 복사"],
+["Ngày đăng","게시일"],["Ngày","날짜"],["Kênh · tài khoản","채널 · 계정"],["Tiêu đề (người viết, không giao AI)","제목 (작성자가 직접, AI 금지)"],["Tiêu đề","제목"],["Lượt xem","조회수"],["Hỏi Kakao","카카오 문의"],["(không tiêu đề)","(제목 없음)"],["Từ khóa:","키워드:"],["Sửa","수정"],["Không có bài nào khớp.","맞는 글이 없습니다."],["‹ Trước","‹ 이전"],["Sau ›","다음 ›"],
+["Lượt xem tự lấy được với cafe; các kênh khác nhập tay khi kiểm tra số liệu. Danh sách được làm mới bằng script","조회수는 카페만 자동 수집되고 다른 채널은 점검 시 직접 입력합니다. 목록 갱신 스크립트:"],
+["Đã sao chép","복사됨"],["Không sao chép được","복사 실패"],["Đã đặt lịch","예약 완료"],["Bản nháp lưu","임시 저장"],
+["Đang ở top 1–5","1~5위"],["Có hạng nhưng ngoài top 5","순위 있음 (6위 이하)"],["Chưa có hạng ở kênh nào","전 채널 순위 없음"],["Lượt tìm/tháng của từ khóa chưa có hạng","순위 없는 키워드의 월 검색량"],
+["Nên viết tiếp","다음에 쓸 키워드"],["Chưa vào top 5, 14 ngày qua chưa dùng, lượt tìm cao trước.","5위 밖 · 최근 14일 미사용 · 검색량 높은 순"],["Lượt tìm/tháng","월 검색량"],["Hạng tốt nhất = vị trí cao nhất của brand trong 3 cột 블로그 · 카페 · 홈페이지 của sheet.","최고 순위 = 시트의 블로그 · 카페 · 홈페이지 3개 열 중 가장 높은 순위."],["Hạng tốt nhất","최고 순위"],["Bài đã viết = số bài đã đăng có từ khóa trong tiêu đề (mọi kênh). Bấm tên từ khóa để mở kết quả tìm kiếm Naver.","작성 글 = 제목에 키워드가 들어간 게시글 수(전 채널). 키워드를 누르면 네이버 검색 결과가 열립니다."],["Bài đã viết","작성 글"],
+["Chính + phụ","메인 + 서브"],["Từ khóa chính","메인 키워드"],["Từ khóa phụ","서브 키워드"],["Chính","메인"],["Phụ","서브"],[" · dùng lần cuối "," · 최근 사용 "],["chưa có","없음"],["Lên lịch","일정 잡기"],["Không còn từ khóa nào cần ưu tiên.","우선순위 키워드가 없습니다."],["Phân bố hạng","순위 분포"],["Đang chờ danh sách bài đã đăng để đếm số bài.","게시 목록을 불러오면 글 수를 셉니다."],
+["Mọi hạng","모든 순위"],["Lượt tìm cao trước","검색량 높은 순"],["Hạng cao trước","순위 높은 순"],["Ít bài trước","글 적은 순"],["Lâu chưa dùng trước","오래 미사용 순"],["Tìm từ khóa…","키워드 검색…"],["Trang chủ","홈페이지"],["Dùng lần cuối","최근 사용"],["Ghi chú hiện tại","현재 메모"],["Ghi chú","메모"],["Không có từ khóa nào khớp.","맞는 키워드가 없습니다."],
+["Hạng 6–10","6~10위"],["Hạng 11+","11위 이하"],["Chưa có hạng","순위 없음"],
+["Nhật ký đăng Naver (데일리 포스팅)","네이버 게시 기록 (데일리 포스팅)"],["Người viết","작성자"],["Trạng thái","상태"],["Kiểm tra hiển thị","노출 체크"],["(xem bài)","(글 보기)"],["PM đã duyệt","PM 승인"],["Nhật ký trống.","기록이 없습니다."],
+["Sửa bài đã đăng","게시글 수정"],["Thêm bài mới","새 글 추가"],["Sửa bài","글 수정"],["Kênh","채널"],["Giờ (giờ Hàn)","시간 (KST)"],["Trụ cột nội dung","콘텐츠 축"],["Người phụ trách","담당자"],["Tôi","나"],["Link bài đã đăng","게시글 링크"],["Lượt hỏi Kakao","카카오 문의 수"],["vd: ","예: "],
+["Xóa","삭제"],["Đóng","닫기"],["Lưu phiên bản mới","새 버전 저장"],["Lưu thành bài nháp","초안으로 저장"],["Lưu","저장"],["Bấm lần nữa để xóa","한 번 더 누르면 삭제"],["Không xóa được: ","삭제 실패: "],["Chưa kết nối dữ liệu.","데이터에 연결되지 않았습니다."],["Bạn không có quyền sửa dữ liệu này.","이 데이터를 수정할 권한이 없습니다."],["Lưu không được: ","저장 실패: "],
+["Hạng mục Messeze · Redtrans","Messeze 업무 현황 · Redtrans"],["Hạng mục Messeze","Messeze 업무 현황"],["9 đầu việc trong ảnh ghi chú của sếp. Đổi trạng thái hoặc ghi chú là lưu ngay cho cả nhóm.","대표님 메모의 9개 업무. 상태나 메모를 바꾸면 팀 전체에 바로 저장됩니다."],["Hạng mục","업무"],["Cập nhật","업데이트"],
+["Brand này chưa có Brand MD.","이 브랜드는 Brand MD가 없습니다."],["Đang tải Brand MD…","Brand MD 불러오는 중…"],["Sửa Brand MD","Brand MD 수정"],["Lưu sẽ tạo phiên bản v","저장하면 새 버전 v"],[". Ghi lý do sửa vào phần 12 (피드백 학습 기록).","이(가) 만들어집니다. 수정 사유는 12장(피드백 학습 기록)에 적어 주세요."],["Hủy","취소"],
+["· AI và người viết đều đọc file này trước khi làm.","· AI와 작성자 모두 작업 전에 이 파일을 읽습니다."],["Sao chép MD","MD 복사"],["Sao chép danh sách","목록 복사"],["Sao chép","복사"],
+["Hỏi AI theo Brand MD","Brand MD 기반 AI 작업"],["Claude đọc toàn bộ Brand MD Redtrans (v","Claude가 Redtrans Brand MD 전체(v"],[") rồi mới trả lời. Hook và tiêu đề vẫn do người viết.",")를 읽고 답합니다. 훅과 제목은 작성자가 직접 씁니다."],
+["Nội dung yêu cầu","요청 내용"],["Yêu cầu","요청"],["Chọn mẫu ở trên hoặc tự viết yêu cầu…","위 템플릿을 고르거나 직접 요청을 쓰세요…"],["Trang này chưa được phép hỏi Claude ở chế độ xem hiện tại.","현재 보기 모드에서는 Claude에게 요청할 수 없습니다."],["Dừng","중지"],["Gửi cho Claude","Claude에게 보내기"],["Kết quả","결과"],["Đã lưu vào lịch","일정에 저장됨"],
+["Viết nháp Threads","스레드 초안 작성"],["5 ý tưởng theo trụ cột","콘텐츠 축별 아이디어 5개"],["Kiểm tra bài theo Brand MD","Brand MD 기준 검수"],["Storyboard Reels","릴스 스토리보드"],["Trả lời khách (Kakao)","고객 답변 (카카오)"],
+["Đang bị giới hạn, thử lại sau ít phút.","사용 한도에 걸렸습니다. 잠시 후 다시 시도하세요."],["Chưa được phép hỏi Claude.","Claude 사용 권한이 없습니다."],["Đã dừng.","중지됨."],["Lỗi: ","오류: "],
+["Kênh & tài khoản · Redtrans","채널 · 계정 · Redtrans"],["Kênh & tài khoản","채널 · 계정"],["15 kênh chính thức (sameAs). Tistory và Blogspot đi theo cặp cùng chủ đề.","공식 채널 15개(sameAs). 티스토리와 블로그스팟은 같은 주제끼리 짝을 이룹니다."],["Mở","열기"],
+["Hệ thống tự động (đang tạm dừng từ 05/11)","자동화 시스템 (11/5부터 일시 중지)"],["trên máy văn phòng","사무실 PC"],[". Không bật lại khi chưa có chỉ thị.",". 지시 전에는 다시 켜지 않습니다."],
+["Ai đó","누군가"],["Đăng nhập: ","로그인: "],["bạn","사용자"],["Chưa kết nối dữ liệu","데이터 미연결"],
+["Tổng quan","대시보드"],["Khách hỏi","문의"],["Lịch đăng bài","게시 일정"],["Bài đã đăng","게시 완료 콘텐츠"],["Từ khóa","키워드"],["(giờ Hàn)","(KST)"],["Ngôn ngữ","언어"],["Tìm theo tiêu đề, từ khóa, danh mục… (kiểm tra chủ đề đã viết chưa)","제목·키워드·카테고리 검색… (이미 쓴 주제인지 확인)"]]).sort((a,b)=>b[0].length-a[0].length);
+const SKIP="textarea,.out,.md,.toc,[data-nt],script,style",ORIG=new Map(),ATTRS=["placeholder","title","aria-label","data-l"];
+const KRX=[[/(\d[\d.,]*) bài khớp bộ lọc/g,"필터 결과 $1건"],[/(\d[\d.,]*) từ khóa khớp bộ lọc/g,"필터 결과 키워드 $1개"],[/^Trang (\d+) \/ (\d+)$/,"$1 / $2 페이지"],[/(\d+) mục cần xác nhận/g,"확인 필요 $1개"],[/(\d[\d.,]*) bài\b/g,"$1건"],
+ ...KOP.filter(x=>x[0].length<=4).map(([v,k])=>[new RegExp("(^|[\\s(·,:/])"+v.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?=$|[\\s)·,.:/])","g"),"$1"+k])];
+const tr=s=>{if(!/[A-Za-zÀ-ỹ]/.test(s))return s;for(const [v,k] of KOP)if(v.length>4&&s.includes(v))s=s.split(v).join(k);for(const [r,k] of KRX)s=s.replace(r,k);return s};
+function locN(n){const p=n.parentElement;if(!p||p.closest(SKIP))return;const t=tr(n.data);if(t!==n.data){if(!main.contains(n)&&!$("dlg").contains(n))ORIG.set(n,n.data);n.data=t}}
+function locE(e){ATTRS.forEach(a=>{const v=e.getAttribute(a);if(v){const t=tr(v);if(t!==v)e.setAttribute(a,t)}})}
+function loc(r){if(LANG!=="ko"||!r)return;if(r.nodeType===3)return locN(r);if(r.nodeType!==1||r.closest(SKIP))return;locE(r);
+ const w=document.createTreeWalker(r,5,{acceptNode:n=>n.nodeType===1&&n.matches(SKIP)?(n.tagName==="TEXTAREA"&&locE(n),2):1});let n;while(n=w.nextNode())n.nodeType===3?locN(n):locE(n)}
+new MutationObserver(ms=>{if(LANG!=="ko")return;for(const m of ms)m.addedNodes.forEach(loc)}).observe(document.body,{childList:true,subtree:true});
+function langBtns(){document.querySelectorAll("#lang [data-l]").forEach(b=>{const on=b.dataset.l===LANG;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)})}
+function setLang(l){if(l===LANG)return;LANG=l;try{localStorage.setItem("mz_lang",l)}catch(e){}document.documentElement.lang=l;
+ if(l==="vi"){ORIG.forEach((v,n)=>{n.data=v});ORIG.clear()}langBtns();nav();if(l==="ko")loc(document.querySelector(".side"))}
+document.querySelectorAll("#lang [data-l]").forEach(b=>b.onclick=()=>setLang(b.dataset.l));langBtns();document.documentElement.lang=LANG;if(LANG==="ko")loc(document.querySelector(".side"));
+(async()=>{let b0="redtrans";try{const x=localStorage.getItem("mz_brand");if(ACTIVE.includes(x))b0=x}catch(e){}setBrand(b0,true);
+ nav();loadArch();loadKw();loadInq();
+ const use=n=>window.claude&&window.claude.use?window.claude.use(n).catch(()=>null):Promise.resolve(null);
+ const [db,user,sample,desk]=await Promise.all([use("db"),use("user"),use("sample"),use("desktop")]);
+ S.db=db;S.user=user;S.sample=sample;S.desk=desk;
+ try{if(desk&&desk.install&&!desk.fs)S.deskInstall=await desk.install.state()}catch(e){}
+ if(user){try{S.me=await user.id()}catch(e){}try{S.canWrite=await user.can("data.write")}catch(e){}
+  try{if(S.me){const ps=await user.profiles([S.me]);S.myName=(ps[S.me]&&ps[S.me].name)||"";$("who").textContent="Đăng nhập: "+(S.myName||"bạn")}}catch(e){}}
+ if(!db){$("who").textContent="Chưa kết nối dữ liệu";S.loaded.posts=S.loaded.works=true;S.live.meta=true;subMd();render();return}
+ const tm=setTimeout(()=>{S.stale=true;render()},10000);const clear=()=>{clearTimeout(tm);if(S.stale){S.stale=false}};
+ db.collection("posts").onSnapshot(s=>{S.posts=s.docs.map(d=>({id:d.id,...d.data()}));S.loaded.posts=true;if(!s.metadata.fromCache)clear();rerender()},e=>{S.loaded.posts=true;clear();rerender()});
+ db.collection("works").onSnapshot(s=>{const w={};s.docs.forEach(d=>w[d.id]=d.data());S.works=w;S.loaded.works=true;rerender()},e=>{S.loaded.works=true;rerender()});
+ const sub=(c,f,flag,bad)=>db.collection(c).onSnapshot(s=>{f(s.docs.map(d=>({id:d.id,...d.data()})));S.live[flag]=true;rerender()},e=>{S.live[flag]=true;if(bad)bad(e);rerender()});
+ const flat=(L,k)=>{const o={};L.forEach(x=>{if(x.brand)(o[x.brand]=o[x.brand]||[]).push(...(x[k]||[]))});for(const b in o)o[b].sort((p,q)=>(p.d||"").localeCompare(q.d||""));return o};
+ sub("meta",L=>{const m={};L.forEach(x=>m[x.id]=x);S.meta=m},"meta");
+ sub("keywords",L=>{S.kwDocs=L},"kw");
+ sub("inq",L=>{S.inqDocs=L},"inq",()=>{S.inqDenied=true});
+ sub("inqhist",L=>{S.inqHist=flat(L,"days")},"hist",()=>{S.inqDenied=true});
+ sub("kwlog",L=>{S.kwLog=flat(L,"log")},"log");
+ sub("jobs",L=>{S.jobs=L;stationTick()},"jobs");
+ sub("channels",L=>{const m={};L.forEach(x=>m[x.id]=x);S.chans=m},"ch");
+ if(isLocal()){sub("sga",L=>{S.sga=L},"sga");sub("rank",L=>{S.rank=L;S.rankIx=null},"rank");sub("postq",L=>{const m={};L.forEach(x=>m[x.id]=x);S.postq=m},"postq")}
+ try{if(localStorage.getItem("mz_station")==="1"&&desk&&desk.childProcess&&await desk.permissions.state("full-access")==="granted")startStation()}catch(e){}
+ subMd();
+})();
+}
+</script>
+</body>
+</html>
