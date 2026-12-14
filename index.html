@@ -55,6 +55,7 @@ h2{font-size:19px;margin:0 0 12px}.sub{color:var(--mute);margin:0 0 22px}
 .bar{display:grid;grid-template-columns:118px minmax(0,1fr) 34px;gap:10px;align-items:center;padding:5px 0;font-size:14px}
 .bar i{display:block;height:12px;border-radius:6px;background:var(--acc)}.bar .tr{background:var(--gray);border-radius:6px}.bar em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
 .iqdays tr[data-iday]{cursor:pointer}.iqdays tr[data-iday]:hover td{background:var(--accsoft)}.iqdays tr[data-iday]:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}.iqtg{display:inline-block;width:16px;color:var(--acc);font-weight:700}.iqdays tr.on td{background:var(--accsoft)}.iqx td{padding:4px 8px 14px!important;background:var(--accsoft)}.iqx .list{background:var(--paper);border-radius:10px}
+.rfbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:13.5px;color:var(--mute);margin:-4px 0 14px}.rfbar .btn{min-height:34px;padding:4px 12px}.rfdot{width:9px;height:9px;border-radius:50%;background:var(--ok);flex:none}.rfdot.on{background:var(--warn);animation:rfp 1s infinite alternate}@keyframes rfp{to{opacity:.3}}@media (prefers-reduced-motion:reduce){.rfdot.on{animation:none}}
 .chip{display:inline-block;font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:999px;white-space:nowrap;background:var(--gray)}
 .s-run,.s-pub{background:var(--oksoft);color:var(--ok)}.s-stop,.s-review{background:var(--warnsoft);color:var(--warn)}.s-block,.s-late{background:var(--redsoft);color:var(--red)}
 .s-sched,.s-write{background:var(--bluesoft);color:var(--blue)}.autofill{background:var(--accsoft)!important;border-color:var(--acc)!important}#purlmsg.ok{color:var(--acc)}#purlmsg.bad{color:var(--red)}#purlmsg:empty{display:none}
@@ -161,6 +162,14 @@ const ACTIVE=["redtrans","winchina"];
 const IQTYPES={redtrans:["공증/ 번역공증","번역","아포스티유","해외 아포스티유","베트남영사","대사관인증","법인설립","위생허가","기타"],winchina:["비자","번역-공증","아포스티유","해외현지아포","법인설립","기타"]};
 const isImp=b=>!!(S.meta[b]&&S.meta[b].importedAt);
 const canEdit=()=>!!S.db&&S.canWrite!==false;
+// tự cập nhật (server local-server/refresh.js): thanh trạng thái + nút "Cập nhật ngay"; tải lại bài đã đăng khi server báo có bản mới
+async function reloadArch(){const b=S.brand;try{const r=await fetch("data/"+b+"_published.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const j=await r.json();if(S.brand===b){S.arch=j;S.kwStat=null;S.alc=null;render()}}catch(e){}}
+function rfBar(k){if(!isLocal()||isView())return "";const m=(S.meta||{}).refresh||{},at=k==="pub"?m.pubAt:m.sheetAt,run=String(m.running||"").startsWith(k)||(S.rfKick===k&&Date.now()-(S.rfKickAt||0)<20000);
+ const hm=iso=>{const d=new Date(iso),mi=Math.round((Date.now()-d)/60000);return `${pad(d.getHours())}:${pad(d.getMinutes())} (${mi<1?T("vừa xong","방금"):mi<60?T(mi+" phút trước",mi+"분 전"):T(Math.round(mi/60)+" giờ trước",Math.round(mi/60)+"시간 전")})`};
+ const r=((k==="pub"?m.pub:m.sheet)||{})[S.brand]||{};
+ const info=k==="pub"?(r.ok===false?T("lần gần nhất lỗi, đang giữ số cũ: ","최근 수집 실패, 이전 데이터 유지: ")+(r.error||""):r.ok?(r.added>0?T(`+${r.added} bài mới`,`신규 ${r.added}건`):T("không có bài mới","신규 없음")):""):(r.lastI?T(`sheet có khách hỏi đến ${fmtD(r.lastI)}, nhật ký bài đến ${fmtD(r.lastL)}`,`시트 문의 ${fmtD(r.lastI)}·게시 기록 ${fmtD(r.lastL)}까지`):"");
+ const ev=k==="pub"?30:15;
+ return `<div class="rfbar" role="status"><span class="rfdot${run?" on":""}" aria-hidden="true"></span><span>${esc(run?T("Đang cập nhật…","업데이트 중…"):T(`Tự cập nhật mỗi ${ev} phút · lần cuối ${at?hm(at):"chưa chạy"}`,`${ev}분마다 자동 업데이트 · 최근 ${at?hm(at):"아직 없음"}`))}${info&&!run?" · "+esc(info):""}</span><button class="btn" data-rf="${k}" ${run?"disabled":""}>${esc(T("Cập nhật ngay","지금 업데이트"))}</button></div>`}
 async function loadArch(){const b=S.brand;S.arch=null;S.archErr="";try{const r=await fetch("data/"+b+"_published.json");if(!r.ok)throw new Error(r.status);const j=await r.json();if(S.brand===b)S.arch=j}catch(e){if(S.brand===b)S.archErr="Chưa tải được danh sách bài đã đăng ("+(e.message||e)+")."}rerender()}
 async function loadKw(){const b=S.brand;S.kw=null;S.kwErr="";try{const r=await fetch("data/"+b+"_keywords.json");if(!r.ok)throw new Error(r.status);const j=await r.json();j.brand=b;if(S.brand===b)S.kw=j}catch(e){if(S.brand===b)S.kwErr="Chưa tải được bộ từ khóa ("+(e.message||e)+")."}rerender()}
 const nz=s=>String(s||"").replace(/\s+/g,"").toLowerCase();
@@ -504,7 +513,7 @@ function vPub(){if(!S.arch&&!S.archErr)return `<h1>Bài đã đăng</h1><div cla
  const n30=all.filter(p=>p.date>=d30).length,nm=all.filter(p=>(p.date||"").startsWith(mon)).length;
  const accOpts=[...new Set(all.filter(p=>!S.pch||p.channel===S.pch).map(p=>p.acc).filter(Boolean))].sort();
  return `<h1>${scName()?scName()+" · ":""}${esc(T(`${all.length.toLocaleString(LOC())} bài đã đăng · ${n30} bài trong 30 ngày qua`,`게시 완료 ${all.length.toLocaleString(LOC())}건 · 최근 30일 ${n30}건`))}</h1>
- <p class="sub">${esc(scope()==="sga"?T("SGA · gom từ Tistory, Blogspot, column homepage","SGA · 티스토리·블로그스팟·홈페이지 칼럼에서 수집"):T("Viral · gom từ Naver blog và cafe","바이럴 · 네이버 블로그·카페에서 수집"))}${S.arch?` · ${esc(T("cập nhật","업데이트"))} ${esc(S.arch.updatedAt)} ${esc(T("(giờ Hàn)","(KST)"))}`:""}. ${scope()==="sga"?"":esc(T("Instagram, Threads, YouTube nhập tay bằng “+ Thêm bài đã đăng”.","인스타그램·스레드·유튜브는 「+ 게시글 추가」 버튼으로 직접 입력합니다."))}</p>
+ <p class="sub">${esc(scope()==="sga"?T("SGA · gom từ Tistory, Blogspot, column homepage","SGA · 티스토리·블로그스팟·홈페이지 칼럼에서 수집"):T("Viral · gom từ Naver blog và cafe","바이럴 · 네이버 블로그·카페에서 수집"))}${S.arch?` · ${esc(T("cập nhật","업데이트"))} ${esc(S.arch.updatedAt)} ${esc(T("(giờ Hàn)","(KST)"))}`:""}. ${scope()==="sga"?"":esc(T("Instagram, Threads, YouTube nhập tay bằng “+ Thêm bài đã đăng”.","인스타그램·스레드·유튜브는 「+ 게시글 추가」 버튼으로 직접 입력합니다."))}</p>${rfBar("pub")}
  ${S.archErr?`<div class="banner">${esc(S.archErr)}</div>`:""}
  <div class="grid">
  <div class="card kpi c3"><b>${all.length.toLocaleString(LOC())}</b><span>Tổng số bài</span></div>
@@ -657,7 +666,7 @@ function vInq(){const ds=iqD(),imp=isImp(S.brand),can=imp&&canEdit(),src=imp?"":
  const its=md.slice().reverse().flatMap(d=>(d.it||[]).map(i=>({...i,d:d.d}))),fit=its.filter(i=>!S.ist||i.st===S.ist);
  const curLab=T(`tháng ${Number(cur.slice(5))}/${cur.slice(0,4)}`,`${cur.slice(0,4)}년 ${Number(cur.slice(5))}월`);
  return `<h1>${esc(T(`Khách hỏi (문의) · ${curLab}: ${s.n} lượt`,`문의 · ${curLab} ${s.n}건`))}</h1>
- <p class="sub">${imp?esc(T(`Người quản lý ghi từng lượt hỏi bằng nút “+ Ghi lượt hỏi”. Số liệu trước ngày chuyển hệ thống (${fmtD(((S.meta[S.brand]||{}).importedAt||"").slice(0,10))}) chép từ sheet 데일리 문의시트.`,`담당자가 「+ 문의 기록」으로 문의를 한 건씩 기록합니다. 시스템 이전일(${fmtD(((S.meta[S.brand]||{}).importedAt||"").slice(0,10))}) 이전 수치는 데일리 문의시트에서 복사됨.`)):""}${imp?"":esc(T(`Nguồn: tab 데일리 문의시트 (nhóm nhập mỗi ngày). Trang lấy về lúc ${(S.inq[S.brand]||{}).updatedAt||"?"} (giờ Hàn).`,`출처: 데일리 문의시트(팀 매일 입력). 페이지 반영 ${(S.inq[S.brand]||{}).updatedAt||"?"} (KST).`))}${src?` <a href="${esc(src)}" target="_blank" rel="noopener">${esc(T("Mở sheet","시트 열기"))}</a>`:""}</p>
+ <p class="sub">${imp?esc(T(`Người quản lý ghi từng lượt hỏi bằng nút “+ Ghi lượt hỏi”. Số liệu trước ngày chuyển hệ thống (${fmtD(((S.meta[S.brand]||{}).importedAt||"").slice(0,10))}) chép từ sheet 데일리 문의시트.`,`담당자가 「+ 문의 기록」으로 문의를 한 건씩 기록합니다. 시스템 이전일(${fmtD(((S.meta[S.brand]||{}).importedAt||"").slice(0,10))}) 이전 수치는 데일리 문의시트에서 복사됨.`)):""}${imp?"":esc(T(`Nguồn: tab 데일리 문의시트 (nhóm nhập mỗi ngày). Trang lấy về lúc ${(S.inq[S.brand]||{}).updatedAt||"?"} (giờ Hàn).`,`출처: 데일리 문의시트(팀 매일 입력). 페이지 반영 ${(S.inq[S.brand]||{}).updatedAt||"?"} (KST).`))}${src?` <a href="${esc(src)}" target="_blank" rel="noopener">${esc(T("Mở sheet","시트 열기"))}</a>`:""}</p>${rfBar("sheet")}
  <div class="row" style="margin-bottom:16px"><label class="note" for="imon">${esc(T("Xem tháng","월 선택"))}</label><select id="imon" style="width:auto">${months.slice().reverse().map(mm=>`<option value="${mm}" ${mm===cur?"selected":""}>${esc(mLab(mm))}</option>`).join("")}</select><span class="sp"></span>${nb}</div>${S.inqDenied&&imp?`<div class="banner">${esc(T("Bạn chưa có quyền xem 문의. Cần quyền Contributor.","문의를 볼 권한이 없습니다. Contributor 권한이 필요합니다."))}</div>`:""}
  <div class="grid">
  <div class="card kpi c3"><b>${s.n}</b><span>${esc(T(`Tổng lượt hỏi · ${s.nd} ngày làm việc`,`총 문의 · ${s.nd}영업일`))}</span></div>
@@ -1124,7 +1133,8 @@ document.querySelectorAll("#lang [data-l]").forEach(b=>b.onclick=()=>setLang(b.d
  db.collection("works").onSnapshot(s=>{const w={};s.docs.forEach(d=>w[d.id]=d.data());S.works=w;S.loaded.works=true;rerender()},e=>{S.loaded.works=true;rerender()});
  const sub=(c,f,flag,bad)=>db.collection(c).onSnapshot(s=>{f(s.docs.map(d=>({id:d.id,...d.data()})));S.live[flag]=true;rerender()},e=>{S.live[flag]=true;if(bad)bad(e);rerender()});
  const flat=(L,k)=>{const o={};L.forEach(x=>{if(x.brand)(o[x.brand]=o[x.brand]||[]).push(...(x[k]||[]))});for(const b in o)o[b].sort((p,q)=>(p.d||"").localeCompare(q.d||""));return o};
- sub("meta",L=>{const m={};L.forEach(x=>m[x.id]=x);S.meta=m},"meta");
+ sub("meta",L=>{const m={};L.forEach(x=>m[x.id]=x);S.meta=m;const pa=(m.refresh||{}).pubAt||"";if(S.pubSeen!==undefined&&pa&&pa!==S.pubSeen)reloadArch();S.pubSeen=pa},"meta");
+ document.addEventListener("click",async e=>{const b=e.target.closest("[data-rf]");if(!b)return;S.rfKick=b.dataset.rf;S.rfKickAt=Date.now();b.disabled=true;b.textContent=T("Đang cập nhật…","업데이트 중…");try{await fetch("/_refresh",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({what:b.dataset.rf})})}catch(err){}render()});
  sub("keywords",L=>{S.kwDocs=L},"kw");
  sub("inq",L=>{S.inqDocs=L},"inq",()=>{S.inqDenied=true});
  sub("inqhist",L=>{S.inqHist=flat(L,"days")},"hist",()=>{S.inqDenied=true});
