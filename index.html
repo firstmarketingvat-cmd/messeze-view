@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Messeze · Redtrans</title>
 <meta name="robots" content="noindex,nofollow">
-<script src="view.js"></script>
+<script src="remote.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -113,7 +113,7 @@ nav.menu{flex-direction:row;overflow-x:auto;gap:4px}nav.menu a{flex:none}nav.men
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
-<script>
+<script type="text/x-messeze" id="mzapp">
 {
 const BRANDS=[["redtrans","Redtrans (레드트랜스)",1],["winchina","WinChina (윈차이나)",1],["haocom","Hao Communication",0],["haostudio","Hao Studio",0],["haofactory","Hao Factory",0],["firstmkt","First Marketing Company",0],["firstdesign","First Design",0]];
 // menu chia nhóm lớn: [mã, tiếng Việt, 한국어, nhóm]; mục chỉ có ở bản máy văn phòng đánh dấu local
@@ -260,7 +260,7 @@ const nm=id=>id?(S.names[id]||"…"):"Chưa giao";
 
 function banner(){if(!S.db)return `<div class="banner">Chưa kết nối được dữ liệu chung. Hãy mở trang này trên claude.ai khi đã đăng nhập.</div>`;
  if(S.stale)return `<div class="banner">Chưa tải được dữ liệu mới nhất, số liệu có thể chưa cập nhật.</div>`;
- if(isView())return `<div class="banner" style="background:var(--accsoft);color:var(--acc)">${esc(T(`Bản xem chỉ đọc · dữ liệu chụp lúc ${(window.claude.builtAt||"").replace("T"," ").slice(0,16)} (giờ máy văn phòng), tự cập nhật nhiều lần mỗi ngày. Muốn sửa, dùng Messeze trên máy văn phòng.`,`읽기 전용 화면 · 데이터 기준 ${(window.claude.builtAt||"").replace("T"," ").slice(0,16)}, 하루 여러 번 자동 갱신. 수정은 사무실 Messeze에서 하세요.`))}</div>`;
+ if(isView())return `<div class="banner" style="background:var(--accsoft);color:var(--acc)">${window.claude.offline?esc(window.claude.offline)+" ":""}${esc(T(`Bản xem chỉ đọc · dữ liệu chụp lúc ${(window.claude.builtAt||"").replace("T"," ").slice(0,16)} (giờ máy văn phòng), tự cập nhật nhiều lần mỗi ngày. Muốn sửa, dùng Messeze trên máy văn phòng.`,`읽기 전용 화면 · 데이터 기준 ${(window.claude.builtAt||"").replace("T"," ").slice(0,16)}, 하루 여러 번 자동 갱신. 수정은 사무실 Messeze에서 하세요.`))}</div>`;
  if(S.canWrite===false)return `<div class="banner">Bạn đang ở quyền chỉ xem. Cần quyền Contributor trở lên để sửa.</div>`;return ""}
 
 function render(){const v=VBASE[S.view]||S.view;S.kwStat=null;S.iqc={};main.innerHTML=banner()+(["dashboard","keywords","inquiries"].includes(v)?impBox():"")+({dashboard:vDash,schedule:vSched,published:vPub,keywords:vKw,inquiries:vInq,work:vWork,brand:vBrand,ai:vAI,channels:vCh,write:vWrite,sga:vSga,questions:vQs}[v])();after[v]&&after[v]();bindCommon();resolveNames();showFrames()}
@@ -770,7 +770,9 @@ function writeCard(){if(!ACTIVE.includes(S.brand)||isView())return "";if(isLocal
  </div>`}
 // ── Tài khoản Claude cho máy viết bài (chỉ bản chạy trên máy: server Messeze quản lý kho C:\claude-accounts) ──
 const isLocal=()=>!!(window.claude&&window.claude.local);
-const isView=()=>!!(window.claude&&window.claude.view);   // bản xem chỉ đọc trên GitHub Pages (tools/view.js)
+const isView=()=>!!(window.claude&&window.claude.view);
+// đường dẫn tới server Messeze: trên máy văn phòng = như cũ; mở từ GitHub = qua máy văn phòng kèm mã đăng nhập (local-server/remote.js)
+const srvUrl=u=>window.claude&&window.claude.srv?window.claude.srv(u):u;   // bản xem chỉ đọc trên GitHub Pages (tools/view.js)
 S.acc={list:null,busy:"",login:null,err:"",loaded:false,adding:false};
 async function loadAcc(fresh){if(!isLocal()||isView())return;S.acc.busy=fresh?"check":S.acc.busy;try{S.acc.list=await fetch("/_acc"+(fresh?"?fresh=1":"")).then(r=>r.json());S.acc.err=""}catch(e){S.acc.err=e.message}S.acc.busy="";S.acc.loaded=true;rerender()}
 const accPost=(u,b)=>fetch(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)}).then(r=>r.json()).then(j=>{if(j&&j.error&&!j.ok&&j.ok!==undefined)throw new Error(j.error);if(j&&j.error&&j.ok===undefined)throw new Error(j.error);return j});
@@ -812,7 +814,7 @@ S.wt="blogspot";S.wrun={};let wPoll=null;
 const wPort=()=>(WPORT[S.brand]||{})[S.wt];
 function vWrite(){if(!isLocal())return `<h1>Viết bài tự động</h1><p class="sub">Mục này chỉ có ở bản Messeze chạy trên máy văn phòng.</p>`;
  const P=WPORT[S.brand];if(!P)return `<h1>Viết bài tự động</h1><p class="sub">${esc(BNAME[S.brand]||S.brand)} chưa có chương trình viết bài tự động.</p>`;
- return `<div class="row" style="margin-bottom:8px"><h1 style="margin:0">Viết bài tự động · ${scName()} · ${esc(BNAME[S.brand])}</h1><span class="sp"></span><a class="btn" id="wfull" href="/w/${wPort()}/" target="_blank" rel="noopener" style="min-height:38px;padding:6px 12px;text-decoration:none;display:inline-flex;align-items:center">${esc(T("Mở tab này toàn màn hình","이 탭 전체 화면"))}</a></div>
+ return `<div class="row" style="margin-bottom:8px"><h1 style="margin:0">Viết bài tự động · ${scName()} · ${esc(BNAME[S.brand])}</h1><span class="sp"></span><a class="btn" id="wfull" href="${esc(srvUrl(`/w/${wPort()}/`))}" target="_blank" rel="noopener" style="min-height:38px;padding:6px 12px;text-decoration:none;display:inline-flex;align-items:center">${esc(T("Mở tab này toàn màn hình","이 탭 전체 화면"))}</a></div>
  <div class="row" role="tablist" style="gap:6px">${(wFix(),wch()).map(([k,l])=>`<button class="btn ${k===S.wt?"pri":""}" data-wt="${k}" role="tab" aria-selected="${k===S.wt}" style="min-height:40px;padding:6px 14px">${esc(l)}<span data-run="${P[k]}" style="margin-left:6px;font-size:12px">${S.wrun[P[k]]?"● "+esc(T("đang chạy","실행 중")):""}</span></button>`).join("")}</div>
  <p class="note" style="margin:8px 0 0">${esc(T("Mỗi tab là một chương trình riêng. Bấm chạy ở tab này rồi chuyển tab khác hoặc mục khác của Messeze, chương trình vẫn chạy tiếp. Naver: trong 블로그 작성기 bấm “+ 새 글” để viết nhiều bài cùng lúc. Bài đã đăng tự vào Lịch đăng bài sau lần cập nhật buổi sáng.","탭마다 별도 프로그램입니다. 한 탭에서 실행하고 다른 탭이나 다른 메뉴로 가도 계속 실행됩니다. 네이버는 블로그 작성기에서 「+ 새 글」로 여러 글을 동시에 쓸 수 있습니다. 게시된 글은 다음 날 아침 갱신 후 일정에 자동 반영됩니다."))}</p>`}
 after.write=()=>{main.querySelectorAll("[data-wt]").forEach(b=>b.onclick=()=>{S.wt=b.dataset.wt;render()})};
@@ -820,7 +822,7 @@ function showFrames(){const host=$("wframes");if(!host)return;const P=WPORT[S.br
  if((VBASE[S.view]||S.view)!=="write"||!isLocal()||!P){host.hidden=true;return}
  wFix();
  host.hidden=false;const port=wPort();
- if(!host.querySelector(`iframe[data-port="${port}"]`)){const f=document.createElement("iframe");f.dataset.port=port;f.src=`/w/${port}/`;f.title=T(...WNAME[S.wt]);
+ if(!host.querySelector(`iframe[data-port="${port}"]`)){const f=document.createElement("iframe");f.dataset.port=port;f.src=srvUrl(`/w/${port}/`);f.title=T(...WNAME[S.wt]);
   f.style.cssText="width:100%;height:calc(100vh - 200px);min-height:600px;border:1px solid var(--line);border-radius:12px;background:#15181d";host.appendChild(f)}
  host.querySelectorAll("iframe").forEach(f=>f.style.display=f.dataset.port===String(port)?"block":"none");
  if(!wPoll){wPoll=setInterval(wStates,8000);wStates()}}
