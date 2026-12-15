@@ -220,6 +220,8 @@ function impBox(){if(!S.db||!S.live.meta||isImp(S.brand)||!ACTIVE.includes(S.bra
  ${canEdit()?`<button class="btn pri" id="impgo" ${S.importing?"disabled":""}>${esc(T("Chuyển dữ liệu vào hệ thống","시스템으로 이전"))}</button>`:`<span class="note">${esc(T("Cần quyền Contributor để chuyển.","이전하려면 Contributor 권한이 필요합니다."))}</span>`}</div></div>`}
 const rk=k=>k.best==null?"none":k.best<=3?"t3":k.best<=5?"t5":k.best<=10?"t10":"far";
 const RK=[["t3","Top 1–3","s-pub"],["t5","Top 4–5","s-pub"],["t10","Hạng 6–10","s-review"],["far","Hạng 11+","s-review"],["none","Chưa có hạng","s-late"]];
+// ★khách hỏi chỉ nhập trên Messeze từ ngày này (trước đó = số của sheet, server không lấy từ sheet nữa — local-server/refresh.js INQ_CUTOFF)
+const INQ_FROM="2026-12-15";
 const IQST=[["진행확정","Đã chốt","s-pub"],["비교중","Đang so sánh","s-review"],["상담완료","Đã tư vấn","s-write"],["진행불가","Không nhận được","s-late"],["이탈디비","Khách bỏ đi","s-late"]];
 const IQCH=[["채널톡","Channel Talk"],["전화","Điện thoại"],["메일 및 홈페이지 신청","Email · form web"],["기고객","Khách cũ"]];
 const IQTY={"공증/ 번역공증":"Công chứng · dịch CC","번역":"Dịch thuật","아포스티유":"Apostille","해외 아포스티유":"Apostille nước ngoài","베트남영사":"Lãnh sự VN","대사관인증":"Chứng nhận ĐSQ","법인설립":"Lập pháp nhân","위생허가":"Giấy phép vệ sinh","기타":"Khác","비자":"Visa","번역-공증":"Dịch · công chứng","해외현지아포":"Apostille tại nước ngoài"};
@@ -669,7 +671,7 @@ function vInq(){const ds=iqD(),imp=isImp(S.brand),can=imp&&canEdit(),src=imp?"":
  const its=md.slice().reverse().flatMap(d=>(d.it||[]).map(i=>({...i,d:d.d}))),fit=its.filter(i=>!S.ist||i.st===S.ist);
  const curLab=T(`tháng ${Number(cur.slice(5))}/${cur.slice(0,4)}`,`${cur.slice(0,4)}년 ${Number(cur.slice(5))}월`);
  return `<h1>${esc(T(`Khách hỏi (문의) · ${curLab}: ${s.n} lượt`,`문의 · ${curLab} ${s.n}건`))}</h1>
- <p class="sub">${imp?esc(T(`Người quản lý ghi lượt hỏi bằng nút “Nhập nhiều lượt (như sheet)” hoặc “+ Ghi 1 lượt”. Số liệu trước ngày chuyển hệ thống (${fmtD(((S.meta[S.brand]||{}).importedAt||"").slice(0,10))}) chép từ sheet 데일리 문의시트.`,`담당자가 「여러 건 입력 (시트처럼)」 또는 「+ 1건 기록」으로 문의를 기록합니다. 시스템 이전일(${fmtD(((S.meta[S.brand]||{}).importedAt||"").slice(0,10))}) 이전 수치는 데일리 문의시트에서 복사됨.`)):""}${imp?"":esc(T(`Nguồn: tab 데일리 문의시트 (nhóm nhập mỗi ngày). Trang lấy về lúc ${(S.inq[S.brand]||{}).updatedAt||"?"} (giờ Hàn).`,`출처: 데일리 문의시트(팀 매일 입력). 페이지 반영 ${(S.inq[S.brand]||{}).updatedAt||"?"} (KST).`))}${src?` <a href="${esc(src)}" target="_blank" rel="noopener">${esc(T("Mở sheet","시트 열기"))}</a>`:""}</p>${rfBar("sheet")}
+ <p class="sub">${imp?esc(T(`Người quản lý ghi lượt hỏi bằng nút “Nhập nhiều lượt (như sheet)” hoặc “+ Ghi 1 lượt”. Từ ${fmtD(INQ_FROM)} khách hỏi chỉ nhập trên Messeze; số trước ngày đó lấy từ sheet 데일리 문의시트 (đã chốt, không nhập bù vào Messeze để khỏi đếm 2 lần).`,`담당자가 「여러 건 입력 (시트처럼)」 또는 「+ 1건 기록」으로 문의를 기록합니다. ${fmtD(INQ_FROM)}부터 문의는 Messeze에서만 입력합니다. 그 이전 수치는 데일리 문의시트 기준(확정, 중복 방지를 위해 Messeze에 소급 입력하지 마세요).`)):""}${imp?"":esc(T(`Nguồn: tab 데일리 문의시트 (nhóm nhập mỗi ngày). Trang lấy về lúc ${(S.inq[S.brand]||{}).updatedAt||"?"} (giờ Hàn).`,`출처: 데일리 문의시트(팀 매일 입력). 페이지 반영 ${(S.inq[S.brand]||{}).updatedAt||"?"} (KST).`))}${src?` <a href="${esc(src)}" target="_blank" rel="noopener">${esc(T("Mở sheet","시트 열기"))}</a>`:""}</p>
  <div class="row" style="margin-bottom:16px"><label class="note" for="imon">${esc(T("Xem tháng","월 선택"))}</label><select id="imon" style="width:auto">${months.slice().reverse().map(mm=>`<option value="${mm}" ${mm===cur?"selected":""}>${esc(mLab(mm))}</option>`).join("")}</select><span class="sp"></span>${nb}</div>${S.inqDenied&&imp?`<div class="banner">${esc(T("Bạn chưa có quyền xem 문의. Cần quyền Contributor.","문의를 볼 권한이 없습니다. Contributor 권한이 필요합니다."))}</div>`:""}
  <div class="grid">
  <div class="card kpi c3"><b>${s.n}</b><span>${esc(T(`Tổng lượt hỏi · ${s.nd} ngày làm việc`,`총 문의 · ${s.nd}영업일`))}</span></div>
@@ -719,6 +721,7 @@ function openInq(it){const n=!it;it=it||{d:today(),type:"",ch:"",st:""};
  const btns=on=>["isave","imore"].forEach(i=>{if($(i))$(i).disabled=!on});
  const save=async more=>{if(!S.db){$("ierr").textContent=T("Chưa kết nối dữ liệu.","데이터에 연결되지 않았습니다.");return}if(!$("pf").reportValidity())return;
   const f=new FormData($("pf")),s=x=>String(f.get(x)||"").trim();
+  if(n&&s("d")<INQ_FROM){$("ierr").textContent=T(`Ngày trước ${fmtD(INQ_FROM)} đã lấy từ sheet, nhập nữa sẽ bị đếm 2 lần.`,`${fmtD(INQ_FROM)} 이전 날짜는 시트 수치에 포함되어 중복됩니다.`);return}
   const d={brand:S.brand,d:s("d"),type:s("type"),ch:s("ch"),st:s("st"),q:s("q").slice(0,2000),keyword:s("keyword"),note:s("note").slice(0,500),updatedAt:new Date().toISOString(),updatedBy:S.me||null};
   btns(false);
   try{if(n)await S.db.collection("inq").add({...d,createdAt:d.updatedAt,createdBy:S.me||null,createdName:S.myName||""});else await S.db.doc("inq/"+it.id).update(d);
@@ -766,6 +769,8 @@ function openInqBulk(){if(!canEdit())return;const types=IQTYPES[S.brand]||["기�
  $("pf").onsubmit=async e=>{e.preventDefault();if(!S.db){$("ierr").textContent=T("Chưa kết nối dữ liệu.","데이터에 연결되지 않았습니다.");return}
   const todo=rows().filter(filled);if(!todo.length){$("ierr").textContent=T("Chưa có dòng nào để lưu.","저장할 행이 없습니다.");return}
   const miss=[];todo.forEach(tr=>{["d","type","ch"].forEach(c=>{const el=tr.querySelector(`[data-c="${c}"]`);if(!el.value){el.setAttribute("aria-invalid","true");miss.push(tr.cells[0].textContent)}})});
+  const old=todo.filter(tr=>{const el=tr.querySelector('[data-c="d"]');if(el.value&&el.value<INQ_FROM){el.setAttribute("aria-invalid","true");return true}return false}).map(tr=>tr.cells[0].textContent);
+  if(old.length){$("ierr").textContent=T(`Dòng ${old.join(", ")}: ngày trước ${fmtD(INQ_FROM)} đã lấy từ sheet, nhập nữa sẽ bị đếm 2 lần. Sửa ngày hoặc xóa dòng.`,`${old.join(", ")}행: ${fmtD(INQ_FROM)} 이전 날짜는 시트 수치에 이미 포함되어 중복됩니다. 날짜를 고치거나 행을 삭제하세요.`);return}
   if(miss.length){$("ierr").textContent=T(`Dòng ${[...new Set(miss)].join(", ")} còn thiếu Ngày / Dịch vụ / Kênh (ô tô đỏ).`,`${[...new Set(miss)].join(", ")}행: 날짜·유형·경로를 채워 주세요(빨간 칸).`);return}
   $("isave").disabled=true;let ok=0,fail=0,err="";const now=new Date().toISOString();
   for(const tr of todo){const g=c=>tr.querySelector(`[data-c="${c}"]`).value.trim();
