@@ -793,13 +793,16 @@ function iqLiveCard(cur){if(!isImp(S.brand))return "";const can=canEdit();
  ${L.slice(0,200).map(i=>`<tr><td style="white-space:nowrap">${fmtD(i.d)}</td><td>${esc(iqT(i.type)||"—")}<br><span class="note">${esc(iqC(i.ch)||"")}</span></td>
  <td>${esc(i.q||"—")}${i.keyword?`<br><span class="note">${esc(T("Từ khóa: ","키워드: ")+i.keyword)}</span>`:""}${i.note?`<br><span class="note">${esc(i.note)}</span>`:""}</td>
  <td>${can?`<select data-iqs="${esc(i.id)}" aria-label="${esc(T("Kết quả","결과"))}" style="min-height:36px;padding:4px 8px;font-size:14px;width:auto"><option value="">${esc(T("Chưa có kết quả","결과 미정"))}</option>${IQST.map(x=>`<option value="${esc(x[0])}" ${i.st===x[0]?"selected":""}>${esc(iqS(x[0]))}</option>`).join("")}</select>`:i.st?`<span class="chip ${cls(IQST,i.st)}">${esc(iqS(i.st))}</span>`:"—"}</td>
- <td>${esc(i.createdName||"—")}${can?`<br><button class="btn" data-iq="${esc(i.id)}" style="min-height:32px;padding:4px 10px;margin-top:4px">${esc(T("Sửa","수정"))}</button>`:""}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">${esc(T("Tháng này chưa ghi lượt hỏi nào trong hệ thống.","이번 달 시스템에 기록된 문의가 없습니다."))}</div>`}</div>`}
+ <td>${esc(i.createdName||"—")}${can?`<div style="display:flex;gap:6px;margin-top:4px;flex-wrap:wrap"><button class="btn" data-iq="${esc(i.id)}" style="min-height:32px;padding:4px 10px">${esc(T("Sửa","수정"))}</button><button class="btn" data-iqdel="${esc(i.id)}" style="min-height:32px;padding:4px 10px;color:var(--red)">${esc(T("Xóa","삭제"))}</button></div>`:""}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">${esc(T("Tháng này chưa ghi lượt hỏi nào trong hệ thống.","이번 달 시스템에 기록된 문의가 없습니다."))}</div>`}</div>`}
 async function setIqSt(id,v,el){try{await S.db.doc("inq/"+id).update({st:v,updatedAt:new Date().toISOString(),updatedBy:S.me||null});el.style.borderColor="var(--ok)"}catch(e){el.style.borderColor="var(--red)";el.title=T("Lưu không được: ","저장 실패: ")+(e.message||e.code)}}
 (()=>{const dlg=$("dlg");$("dlgx").onclick=()=>closeDlg();dlg.addEventListener("cancel",e=>{if(dlg.dataset.dirty==="1"){e.preventDefault();closeDlg()}});dlg.addEventListener("close",()=>{dlg.classList.remove("wide");dlg.dataset.dirty="";$("dlgx").dataset.c=""})})();
 function toast(t){const d=document.createElement("div");d.className="mztoast";d.setAttribute("role","status");d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
 function bindCommon(){if($("impgo"))$("impgo").onclick=()=>importBrand(S.brand);
  main.querySelectorAll("[data-inew]").forEach(b=>b.onclick=()=>openInq(null));
  main.querySelectorAll("[data-ibulk]").forEach(b=>b.onclick=()=>openInqBulk());
+ // xóa 1 lượt hỏi: bấm 2 lần để chắc chắn
+ main.querySelectorAll("[data-iqdel]").forEach(b=>b.onclick=async()=>{if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent=T("Bấm lần nữa để xóa","한 번 더 누르면 삭제");setTimeout(()=>{if(b.isConnected&&b.dataset.c==="1"){b.dataset.c="";b.textContent=T("Xóa","삭제")}},4000);return}
+  b.disabled=true;try{await S.db.doc("inq/"+b.dataset.iqdel).delete();toast(T("Đã xóa 1 lượt khách hỏi.","문의 1건 삭제됨."))}catch(e){b.disabled=false;b.dataset.c="";b.textContent=T("Xóa","삭제");toast(T("Không xóa được: ","삭제 실패: ")+(e.message||e.code))}});
  main.querySelectorAll("[data-iq]").forEach(el=>{const f=()=>{const d=S.inqDocs.find(x=>x.id===el.dataset.iq);if(d)openInq(d)};el.onclick=f;if(el.tagName!=="BUTTON")el.onkeydown=e=>{if(e.key==="Enter")f()}});
  main.querySelectorAll("[data-iqs]").forEach(el=>el.onchange=()=>setIqSt(el.dataset.iqs,el.value,el))}
 let mdUn=null;
