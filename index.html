@@ -82,6 +82,9 @@ table{width:100%;border-collapse:collapse;font-size:14.5px}th,td{text-align:left
 .note{font-size:13px;color:var(--mute)}.empty{padding:28px;text-align:center;color:var(--mute)}
 .presets{display:flex;flex-wrap:wrap;gap:8px}.presets .btn{font-weight:500;font-size:14px}
 dialog{border:0;border-radius:14px;padding:0;max-width:640px;width:calc(100% - 24px);background:var(--paper);color:var(--ink)}dialog::backdrop{background:#0008}
+dialog .dlgx{position:sticky;top:10px;float:right;margin:10px 10px -54px 0;z-index:3;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}dialog .dlgx:hover{background:var(--accsoft);color:var(--acc)}dialog .dlgx:focus-visible{outline:2px solid var(--acc);outline-offset:2px}dialog form>h2:first-child{padding-right:52px}dialog.wide{max-width:1240px}
+.iqb{width:100%;border-collapse:collapse;font-size:14px}.iqb th{position:sticky;top:0;background:var(--paper);text-align:left;font-size:12.5px;color:var(--mute);font-weight:600;padding:6px 4px;border-bottom:1px solid var(--line);z-index:1}.iqb td{padding:2px;border-bottom:1px solid var(--line);vertical-align:top}.iqb td.n{color:var(--mute);font-size:12px;text-align:right;padding:10px 6px 0 2px;width:26px}.iqb input,.iqb select{width:100%;min-height:38px;padding:6px 8px;font-size:14px;border-radius:6px}.iqb [aria-invalid=true]{border-color:var(--red);background:var(--redsoft)}.iqb .iqbdel{min-height:38px;width:36px;border:0;background:none;color:var(--mute);cursor:pointer;border-radius:6px}.iqb .iqbdel:hover{color:var(--red);background:var(--redsoft)}.iqbwrap{max-height:min(62vh,640px);overflow:auto;border:1px solid var(--line);border-radius:10px}
+.mztoast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:10px;font-size:14.5px;z-index:9999;box-shadow:0 6px 24px #0004}
 dialog form{padding:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px}dialog .full{grid-column:1/-1}
 .banner{background:var(--warnsoft);color:var(--warn);border-radius:10px;padding:10px 14px;margin-bottom:16px;font-size:14px}
 .scroll{overflow-x:auto}.r{text-align:right;font-variant-numeric:tabular-nums}
@@ -111,7 +114,7 @@ nav.menu{flex-direction:row;overflow-x:auto;gap:4px}nav.menu a{flex:none}nav.men
 <main><div id="main"><p class="note">Đang tải hệ thống…</p></div><div id="wframes" hidden style="margin-top:12px"></div></main>
 </div>
 
-<dialog id="dlg"><form id="pf" method="dialog"></form></dialog>
+<dialog id="dlg"><button type="button" class="dlgx" id="dlgx" aria-label="Đóng · 닫기" title="Đóng · 닫기">✕</button><form id="pf" method="dialog"></form></dialog>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
@@ -426,7 +429,7 @@ function dashKwInq(){const st=kwStats(),ck=kwChecked();let kc=`<p class="note">$
   const nv=no.reduce((a,k)=>a+(k.vol||0),0).toLocaleString(LOC());
   kc=`<p><b style="font-size:28px">${t5}</b> ${esc(T(`/ ${n} từ khóa đang ở top 1–5 · ${no.length} từ khóa chưa có hạng (${nv} lượt tìm/tháng)`,`/ ${n}개 키워드가 1~5위 · 순위 없음 ${no.length}개 (월 검색 ${nv}회)`))}</p><p class="note">${esc(T("Lần tra hạng gần nhất: ","최근 순위 점검: "))}${ck.d?fmtD(ck.d):"—"}${ck.by?" · "+esc(ck.by):""}</p>`}
  return `<div class="card c12"><div class="row"><h2>Từ khóa</h2><span class="sp"></span><a href="#keywords">Xem bộ từ khóa</a></div>${kc}</div>`}
-function dashInq(){const imp=isImp(S.brand),can=imp&&canEdit(),nb=can?`<button class="btn pri" data-inew>${esc(T("+ Ghi lượt hỏi","+ 문의 기록"))}</button>`:"";if(iqLoading())return `<h1>${esc(T("Đang tải số lượt khách hỏi…","문의 현황 불러오는 중…"))}</h1>`;
+function dashInq(){const imp=isImp(S.brand),can=imp&&canEdit(),nb=can?`<span class="row" style="gap:8px"><button class="btn" data-inew>${esc(T("+ Ghi 1 lượt","+ 1건 기록"))}</button><button class="btn pri" data-ibulk>${esc(T("Nhập nhiều lượt (như sheet)","여러 건 입력 (시트처럼)"))}</button></span>`:"";if(iqLoading())return `<h1>${esc(T("Đang tải số lượt khách hỏi…","문의 현황 불러오는 중…"))}</h1>`;
  const P=iqPer();if(!P)return `<div class="row"><h1 style="flex:1 1 300px">${esc(T("Khách hỏi tư vấn","문의 현황"))}</h1>${nb}</div>${S.inqDenied&&imp?`<div class="banner">${esc(T("Bạn chưa có quyền xem 문의. Cần quyền Contributor.","문의를 볼 권한이 없습니다. Contributor 권한이 필요합니다."))}</div>`:""}<div class="card empty">${esc((!imp&&S.inqErr)||T("Chưa có số liệu khách hỏi.","문의 데이터가 없습니다."))}</div>`;
  const mN=P.L.getMonth()+1,won=P.mo.st["진행확정"]||0,rate=P.mo.n?Math.round(won/P.mo.n*100):0,src=imp?"":safeUrl((S.inq[S.brand]||{}).source);
  const old=P.last<ymd(addD(new Date(),-3)),days=iqD().slice(-22),dmx=Math.max(1,...days.map(d=>d.n));
@@ -657,7 +660,7 @@ function openKw(k){const n=!k;k=k||{lv:"main"};
   try{if(n){const id=S.brand+"__"+hsh(lv+"|"+word);if(S.kwDocs.some(x=>x.id===id))throw new Error(T("từ khóa này đã có","이미 있는 키워드입니다"));await S.db.doc("keywords/"+id).set({hist:[],checkedAt:"",checkedBy:"",...d})}else await S.db.doc("keywords/"+k.id).update(d);$("dlg").close()}
   catch(e2){$("ksave").disabled=false;$("kerr").textContent=T("Lưu không được: ","저장 실패: ")+(e2.message||e2.code)}}}
 
-function vInq(){const ds=iqD(),imp=isImp(S.brand),can=imp&&canEdit(),src=imp?"":safeUrl((S.inq[S.brand]||{}).source),nb=can?`<button class="btn pri" data-inew>${esc(T("+ Ghi lượt hỏi","+ 문의 기록"))}</button>`:"";
+function vInq(){const ds=iqD(),imp=isImp(S.brand),can=imp&&canEdit(),src=imp?"":safeUrl((S.inq[S.brand]||{}).source),nb=can?`<span class="row" style="gap:8px"><button class="btn" data-inew>${esc(T("+ Ghi 1 lượt","+ 1건 기록"))}</button><button class="btn pri" data-ibulk>${esc(T("Nhập nhiều lượt (như sheet)","여러 건 입력 (시트처럼)"))}</button></span>`:"";
  if(iqLoading())return `<h1>${esc(T("Khách hỏi tư vấn","문의 현황"))}</h1><div class="card empty">${esc(T("Đang tải…","불러오는 중…"))}</div>`;
  if(!ds.length)return `<div class="row"><h1 style="flex:1 1 300px">${esc(T("Khách hỏi tư vấn","문의 현황"))}</h1>${nb}</div>${S.inqDenied&&imp?`<div class="banner">${esc(T("Bạn chưa có quyền xem 문의. Cần quyền Contributor.","문의를 볼 권한이 없습니다. Contributor 권한이 필요합니다."))}</div>`:""}<div class="card empty">${esc((!imp&&S.inqErr)||T("Chưa có số liệu khách hỏi.","문의 데이터가 없습니다."))}</div>`;
  const months=[...new Set(ds.map(d=>d.d.slice(0,7)))],cur=months.includes(S.imon)?S.imon:months[months.length-1];
@@ -666,7 +669,7 @@ function vInq(){const ds=iqD(),imp=isImp(S.brand),can=imp&&canEdit(),src=imp?"":
  const its=md.slice().reverse().flatMap(d=>(d.it||[]).map(i=>({...i,d:d.d}))),fit=its.filter(i=>!S.ist||i.st===S.ist);
  const curLab=T(`tháng ${Number(cur.slice(5))}/${cur.slice(0,4)}`,`${cur.slice(0,4)}년 ${Number(cur.slice(5))}월`);
  return `<h1>${esc(T(`Khách hỏi (문의) · ${curLab}: ${s.n} lượt`,`문의 · ${curLab} ${s.n}건`))}</h1>
- <p class="sub">${imp?esc(T(`Người quản lý ghi từng lượt hỏi bằng nút “+ Ghi lượt hỏi”. Số liệu trước ngày chuyển hệ thống (${fmtD(((S.meta[S.brand]||{}).importedAt||"").slice(0,10))}) chép từ sheet 데일리 문의시트.`,`담당자가 「+ 문의 기록」으로 문의를 한 건씩 기록합니다. 시스템 이전일(${fmtD(((S.meta[S.brand]||{}).importedAt||"").slice(0,10))}) 이전 수치는 데일리 문의시트에서 복사됨.`)):""}${imp?"":esc(T(`Nguồn: tab 데일리 문의시트 (nhóm nhập mỗi ngày). Trang lấy về lúc ${(S.inq[S.brand]||{}).updatedAt||"?"} (giờ Hàn).`,`출처: 데일리 문의시트(팀 매일 입력). 페이지 반영 ${(S.inq[S.brand]||{}).updatedAt||"?"} (KST).`))}${src?` <a href="${esc(src)}" target="_blank" rel="noopener">${esc(T("Mở sheet","시트 열기"))}</a>`:""}</p>${rfBar("sheet")}
+ <p class="sub">${imp?esc(T(`Người quản lý ghi lượt hỏi bằng nút “Nhập nhiều lượt (như sheet)” hoặc “+ Ghi 1 lượt”. Số liệu trước ngày chuyển hệ thống (${fmtD(((S.meta[S.brand]||{}).importedAt||"").slice(0,10))}) chép từ sheet 데일리 문의시트.`,`담당자가 「여러 건 입력 (시트처럼)」 또는 「+ 1건 기록」으로 문의를 기록합니다. 시스템 이전일(${fmtD(((S.meta[S.brand]||{}).importedAt||"").slice(0,10))}) 이전 수치는 데일리 문의시트에서 복사됨.`)):""}${imp?"":esc(T(`Nguồn: tab 데일리 문의시트 (nhóm nhập mỗi ngày). Trang lấy về lúc ${(S.inq[S.brand]||{}).updatedAt||"?"} (giờ Hàn).`,`출처: 데일리 문의시트(팀 매일 입력). 페이지 반영 ${(S.inq[S.brand]||{}).updatedAt||"?"} (KST).`))}${src?` <a href="${esc(src)}" target="_blank" rel="noopener">${esc(T("Mở sheet","시트 열기"))}</a>`:""}</p>${rfBar("sheet")}
  <div class="row" style="margin-bottom:16px"><label class="note" for="imon">${esc(T("Xem tháng","월 선택"))}</label><select id="imon" style="width:auto">${months.slice().reverse().map(mm=>`<option value="${mm}" ${mm===cur?"selected":""}>${esc(mLab(mm))}</option>`).join("")}</select><span class="sp"></span>${nb}</div>${S.inqDenied&&imp?`<div class="banner">${esc(T("Bạn chưa có quyền xem 문의. Cần quyền Contributor.","문의를 볼 권한이 없습니다. Contributor 권한이 필요합니다."))}</div>`:""}
  <div class="grid">
  <div class="card kpi c3"><b>${s.n}</b><span>${esc(T(`Tổng lượt hỏi · ${s.nd} ngày làm việc`,`총 문의 · ${s.nd}영업일`))}</span></div>
@@ -696,12 +699,11 @@ after.inquiries=()=>{if(!$("imon"))return;
  $("iqcopy").onclick=async()=>{const cur=$("imon").value,t=iqD().filter(d=>d.d.startsWith(cur)).flatMap(d=>(d.it||[]).filter(i=>!S.ist||i.st===S.ist).map(i=>[d.d,i.st,i.cat,i.q].join("\t"))).join("\n");
   try{await navigator.clipboard.writeText(t);$("iqcopy").textContent=T("Đã sao chép","복사됨")}catch(e){$("iqcopy").textContent=T("Không sao chép được","복사 실패")}}};
 
-function openInq(it){const n=!it;const now=new Date();it=it||{d:today(),time:pad(now.getHours())+":"+pad(now.getMinutes()),type:"",ch:"",st:""};
+function openInq(it){const n=!it;it=it||{d:today(),type:"",ch:"",st:""};
  const ro=!canEdit(),types=IQTYPES[S.brand]||["기타"],kws=(kwList()||[]).map(k=>k.k);let cnt=0;
  const opt=(arr,v,f)=>arr.map(x=>`<option value="${esc(x)}" ${x===v?"selected":""}>${esc(f?f(x):x)}</option>`).join("");
  $("pf").innerHTML=`<h2 class="full">${esc(n?T("Ghi lượt khách hỏi","문의 기록"):T("Sửa lượt khách hỏi","문의 수정"))} · ${esc(BNAME[S.brand]||S.brand)}</h2>
  <label class="f">${esc(T("Ngày","날짜"))}<input type="date" name="d" value="${esc(it.d)}" required></label>
- <label class="f">${esc(T("Giờ","시간"))}<input type="time" name="time" value="${esc(it.time)}"></label>
  <label class="f">${esc(T("Hỏi về dịch vụ","문의 유형"))}<select name="type" required><option value="">—</option>${opt(types.includes(it.type)||!it.type?types:[...types,it.type],it.type,iqT)}</select></label>
  <label class="f">${esc(T("Khách liên hệ qua","문의 경로"))}<select name="ch" required><option value="">—</option>${opt(IQCH.map(x=>x[0]),it.ch,iqC)}</select></label>
  <label class="f full">${esc(T("Khách hỏi gì","문의 내용"))}<textarea name="q" style="min-height:90px">${esc(it.q)}</textarea></label>
@@ -711,30 +713,88 @@ function openInq(it){const n=!it;const now=new Date();it=it||{d:today(),time:pad
  <p class="note full">${esc(T("Không ghi tên, số điện thoại, email của khách. Chỉ ghi nội dung câu hỏi.","고객 이름·전화번호·이메일은 적지 마세요. 질문 내용만 적습니다."))}${!n&&it.createdName?" · "+esc(T("Người ghi: ","기록자: ")+it.createdName):""}</p>
  <div class="row full">${n||ro?"":`<button type="button" class="btn" id="idel">${esc(T("Xóa","삭제"))}</button>`}<span class="sp"></span><button type="button" class="btn" id="icancel">${esc(T("Đóng","닫기"))}</button>${ro?"":`${n?`<button type="button" class="btn" id="imore">${esc(T("Lưu và ghi tiếp","저장 후 계속 입력"))}</button>`:""}<button class="btn pri" id="isave">${esc(T("Lưu","저장"))}</button>`}</div>
  <p class="note full" id="ierr" role="status"></p>`;
- $("dlg").showModal();$("icancel").onclick=()=>$("dlg").close();
+ $("dlg").showModal();$("icancel").onclick=()=>closeDlg();
  if($("idel"))$("idel").onclick=async()=>{if($("idel").dataset.c!=="1"){$("idel").dataset.c="1";$("idel").textContent=T("Bấm lần nữa để xóa","한 번 더 누르면 삭제");return}
   try{await S.db.doc("inq/"+it.id).delete();$("dlg").close()}catch(e){$("ierr").textContent=T("Không xóa được: ","삭제 실패: ")+(e.message||e.code)}};
  const btns=on=>["isave","imore"].forEach(i=>{if($(i))$(i).disabled=!on});
  const save=async more=>{if(!S.db){$("ierr").textContent=T("Chưa kết nối dữ liệu.","데이터에 연결되지 않았습니다.");return}if(!$("pf").reportValidity())return;
   const f=new FormData($("pf")),s=x=>String(f.get(x)||"").trim();
-  const d={brand:S.brand,d:s("d"),time:s("time"),type:s("type"),ch:s("ch"),st:s("st"),q:s("q").slice(0,2000),keyword:s("keyword"),note:s("note").slice(0,500),updatedAt:new Date().toISOString(),updatedBy:S.me||null};
+  const d={brand:S.brand,d:s("d"),type:s("type"),ch:s("ch"),st:s("st"),q:s("q").slice(0,2000),keyword:s("keyword"),note:s("note").slice(0,500),updatedAt:new Date().toISOString(),updatedBy:S.me||null};
   btns(false);
-  try{if(n)await S.db.collection("inq").add({...d,createdBy:S.me||null,createdName:S.myName||""});else await S.db.doc("inq/"+it.id).update(d);
+  try{if(n)await S.db.collection("inq").add({...d,createdAt:d.updatedAt,createdBy:S.me||null,createdName:S.myName||""});else await S.db.doc("inq/"+it.id).update(d);
    if(more){cnt++;["q","note","keyword"].forEach(k=>$("pf").elements[k].value="");$("pf").elements.st.value="";btns(true);$("ierr").textContent=T(`Đã lưu ${cnt} lượt. Ghi lượt tiếp theo.`,`${cnt}건 저장됨. 다음 문의를 입력하세요.`);$("pf").elements.q.focus()}else $("dlg").close()}
   catch(e){btns(true);$("ierr").textContent=e.code==="invalid_argument"||e.code==="permission_denied"?T("Bạn không có quyền ghi 문의.","문의를 기록할 권한이 없습니다."):T("Lưu không được: ","저장 실패: ")+(e.message||e.code)}};
  $("pf").onsubmit=e=>{e.preventDefault();save(false)};if($("imore"))$("imore").onclick=()=>save(true)}
+// nhập nhiều lượt hỏi cùng lúc, như sheet: gõ thẳng vào bảng, Tab/Enter để đi, dán (Ctrl+V) nhiều dòng từ Excel/Google Sheet
+function openInqBulk(){if(!canEdit())return;const types=IQTYPES[S.brand]||["기타"],kws=(kwList()||[]).map(k=>k.k),dlg=$("dlg");
+ const COLS=[["d",T("Ngày","날짜")],["type",T("Hỏi về dịch vụ","문의 유형")],["ch",T("Khách liên hệ qua","문의 경로")],["q",T("Khách hỏi gì","문의 내용")],["st",T("Kết quả","상담 결과")],["keyword",T("Từ khóa khách tìm","유입 키워드")],["note",T("Ghi chú","메모")]];
+ const lab=c=>COLS.find(x=>x[0]===c)[1];
+ const sel=(c,list,f,first)=>`<select data-c="${c}" aria-label="${esc(lab(c))}"><option value="">${esc(first||"—")}</option>${list.map(x=>`<option value="${esc(x)}">${esc(f(x))}</option>`).join("")}</select>`;
+ const row=d=>`<tr><td class="n"></td><td style="width:150px"><input type="date" data-c="d" value="${esc(d||today())}" aria-label="${esc(lab("d"))}"></td><td style="width:150px">${sel("type",types,iqT)}</td><td style="width:150px">${sel("ch",IQCH.map(x=>x[0]),iqC)}</td><td style="min-width:220px"><input data-c="q" aria-label="${esc(lab("q"))}" maxlength="2000"></td><td style="width:140px">${sel("st",IQST.map(x=>x[0]),iqS,T("Chưa có","미정"))}</td><td style="width:140px"><input data-c="keyword" list="iqkw" aria-label="${esc(lab("keyword"))}"></td><td style="width:140px"><input data-c="note" aria-label="${esc(lab("note"))}" maxlength="500"></td><td style="width:40px"><button type="button" class="iqbdel" aria-label="${esc(T("Xóa dòng","행 삭제"))}">✕</button></td></tr>`;
+ dlg.classList.add("wide");
+ $("pf").innerHTML=`<h2 class="full">${esc(T("Nhập nhiều lượt khách hỏi","문의 여러 건 입력"))} · ${esc(BNAME[S.brand]||S.brand)}</h2>
+ <p class="note full">${esc(T("Gõ như sheet: Tab sang ô bên phải, Enter xuống ô dưới. Có thể copy nhiều dòng từ Excel / Google Sheet, bấm vào ô bắt đầu rồi dán (Ctrl+V). Thứ tự cột: Ngày · Dịch vụ · Kênh · Khách hỏi gì · Kết quả · Từ khóa · Ghi chú. Dòng trống tự bỏ qua. Không ghi tên, SĐT, email của khách.","시트처럼 입력: Tab=오른쪽 칸, Enter=아래 칸. 엑셀·구글 시트에서 여러 행을 복사해 시작 칸을 누르고 붙여넣기(Ctrl+V). 열 순서: 날짜·유형·경로·문의 내용·결과·키워드·메모. 빈 행은 건너뜁니다. 고객 이름·전화·이메일은 적지 마세요."))}</p>
+ <div class="iqbwrap full"><table class="iqb"><thead><tr><th></th>${COLS.map(c=>`<th>${esc(c[1])}${c[0]==="d"||c[0]==="type"||c[0]==="ch"?" *":""}</th>`).join("")}<th></th></tr></thead><tbody id="iqbody">${Array.from({length:10},()=>row()).join("")}</tbody></table></div>
+ <datalist id="iqkw">${kws.map(k=>`<option value="${esc(k)}">`).join("")}</datalist>
+ <div class="row full"><button type="button" class="btn" id="iqbadd">${esc(T("+ Thêm 10 dòng","+ 10행 추가"))}</button><span class="note" id="iqbcount"></span><span class="sp"></span><button type="button" class="btn" id="icancel">${esc(T("Đóng","닫기"))}</button><button class="btn pri" id="isave">${esc(T("Lưu tất cả","모두 저장"))}</button></div>
+ <p class="note full" id="ierr" role="status"></p>`;
+ const body=$("iqbody"),rows=()=>[...body.rows];
+ const filled=tr=>["type","ch","q","st","keyword","note"].some(c=>tr.querySelector(`[data-c="${c}"]`).value.trim());
+ const renum=()=>{rows().forEach((tr,i)=>tr.cells[0].textContent=i+1);const n=rows().filter(filled).length;$("iqbcount").textContent=n?T(` ${n} dòng có nội dung`,` 입력된 행 ${n}개`):"";dlg.dataset.dirty=n?"1":""};
+ const addRows=k=>{const last=rows().slice(-1)[0],d=last?last.querySelector('[data-c="d"]').value:today();body.insertAdjacentHTML("beforeend",Array.from({length:k},()=>row(d)).join(""));renum()};
+ renum();
+ // giá trị dán vào ô chọn: khớp mã tiếng Hàn, nhãn tiếng Việt, hoặc chứa nhau
+ const nz=x=>String(x||"").toLowerCase().replace(/[\s\-\/·_.]/g,"");
+ const pick=(el,v)=>{v=String(v||"").trim();if(!v){el.value="";return true}const o=[...el.options].slice(1),a=nz(v);
+  const m=o.find(x=>nz(x.value)===a||nz(x.textContent)===a)||o.find(x=>nz(x.value).includes(a)||a.includes(nz(x.value))||nz(x.textContent).includes(a)||a.includes(nz(x.textContent)));
+  if(m){el.value=m.value;return true}el.value="";return false};
+ const pdate=v=>{v=String(v||"").trim();let m=v.match(/^(20\d\d)\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(\d{1,2})/);if(m)return `${m[1]}-${pad(+m[2])}-${pad(+m[3])}`;
+  m=v.match(/^(\d{1,2})\s*[.\-\/]\s*(\d{1,2})\s*[.\-\/]\s*(20\d\d)/);if(m)return `${m[3]}-${pad(+m[2])}-${pad(+m[1])}`;
+  m=v.match(/^(\d{1,2})\s*[.\/]\s*(\d{1,2})\.?$/);if(m)return `${today().slice(0,4)}-${pad(+m[1])}-${pad(+m[2])}`;return ""};
+ const put=(el,v)=>{if(el.tagName==="SELECT")return pick(el,v);if(el.dataset.c==="d"){if(!String(v).trim())return true;const d=pdate(v);if(d){el.value=d;return true}return false}el.value=String(v||"").trim();return true};
+ body.addEventListener("paste",e=>{const cell=e.target.closest("[data-c]");if(!cell)return;const t=(e.clipboardData||window.clipboardData).getData("text");if(!/[\t\n]/.test(t.replace(/\r?\n$/,"")))return;
+  e.preventDefault();const lines=t.replace(/\r/g,"").replace(/\n+$/,"").split("\n").map(l=>l.split("\t"));const tr0=cell.closest("tr"),r0=rows().indexOf(tr0),c0=COLS.findIndex(c=>c[0]===cell.dataset.c);
+  const need=r0+lines.length-rows().length;if(need>0)addRows(need);let bad=0;
+  lines.forEach((cols,i)=>{const tr=rows()[r0+i];cols.forEach((v,j)=>{const c=COLS[c0+j];if(!c)return;const el=tr.querySelector(`[data-c="${c[0]}"]`);const ok=put(el,v);el.setAttribute("aria-invalid",ok?"false":"true");el.title=ok?"":T("Không nhận ra: ","인식 불가: ")+v;if(!ok)bad++})});
+  renum();$("ierr").textContent=T(`Đã dán ${lines.length} dòng.`,`${lines.length}행 붙여넣음.`)+(bad?" "+T(`${bad} ô không nhận ra (tô đỏ), chọn lại bằng tay.`,`인식 못 한 칸 ${bad}개(빨간색), 직접 선택하세요.`):"")});
+ body.addEventListener("input",e=>{const el=e.target.closest("[data-c]");if(el&&el.getAttribute("aria-invalid")==="true"&&el.value){el.setAttribute("aria-invalid","false");el.title=""}renum()});
+ body.addEventListener("change",e=>{const el=e.target.closest("[data-c]");if(el&&el.value){el.setAttribute("aria-invalid","false");el.title=""}renum()});
+ body.addEventListener("keydown",e=>{if(e.key!=="Enter"||e.isComposing)return;const el=e.target.closest("[data-c]");if(!el)return;e.preventDefault();const tr=el.closest("tr");let nx=tr.nextElementSibling;if(!nx){addRows(1);nx=tr.nextElementSibling}nx.querySelector(`[data-c="${el.dataset.c}"]`).focus()});
+ body.addEventListener("click",e=>{const b=e.target.closest(".iqbdel");if(!b)return;b.closest("tr").remove();if(!rows().length)addRows(1);renum()});
+ $("iqbadd").onclick=()=>addRows(10);
+ $("icancel").onclick=()=>closeDlg();
+ $("pf").onsubmit=async e=>{e.preventDefault();if(!S.db){$("ierr").textContent=T("Chưa kết nối dữ liệu.","데이터에 연결되지 않았습니다.");return}
+  const todo=rows().filter(filled);if(!todo.length){$("ierr").textContent=T("Chưa có dòng nào để lưu.","저장할 행이 없습니다.");return}
+  const miss=[];todo.forEach(tr=>{["d","type","ch"].forEach(c=>{const el=tr.querySelector(`[data-c="${c}"]`);if(!el.value){el.setAttribute("aria-invalid","true");miss.push(tr.cells[0].textContent)}})});
+  if(miss.length){$("ierr").textContent=T(`Dòng ${[...new Set(miss)].join(", ")} còn thiếu Ngày / Dịch vụ / Kênh (ô tô đỏ).`,`${[...new Set(miss)].join(", ")}행: 날짜·유형·경로를 채워 주세요(빨간 칸).`);return}
+  $("isave").disabled=true;let ok=0,fail=0,err="";const now=new Date().toISOString();
+  for(const tr of todo){const g=c=>tr.querySelector(`[data-c="${c}"]`).value.trim();
+   const d={brand:S.brand,d:g("d"),type:g("type"),ch:g("ch"),st:g("st"),q:g("q").slice(0,2000),keyword:g("keyword"),note:g("note").slice(0,500),updatedAt:now,updatedBy:S.me||null,createdAt:now,createdBy:S.me||null,createdName:S.myName||""};
+   try{await S.db.collection("inq").add(d);ok++;tr.remove()}catch(x){fail++;err=x.message||x.code;tr.style.background="var(--redsoft)"}
+   $("ierr").textContent=T(`Đang lưu… ${ok}/${todo.length}`,`저장 중… ${ok}/${todo.length}`)}
+  $("isave").disabled=false;if(!rows().length)addRows(10);renum();
+  if(!fail){dlg.dataset.dirty="";closeDlg();toast(T(`Đã lưu ${ok} lượt khách hỏi.`,`문의 ${ok}건 저장됨.`))}
+  else $("ierr").textContent=T(`Đã lưu ${ok} dòng. ${fail} dòng chưa lưu được (tô đỏ, vẫn còn trong bảng): `,`${ok}행 저장. ${fail}행 실패(빨간색, 표에 남아 있음): `)+err};
+ dlg.showModal();setTimeout(()=>{const f=body.querySelector('[data-c="type"]');if(f)f.focus()},30)}
+// đóng hộp thoại (nút ✕, Esc, nút Đóng); bảng nhập nhiều lượt còn dòng chưa lưu thì hỏi lại 1 lần
+function closeDlg(){const dlg=$("dlg"),x=$("dlgx");if(dlg.dataset.dirty==="1"&&x.dataset.c!=="1"){x.dataset.c="1";const m=$("ierr");if(m)m.textContent=T("Còn dòng chưa lưu. Bấm ✕ (hoặc Đóng) lần nữa để bỏ các dòng này.","저장하지 않은 행이 있습니다. ✕(또는 닫기)를 한 번 더 누르면 버립니다.");setTimeout(()=>{x.dataset.c=""},4000);return}
+ x.dataset.c="";dlg.dataset.dirty="";dlg.close()}
+
 function iqLiveCard(cur){if(!isImp(S.brand))return "";const can=canEdit();
- const L=S.inqDocs.filter(i=>i.brand===S.brand&&(i.d||"").startsWith(cur)).sort((a,b)=>((b.d||"")+(b.time||"")).localeCompare((a.d||"")+(a.time||"")));
- return `<div class="card c12"><div class="row"><h2>${esc(T(`Lượt hỏi đã ghi trong hệ thống · ${L.length}`,`시스템에 기록된 문의 · ${L.length}건`))}</h2><span class="sp"></span>${can?`<button class="btn pri" data-inew>${esc(T("+ Ghi lượt hỏi","+ 문의 기록"))}</button>`:""}</div>
+ const L=S.inqDocs.filter(i=>i.brand===S.brand&&(i.d||"").startsWith(cur)).sort((a,b)=>((b.d||"")+(b.time||b.createdAt||"")).localeCompare((a.d||"")+(a.time||a.createdAt||"")));
+ return `<div class="card c12"><div class="row"><h2>${esc(T(`Lượt hỏi đã ghi trong hệ thống · ${L.length}`,`시스템에 기록된 문의 · ${L.length}건`))}</h2><span class="sp"></span>${can?`<button class="btn" data-inew>${esc(T("+ Ghi 1 lượt","+ 1건 기록"))}</button> <button class="btn pri" data-ibulk>${esc(T("Nhập nhiều lượt (như sheet)","여러 건 입력 (시트처럼)"))}</button>`:""}</div>
  <p class="note">${esc(T("Khi khách chốt hoặc bỏ đi, đổi kết quả ngay trong bảng, lưu luôn.","고객이 확정하거나 이탈하면 표에서 바로 결과를 바꾸세요. 즉시 저장됩니다."))}</p>
- ${L.length?`<div class="scroll"><table class="stack"><thead><tr><th>${esc(T("Ngày · giờ","날짜 · 시간"))}</th><th>${esc(T("Loại · kênh","유형 · 경로"))}</th><th>${esc(T("Khách hỏi gì","문의 내용"))}</th><th>${esc(T("Kết quả","결과"))}</th><th>${esc(T("Người ghi","기록자"))}</th></tr></thead><tbody>
- ${L.slice(0,200).map(i=>`<tr><td style="white-space:nowrap">${fmtD(i.d)}${i.time?"<br>"+esc(i.time):""}</td><td>${esc(iqT(i.type)||"—")}<br><span class="note">${esc(iqC(i.ch)||"")}</span></td>
+ ${L.length?`<div class="scroll"><table class="stack"><thead><tr><th>${esc(T("Ngày","날짜"))}</th><th>${esc(T("Loại · kênh","유형 · 경로"))}</th><th>${esc(T("Khách hỏi gì","문의 내용"))}</th><th>${esc(T("Kết quả","결과"))}</th><th>${esc(T("Người ghi","기록자"))}</th></tr></thead><tbody>
+ ${L.slice(0,200).map(i=>`<tr><td style="white-space:nowrap">${fmtD(i.d)}</td><td>${esc(iqT(i.type)||"—")}<br><span class="note">${esc(iqC(i.ch)||"")}</span></td>
  <td>${esc(i.q||"—")}${i.keyword?`<br><span class="note">${esc(T("Từ khóa: ","키워드: ")+i.keyword)}</span>`:""}${i.note?`<br><span class="note">${esc(i.note)}</span>`:""}</td>
  <td>${can?`<select data-iqs="${esc(i.id)}" aria-label="${esc(T("Kết quả","결과"))}" style="min-height:36px;padding:4px 8px;font-size:14px;width:auto"><option value="">${esc(T("Chưa có kết quả","결과 미정"))}</option>${IQST.map(x=>`<option value="${esc(x[0])}" ${i.st===x[0]?"selected":""}>${esc(iqS(x[0]))}</option>`).join("")}</select>`:i.st?`<span class="chip ${cls(IQST,i.st)}">${esc(iqS(i.st))}</span>`:"—"}</td>
  <td>${esc(i.createdName||"—")}${can?`<br><button class="btn" data-iq="${esc(i.id)}" style="min-height:32px;padding:4px 10px;margin-top:4px">${esc(T("Sửa","수정"))}</button>`:""}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty">${esc(T("Tháng này chưa ghi lượt hỏi nào trong hệ thống.","이번 달 시스템에 기록된 문의가 없습니다."))}</div>`}</div>`}
 async function setIqSt(id,v,el){try{await S.db.doc("inq/"+id).update({st:v,updatedAt:new Date().toISOString(),updatedBy:S.me||null});el.style.borderColor="var(--ok)"}catch(e){el.style.borderColor="var(--red)";el.title=T("Lưu không được: ","저장 실패: ")+(e.message||e.code)}}
+(()=>{const dlg=$("dlg");$("dlgx").onclick=()=>closeDlg();dlg.addEventListener("cancel",e=>{if(dlg.dataset.dirty==="1"){e.preventDefault();closeDlg()}});dlg.addEventListener("close",()=>{dlg.classList.remove("wide");dlg.dataset.dirty="";$("dlgx").dataset.c=""})})();
+function toast(t){const d=document.createElement("div");d.className="mztoast";d.setAttribute("role","status");d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),3200)}
 function bindCommon(){if($("impgo"))$("impgo").onclick=()=>importBrand(S.brand);
  main.querySelectorAll("[data-inew]").forEach(b=>b.onclick=()=>openInq(null));
+ main.querySelectorAll("[data-ibulk]").forEach(b=>b.onclick=()=>openInqBulk());
  main.querySelectorAll("[data-iq]").forEach(el=>{const f=()=>{const d=S.inqDocs.find(x=>x.id===el.dataset.iq);if(d)openInq(d)};el.onclick=f;if(el.tagName!=="BUTTON")el.onkeydown=e=>{if(e.key==="Enter")f()}});
  main.querySelectorAll("[data-iqs]").forEach(el=>el.onchange=()=>setIqSt(el.dataset.iqs,el.value,el))}
 let mdUn=null;
